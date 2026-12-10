@@ -1,0 +1,67 @@
+# continuo
+
+A collaborative music workshop for Kyle and Claude: composing, arranging, designing
+sounds and building instruments, all in code. Kyle is a software engineer with music
+theory training who composes rather than performs. He approaches music as puzzles,
+tech demos and experiments at a high level of abstraction.
+
+What Kyle likes, and why, lives in [docs/taste-profile.md](docs/taste-profile.md). Read it
+before making creative choices, and update it when a reaction teaches us something.
+
+## Evoke, don't emulate
+
+We are not recreating real instruments. Imitating a human playing a physical instrument
+lands in between: not the real thing, and not good on its own. Instead, name the
+characteristics we love in a reference sound (weight, growl, bite, momentum) and design
+an original sound that delivers them and holds up on its own. A reference is a source of
+qualities to evoke, not a target to match. Physical modelling is still a tool, but only
+for what it buys us musically, never for realism as a goal.
+
+## How we work
+
+- **Claude can't hear audio. Kyle is the ears.** The loop is: Claude writes code, renders
+  a WAV, Kyle listens and describes it, Claude changes it. Make that loop fast. Every
+  render should be one command away, and short.
+- **Back every render with something Claude can read.** Alongside each WAV, produce a
+  spectrogram or spectrum plot and the key numbers (peak and RMS level, spectral
+  centroid, the measurements the experiment is about). Claude reasons from those; Kyle
+  judges by ear. When the two disagree, the ear wins.
+- **References are measured, not matched.** When a reference clip has a quality we
+  want, measure it (long-term average spectrum, envelope, harmonic content) to learn
+  *what* makes that quality, then design toward the quality in our own sound.
+- **Explain the why in musical and DSP terms.** Kyle wants to understand and derive, not
+  only receive a result. Name the technique ("asymmetric clipping adds even
+  harmonics") so it becomes shared vocabulary.
+- **Offer variations.** When a choice is subjective, render two or three labelled
+  variants and let Kyle pick, rather than guessing once.
+
+## Repo layout
+
+```
+docs/            taste profile, notes, findings worth keeping
+continuo/        Python package of reusable DSP: instrument models, effects, analysis
+projects/NN-slug/  one experiment or piece each: README.md (goal, findings), render.py
+references/      Kyle's reference clips (gitignored: copyrighted, never committed)
+renders/         rendered output (gitignored; keepers are copied into their project)
+```
+
+A project's `README.md` records the goal, what was tried, what Kyle heard and what we
+concluded. That record is how the next session picks up where this one left off.
+
+## Tooling
+
+- Python 3.12 in `.venv` (`python -m venv .venv`, then `.venv\Scripts\python -m pip
+  install -e .`). numpy/scipy for DSP, soundfile for WAV I/O, matplotlib for plots.
+  Add Spotify's `pedalboard` when we need standard effects or VST3 hosting.
+- Each project's `render.py` writes WAVs to `renders/<project>/` and analyzes them.
+  `python -m continuo.analyze <wav>` prints metrics and writes a spectrogram PNG next to
+  the WAV. Claude reads the PNG.
+- Demucs separates reference songs into stems for measurement. It's in `.venv` with
+  CPU-only PyTorch (`pip install torch torchaudio --index-url
+  https://download.pytorch.org/whl/cpu`, then `pip install demucs`). Run
+  `python -m demucs -n htdemucs -o references\stems references\<song>.mp3`: a few
+  minutes per song on CPU, so run it in the background. `continuo/compare.py` measures
+  stems against renders.
+- ffmpeg for format conversion; Audacity is installed for Kyle to inspect files by hand.
+- Render at 48 kHz, 24-bit WAV. Normalize renders to a consistent loudness so A/B
+  comparisons are fair: louder always sounds "better".

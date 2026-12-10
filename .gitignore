@@ -1,0 +1,5 @@
+﻿references/
+renders/
+__pycache__/
+.venv/
+*.egg-info/
