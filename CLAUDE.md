@@ -8,6 +8,20 @@ tech demos and experiments at a high level of abstraction.
 What Kyle likes, and why, lives in [docs/taste-profile.md](docs/taste-profile.md). Read it
 before making creative choices, and update it when a reaction teaches us something.
 
+## Claude owns the software; Kyle uses it
+
+Kyle manages plenty of software at work and doesn't want to here. He wants tools built
+just for him and for working with Claude: minimal, no bloat, no options he doesn't
+need. Off-the-shelf apps and plugins are too much.
+
+- Claude builds, maintains and fixes every tool in this repo. Kyle never sets anything
+  up, updates dependencies, debugs or reads code to use a tool.
+- Tools open as desktop apps from a double-click. Not browser pages.
+- Keep each tool to what our workflow needs right now. Add controls only when they earn
+  their place.
+- Never play sound while testing. Verify silently (offline renders, numeric checks);
+  Kyle does all the listening.
+
 ## Evoke, don't emulate
 
 We are not recreating real instruments. Imitating a human playing a physical instrument
@@ -32,6 +46,13 @@ for what it buys us musically, never for realism as a goal.
 - **Explain the why in musical and DSP terms.** Kyle wants to understand and derive, not
   only receive a result. Name the technique ("asymmetric clipping adds even
   harmonics") so it becomes shared vocabulary.
+- **Lead with audio, keep text short.** Kyle mostly listens and skims; he reads maybe a
+  tenth of the text. Send the clips, one line on what each is, and one question.
+  Details belong in the project README.
+- **Start as simple as possible, then build up one element at a time with Kyle.** A
+  finished-sounding riff or line written in one go comes out generic ("AI slop").
+  Begin with a single idea (one gesture, a few notes), get it right, and add only
+  what Kyle asks for or approves.
 - **Offer variations.** When a choice is subjective, render two or three labelled
   variants and let Kyle pick, rather than guessing once.
 

@@ -1,0 +1,243 @@
+{
+ "built": "2026-12-10T22:29:57",
+ "clip_url": "clips/{base}/{quality}_{level}.wav",
+ "base_url": "clips/{base}/base.wav",
+ "bases": [
+  {
+   "name": "bass",
+   "description": "r3-1-bite bass, stomp riff"
+  },
+  {
+   "name": "chug",
+   "description": "djent palm-mute chug"
+  },
+  {
+   "name": "arpeggio",
+   "description": "Weird Fishes clean arpeggio, echo and space"
+  },
+  {
+   "name": "voice",
+   "description": "formant voice, croon"
+  },
+  {
+   "name": "drums",
+   "description": "ghost-bounce groove, recorded kit"
+  }
+ ],
+ "qualities": [
+  {
+   "name": "weight",
+   "description": "Low shelf at 100 Hz, 4 dB per step: body and heft below the fundamental zone.",
+   "levels": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ],
+   "available": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ]
+  },
+  {
+   "name": "mud",
+   "description": "Bell at 320 Hz, 4 dB per step: the boxy, woolly low-mid build-up.",
+   "levels": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ],
+   "available": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ]
+  },
+  {
+   "name": "honk",
+   "description": "Bell at 1 kHz, 4 dB per step: the nasal, horn-like midrange.",
+   "levels": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ],
+   "available": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ]
+  },
+  {
+   "name": "bite",
+   "description": "Presence bell at 3.2 kHz, 4 dB per step: edge and articulation.",
+   "levels": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ],
+   "available": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ]
+  },
+  {
+   "name": "air",
+   "description": "High shelf at 9 kHz, 5 dB per step: sheen and openness on top.",
+   "levels": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ],
+   "available": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ]
+  },
+  {
+   "name": "grit",
+   "description": "Saturation added on top (+), or spectral sharpening to clean it up (-).",
+   "levels": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ],
+   "available": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ]
+  },
+  {
+   "name": "fizz",
+   "description": "Distortion only above 3 kHz (+), or sharpening only above 3 kHz (-).",
+   "levels": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ],
+   "available": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ]
+  },
+  {
+   "name": "space",
+   "description": "Reverb send (+), or de-reverb (-): how much room the sound sits in.",
+   "levels": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ],
+   "available": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ]
+  },
+  {
+   "name": "width",
+   "description": "Stereo spread from mono (-2) to wide (+2), by mid/side. No detuned copies.",
+   "levels": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ],
+   "available": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ]
+  },
+  {
+   "name": "attack",
+   "description": "Transient shaper: the onset of each note sharpened (+) or softened (-).",
+   "levels": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ],
+   "available": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ]
+  },
+  {
+   "name": "sustain",
+   "description": "Decay shaper: each note's ring-out lengthened (+) or choked shorter (-).",
+   "levels": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ],
+   "available": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ]
+  },
+  {
+   "name": "wobble",
+   "description": "Slow pitch wobble (vibrato) through a modulated delay: tape-wow movement.",
+   "levels": [
+    "-2",
+    "-1",
+    "0",
+    "+1",
+    "+2"
+   ],
+   "available": [
+    "0",
+    "+1",
+    "+2"
+   ]
+  }
+ ]
+}

@@ -34,5 +34,31 @@ def parse_riff(text: str):
     return [tuple(e) for e in events], len(tokens)
 
 
+TECHNIQUES = {"h": "legato", "p": "legato", "b": "bend"}
+
+
+def parse_riff_ex(text: str):
+    """Like parse_riff, with playing techniques. A token is
+    [>][h|p|b][string]fret:
+        h / p   hammer-on / pull-off: the note sounds without a pick attack
+        b       bend: struck, then pushed up a whole tone
+    Returns ([(step, length, string, fret, accent, technique or None)], total_steps)."""
+    tokens = text.split()
+    plain, techs = [], []
+    for tok in tokens:
+        if tok in ("-", "."):
+            plain.append(tok)
+            continue
+        accent = tok.startswith(">")
+        t = tok.lstrip(">")
+        tech = TECHNIQUES.get(t[0]) if t and t[0] in TECHNIQUES else None
+        if tech:
+            t = t[1:]
+        plain.append((">" if accent else "") + t)
+        techs.append(tech)
+    events, steps = parse_riff(" ".join(plain))
+    return [e + (tq,) for e, tq in zip(events, techs)], steps
+
+
 def midi(string: int, fret: int, tuning=DROP_D) -> int:
     return tuning[string] + fret

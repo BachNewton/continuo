@@ -66,7 +66,10 @@ some presence near 2.5 kHz. Details in projects/02-bass-voice/README.md.
 ## Dislikes (heard so far)
 
 - **Too electronic:** static waveforms, detuned layered copies (synth-pad tricks),
-  white-noise hats. Fine for game music, wrong for the rock sound.
+  white-noise hats, noise "sizzle" on snare and cymbals, sine-sweep kicks. Fine for
+  game music or an electronic kit, wrong for the rock sound.
+- **Copy-paste performance:** every note the same, with no energy going anywhere. A
+  good tone still sounds plain if the playing doesn't move.
 
 - **Metallic "pling":** a bright, steely ring under a note, like a wire under tension.
   First heard in the physically modelled picked bass (project 01).

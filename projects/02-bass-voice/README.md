@@ -144,6 +144,19 @@ Three of the four share a fingerprint:
 Tonal balance is already close: bite's curve sits within a few dB of Flyleaf and
 Mexicola across most bands. What's left is **density and sustain**, not EQ.
 
+## Feedback on bass + drums (stomp, bite, rebuilt hats)
+
+- **Bass:** "plain, like every pluck is just a copy and paste without any real energy
+  going anywhere." The timbre is fine; the *performance* is static. Every note has
+  nearly the same velocity, articulation and length, and nothing builds across the
+  phrase.
+- **Hats and snare:** "a real nasty sizzle effect that feels electronic," in both hat
+  variants. The snare's wires are band-passed white noise, and the hats still carry a
+  noise "air" layer plus partials up to 14 kHz: static high-frequency noise reads as
+  sizzle.
+- **Kick:** OK, but "cleanly an electronic kick": a sine pitch sweep plus a click. Fine
+  for an electronic kit, not for this sound.
+
 ## Riffs for context
 
 Kyle: the chains need riffs to give them context. [`riffs.py`](riffs.py) has three

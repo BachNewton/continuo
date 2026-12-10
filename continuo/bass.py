@@ -62,7 +62,8 @@ def _sinc(x):
 
 
 def note(bass: Bass, pluck: Pluck, string: int, fret: int, velocity: float,
-         duration: float, tail: float = 0.4, sr: int = SR, seed=None) -> np.ndarray:
+         duration: float, tail: float = 0.4, sr: int = SR, seed=None,
+         bend_semis: float = 0.0, bend_delay: float = 0.06, bend_time: float = 0.12) -> np.ndarray:
     """One plucked note: `duration` seconds held, then muted, plus `tail` to ring out.
 
     Returns the raw string-velocity signal at the pickup, before the coil filter, so that
@@ -102,7 +103,14 @@ def note(bass: Bass, pluck: Pluck, string: int, fret: int, velocity: float,
     released = np.maximum(t - duration, 0.0)
 
     g = pluck.pitch_glide * velocity**2
-    warp = t + g * pluck.glide_tau * (1 - np.exp(-t / pluck.glide_tau))
+    if bend_semis:
+        # A bend raises the string's tension after the pick: every partial rises together.
+        r = np.clip((t - bend_delay) / bend_time, 0, 1)
+        r = r * r * (3 - 2 * r)  # smooth start and arrival, like a finger pushing
+        factor = (1 + g * np.exp(-t / pluck.glide_tau)) * 2 ** (bend_semis * r / 12)
+        warp = np.cumsum(factor) / sr
+    else:
+        warp = t + g * pluck.glide_tau * (1 - np.exp(-t / pluck.glide_tau))
 
     out = np.zeros(total)
     for i in range(0, len(n), 24):  # chunks of modes keep memory bounded

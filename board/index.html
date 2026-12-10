@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>vocabulary board</title>
+<style>
+  :root {
+    --bg: #121316; --panel: #1a1c20; --cell: #22252b; --cell-hi: #2c3038;
+    --line: #2e3138; --text: #d8dadf; --dim: #7d828c; --accent: #7fb0d8; --zero: #2a2e35;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 14px/1.4 "Segoe UI", system-ui, sans-serif; user-select: none; }
+  main { max-width: 760px; margin: 0 auto; padding: 22px 26px; display: flex;
+    flex-direction: column; gap: 18px; height: 100%; }
+  #bases { display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+  #bases button { background: none; border: 1px solid var(--line); color: var(--dim);
+    font: inherit; font-size: 15px; padding: 5px 14px; border-radius: 16px; cursor: pointer; }
+  #bases button:hover { color: var(--text); }
+  #bases button.on { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+  #basedesc { color: var(--dim); font-size: 13px; margin-left: 6px; }
+  table { border-collapse: separate; border-spacing: 5px; margin: 0 -5px; }
+  th { color: var(--dim); font-weight: normal; font-size: 12px; padding: 0 0 2px; }
+  td.q { position: relative; padding-right: 14px; text-align: right; color: var(--text);
+    cursor: default; width: 90px; }
+  td.q .tip { display: none; position: absolute; left: 100%; top: 50%; transform: translateY(-50%);
+    margin-left: 6px; z-index: 2; background: #2a2e36; color: var(--text); padding: 6px 10px;
+    border-radius: 6px; width: max-content; max-width: 420px; font-size: 13px; box-shadow: 0 4px 14px #0008;
+    text-align: left; pointer-events: none; }
+  td.q:hover .tip { display: block; }
+  td.c { width: 110px; height: 30px; background: var(--cell); border-radius: 6px; cursor: pointer;
+    text-align: center; color: var(--dim); font-size: 12px; outline-offset: -2px; }
+  td.c.zero { background: var(--zero); }
+  td.c:hover { background: var(--cell-hi); color: var(--text); }
+  td.c.sel { outline: 2px solid var(--accent); color: var(--text); }
+  td.c.playing { background: var(--accent); color: var(--bg); }
+  td.na { background: none; }
+  #note { display: flex; flex-direction: column; gap: 6px; flex: 1; min-height: 90px; }
+  #note label { color: var(--dim); font-size: 12px; display: flex; justify-content: space-between; }
+  textarea { flex: 1; resize: none; background: var(--panel); color: var(--text);
+    border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px;
+    font: 14px/1.5 Consolas, "Cascadia Mono", monospace; user-select: text; }
+  textarea:focus { outline: none; border-color: var(--accent); }
+  #msg { color: var(--dim); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <div id="bases"></div>
+  <table id="grid"></table>
+  <div id="note">
+    <label><span id="notelabel">note</span><span id="saved"></span></label>
+    <textarea id="text" spellcheck="false" placeholder="grit +1, air −1 ..."></textarea>
+  </div>
+  <div id="msg"></div>
+</main>
+<script>
+let M, base, sel = null, last = null, ctx, source = null, playingCell = null;
+const cache = new Map();
+const $ = id => document.getElementById(id);
+
+function url(q, level) {
+  const t = level === "0" ? M.base_url : M.clip_url;
+  return t.replace("{base}", base).replace("{quality}", q).replace("{level}", encodeURIComponent(level))
+    + "?v=" + encodeURIComponent(M.built);
+}
+
+async function buffer(u) {
+  if (!cache.has(u)) {
+    cache.set(u, fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(b => ctx.decodeAudioData(b)));
+    if (cache.size > 40) cache.delete(cache.keys().next().value);
+  }
+  return cache.get(u);
+}
+
+function stop() {
+  if (source) { source.onended = null; try { source.stop(); } catch (e) {} source = null; }
+  if (playingCell) playingCell.classList.remove("playing");
+  playingCell = null;
+}
+
+async function play(cell) {
+  ctx = ctx || new AudioContext({ sampleRate: 48000 });
+  stop();
+  select(cell);
+  last = cell;
+  const u = url(cell.dataset.q, cell.dataset.level);
+  let buf;
+  try { buf = await buffer(u); } catch (e) { $("msg").textContent = "missing clip: run board\\build.py"; return; }
+  if (last !== cell) return;        // another click came in while this one loaded
+  stop();
+  source = ctx.createBufferSource();
+  source.buffer = buf;
+  source.connect(ctx.destination);
+  source.onended = () => { if (playingCell === cell) stop(); };
+  source.start();
+  playingCell = cell;
+  cell.classList.add("playing");
+}
+
+function select(cell) {
+  if (sel) sel.classList.remove("sel");
+  sel = cell;
+  cell.classList.add("sel");
+}
+
+function cellAt(r, c) { return $("grid").querySelector(`td.c[data-r="${r}"][data-c="${c}"]`); }
+
+function move(dr, dc) {
+  if (!sel) { const z = cellAt(0, 2); play(z); return; }
+  let r = +sel.dataset.r, c = +sel.dataset.c;
+  const rows = M.qualities.length, cols = 5;
+  if (dc) {
+    for (let k = c + dc; k >= 0 && k < cols; k += dc) {
+      const t = cellAt(r, k); if (t) { play(t); return; }
+    }
+    return;
+  }
+  const nr = r + dr;
+  if (nr < 0 || nr >= rows) return;
+  let t = cellAt(nr, c);
+  for (let d = 1; !t && d < cols; d++) t = cellAt(nr, c + d) || cellAt(nr, c - d);
+  if (t) play(t);
+}
+
+function buildGrid() {
+  const g = $("grid");
+  g.innerHTML = "";
+  const head = g.insertRow();
+  head.appendChild(document.createElement("th"));
+  for (const l of M.qualities[0].levels) {
+    const th = document.createElement("th");
+    th.textContent = l.replace("-", "−");
+    head.appendChild(th);
+  }
+  M.qualities.forEach((q, r) => {
+    const tr = g.insertRow();
+    const name = tr.insertCell();
+    name.className = "q";
+    name.innerHTML = `${q.name}<span class="tip"></span>`;
+    name.querySelector(".tip").textContent = q.description;
+    q.levels.forEach((l, c) => {
+      const td = tr.insertCell();
+      if (!q.available.includes(l)) { td.className = "na"; return; }
+      td.className = "c" + (l === "0" ? " zero" : "");
+      Object.assign(td.dataset, { q: q.name, level: l, r, c });
+      td.textContent = l === "0" ? "base" : "";
+      td.onclick = () => (playingCell === td ? stop() : play(td));
+    });
+  });
+}
+
+let saveTimer = null;
+async function loadNote() {
+  $("notelabel").textContent = `note · ${base}`;
+  $("text").value = await (await fetch(`/notes/${base}`)).text();
+  $("saved").textContent = "";
+}
+function saveNote(b = base) {
+  clearTimeout(saveTimer); saveTimer = null;
+  return fetch(`/notes/${b}`, { method: "POST", body: $("text").value })
+    .then(() => { $("saved").textContent = "saved"; });
+}
+$("text").addEventListener("input", () => {
+  $("saved").textContent = "";
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => saveNote(), 600);
+});
+
+async function setBase(b) {
+  if (saveTimer) await saveNote(base);
+  base = b;
+  stop();
+  for (const btn of $("bases").children)
+    if (btn.dataset) btn.classList.toggle("on", btn.dataset.base === b);
+  $("basedesc").textContent = M.bases.find(x => x.name === b).description;
+  cache.clear();
+  last = null;
+  await loadNote();
+}
+
+document.addEventListener("keydown", e => {
+  if (document.activeElement === $("text")) {
+    if (e.key === "Escape") $("text").blur();
+    return;
+  }
+  const k = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+  if (k) { e.preventDefault(); move(...k); }
+  else if (e.key === " ") { e.preventDefault(); if (last) play(last); else move(0, 0); }
+  else if (e.key === "Escape") stop();
+});
+window.addEventListener("beforeunload", () => { if (saveTimer) navigator.sendBeacon(`/notes/${base}`, $("text").value); });
+
+(async () => {
+  M = await (await fetch("manifest.json")).json();
+  if (!M.bases.length) { $("msg").textContent = "no clips yet: run board\\build.py"; return; }
+  for (const b of M.bases) {
+    const btn = document.createElement("button");
+    btn.textContent = b.name;
+    btn.dataset.base = b.name;
+    btn.onclick = () => { setBase(b.name); btn.blur(); };
+    $("bases").appendChild(btn);
+  }
+  const d = document.createElement("span"); d.id = "basedesc"; $("bases").appendChild(d);
+  buildGrid();
+  await setBase(M.bases[0].name);
+})();
+</script>
+</body>
+</html>
