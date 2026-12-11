@@ -63,6 +63,13 @@ QOTSA *Mexicola* (intro), Muse *Survival*. All but Muse share tight lows (weight
 60–250 Hz, little below 55 Hz), dense noise-like mids, an even sustained level, and
 some presence near 2.5 kHz. Details in projects/02-bass-voice/README.md.
 
+## Width is magic
+
+Muse rig 12/13: the dirt path voiced two ways (brighter left, mid-heavy right, the
+right 11 ms later) with the clean sub kept in the middle. Kyle: "something about the
+wide is doing magic." Mono renders sound like "a bad speaker at a low bitrate".
+Default to stereo: a mono low end, with different voicings of the dirt on each side.
+
 ## Dislikes (heard so far)
 
 - **Too electronic:** static waveforms, detuned layered copies (synth-pad tricks),

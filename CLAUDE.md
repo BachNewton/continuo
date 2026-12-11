@@ -40,6 +40,20 @@ for what it buys us musically, never for realism as a goal.
   spectrogram or spectrum plot and the key numbers (peak and RMS level, spectral
   centroid, the measurements the experiment is about). Claude reasons from those; Kyle
   judges by ear. When the two disagree, the ear wins.
+- **Study a song the way `projects/12-survival-study` did; Kyle called it the best
+  study all session.** For a reference song:
+  - **Facts:** document what's public, with sources.
+  - **Other people's breakdowns:** for popular songs, search them out first and
+    reconcile them with our measurements. That means tabs and chord charts
+    (Ultimate Guitar, Songsterr), Hooktheory, lesson and breakdown videos, Reddit and
+    forum analyses, interviews and rig rundowns. Note where sources disagree with each
+    other or with the audio. Summarise in our own words; don't paste tabs into the repo.
+  - **Measure every part:** structure with timestamps, tempo and meter, harmony in
+    Roman numerals, melody, drums, bass (notes and tone), and the other layers.
+  - **Recreate it:** short audio study renders of the sections on our instruments.
+  - **Write up:** what we can and can't recreate yet.
+
+  Cover *all* the parts of the song, not just one moment.
 - **References are measured, not matched.** When a reference clip has a quality we
   want, measure it (long-term average spectrum, envelope, harmonic content) to learn
   *what* makes that quality, then design toward the quality in our own sound.
@@ -49,6 +63,18 @@ for what it buys us musically, never for realism as a goal.
 - **Lead with audio, keep text short.** Kyle mostly listens and skims; he reads maybe a
   tenth of the text. Send the clips, one line on what each is, and one question.
   Details belong in the project README.
+- **Keep the score's *format* separate from sound, but write *for* the instruments.**
+  Composition (voices, harmony, form, parts, plus composer markings: dynamics,
+  articulations, phrasing, tempo) is where Kyle and Claude refine together. It lives as
+  notes and markings, not as one library's controls, so it can move to better
+  instruments. But a composer writes for what their instruments do well. Keep an
+  **instrument profile** per library (where each instrument sounds good or fake, which
+  articulations exist, registers to avoid, built up from Kyle's ear), write toward its
+  strengths, and revisit the writing when the instruments change.
+  Sound (instruments, effects, production) is the hard problem. Prefer recorded samples
+  where synthesis falls short, measure against real records, and use the mix chain.
+  When judging a piece, ask separately whether the writing is right and whether the
+  sound is right.
 - **Start as simple as possible, then build up one element at a time with Kyle.** A
   finished-sounding riff or line written in one go comes out generic ("AI slop").
   Begin with a single idea (one gesture, a few notes), get it right, and add only

@@ -97,11 +97,30 @@ def glue(x, threshold_db=-16.0, ratio=3.0, attack_ms=8.0, release_ms=180.0):
     return x * gain[:, None]
 
 
+def limit(x, ceiling_over_rms_db=14.0, release_ms=60.0, block=64):
+    """Peak limiter for the drum transients, so a song reaches the common loudness
+    instead of being held down by its loudest hit. The gain drops at once (per 64-sample
+    block, from a running max that looks ~1 ms ahead) and recovers exponentially. The
+    ceiling sits 14 dB above the song's RMS, so sustained parts are left alone."""
+    from scipy.ndimage import maximum_filter1d
+
+    ceiling = np.sqrt(np.mean(x**2)) * 10 ** (ceiling_over_rms_db / 20)
+    peak = maximum_filter1d(np.max(np.abs(x), axis=1), size=int(0.002 * SR))
+    want = np.minimum(1.0, ceiling / np.maximum(peak, 1e-9))
+    recover = np.exp(-block / (release_ms / 1000 * SR))
+    gain = np.empty_like(want)
+    g = 1.0
+    for i in range(0, len(want), block):
+        g = min(1 - (1 - g) * recover, want[i:i + block].min())
+        gain[i:i + block] = g
+    return x * gain[:, None]
+
+
 def finish(stems, total_bars, bar_s, tail_s):
     """Sum stems on one timeline, trim to the song plus its ring-out, fade the very end."""
     n = int((total_bars * bar_s + tail_s) * SR)
     mix = sum(fit(x, n) for x in stems)
-    mix = glue(level(mix))
+    mix = limit(glue(level(mix)))
     fade = int(1.5 * SR)
     mix[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 2
     return mix
@@ -220,7 +239,7 @@ def song2():
     gtr = sweep(gtr, envelope([(0, 0.0), (3.8, 1.0)], m, bar_s), lo_hz=500)
     gtr = level(gtr) * envelope([(0, 0.55), (4, 1.0)], m, bar_s)[:, None]
     bass = resonate(kerr_rig(part(sections, "bass"), bpm, **dict(RESONANT, tuning=DROP_C_BASS)))
-    bass = level(bass) * 0.8
+    bass = level(bass) * 0.6     # first render: bass masked the guitars (centroid 350 Hz)
     kit = level(drums(sections, bpm)) * 0.9
     return "2-threes", finish([gtr, bass, kit], total, bar_s, 4.0), sections, bar_s
 
@@ -304,7 +323,7 @@ def song3():
     kit = level(drums(sections, bpm)) * 0.9
     # (level() sets each part's whole-song RMS, so a part that plays less is louder
     # while it plays: the heavy parts land well above the arpeggio, as intended)
-    return "3-undertow", finish([arp * 0.7, gtr, bass, kit * 0.8], total, bar_s, 6.0), sections, bar_s
+    return "3-undertow", finish([arp * 0.85, gtr, bass, kit * 0.8], total, bar_s, 6.0), sections, bar_s
 
 
 SONGS = {"1": song1, "2": song2, "3": song3}

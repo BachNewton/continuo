@@ -142,7 +142,7 @@ def dark_guitar_amp(x, gain_db=36.0):
 def kerr_rig(riff, bpm, octave="pog", guitar_fuzz=False, guitar_level=1.0, seed=0,
              sub_octave=0.0, heavy_bass=False, second_amp=None, second_level=0.8,
              guitar_gain=30.0, second_gain=36.0, fuzz_gain=26.0, fuzz_tone=3500.0, top_grit=0.0,
-             bass_fuzz=0.0, tuning=None, bend=2.0):
+             bass_fuzz=0.0, tuning=None, bend=2.0, wide=False):
     """sub_octave: level of a POG-style octave-down voice blended into the bass path
     (the same performance 12 semitones down). heavy_bass: the deeper bass amp.
     second_amp: an octave method ("analog", ...) for a second POG feeding a second,
@@ -151,7 +151,10 @@ def kerr_rig(riff, bpm, octave="pog", guitar_fuzz=False, guitar_level=1.0, seed=
     top_grit: level of an exciter on the guitar side: the highs (above ~1.5 kHz) split
     off, saturated hard, and blended back, so the top end gets rough on its own.
     bass_fuzz: level of a fuzz in parallel on the bass path (low-passed, so it adds a
-    growling, furry midrange to the low end without thinning it)."""
+    growling, furry midrange to the low end without thinning it).
+    wide: the bass amp stays dead centre (a mono low end); the guitar-amp side is
+    voiced twice, brighter left and mid-heavy right, the right 11 ms late: two amps
+    in a room. (Kyle on the Muse rig: "something about the wide is doing magic.")"""
     if second_amp:
         di = rms_normalize(render_kerr_riff(riff, bpm, seed=seed, tuning=tuning, bend=bend))
         a2 = dark_guitar_amp(pog2(di, octave_up(di, bpm, riff, second_amp, tuning=tuning, bend=bend)), gain_db=second_gain)
@@ -159,9 +162,12 @@ def kerr_rig(riff, bpm, octave="pog", guitar_fuzz=False, guitar_level=1.0, seed=
             a2 = a2 + top_grit * _grit(a2)
         main = kerr_rig(riff, bpm, octave, guitar_fuzz, guitar_level, seed, sub_octave, heavy_bass,
                         guitar_gain=guitar_gain, fuzz_gain=fuzz_gain, fuzz_tone=fuzz_tone, top_grit=top_grit,
-                        bass_fuzz=bass_fuzz, tuning=tuning, bend=bend)
+                        bass_fuzz=bass_fuzz, tuning=tuning, bend=bend, wide=wide)
         n = min(len(main), len(a2))
         a2 = rms_normalize(a2[:n]) * second_level
+        if wide:  # the second amp spread too: left dry, right 7 ms later
+            lag = int(0.007 * SR)
+            return main[:n] + np.stack([0.5 * a2, 0.5 * np.concatenate([np.zeros(lag), a2])[:n]], axis=1)
         return main[:n] + np.stack([0.3 * a2, 0.7 * a2], axis=1)
     di = rms_normalize(render_kerr_riff(riff, bpm, seed=seed, tuning=tuning, bend=bend))
     a = pog2(di, octave_up(di, bpm, riff, octave, tuning=tuning, bend=bend))
@@ -181,6 +187,12 @@ def kerr_rig(riff, bpm, octave="pog", guitar_fuzz=False, guitar_level=1.0, seed=
     n = min(len(a), len(b))
     # guitar amp a touch left, bass amp a touch right: two amps in a room
     ga, bb = rms_normalize(a[:n]) * guitar_level, rms_normalize(b[:n])
+    if wide:
+        gl = rms_normalize(eq(ga, ("highshelf", 2000, 0.7, 3))) * guitar_level
+        gr = rms_normalize(eq(ga, ("peak", 600, 0.8, 3), ("highshelf", 2000, 0.7, -2))) * guitar_level
+        lag = int(0.011 * SR)
+        gr = np.concatenate([np.zeros(lag), gr])[:n]
+        return np.stack([bb + gl, bb + gr], axis=1)
     return np.stack([0.6 * ga + 0.4 * bb, 0.4 * ga + 0.6 * bb], axis=1)
 
 
