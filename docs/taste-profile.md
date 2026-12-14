@@ -70,7 +70,44 @@ right 11 ms later) with the clean sub kept in the middle. Kyle: "something about
 wide is doing magic." Mono renders sound like "a bad speaker at a low bitrate".
 Default to stereo: a mono low end, with different voicings of the dirt on each side.
 
+## Openings (project 22)
+
+A piece should grab you from the first second: open loud, on dissonance and tension,
+not with a soft build-up. References: Chopin's Fantaisie-Impromptu and Revolutionary
+Étude (a loud held chord, then torrents of notes; four against three). For orchestral
+writing, avoid high violins that trill and screech while they sing.
+
+**Simple first.** Kyle: "If we can fall in love with something simple then we've made
+something truly great." The Chopin-style openings (torrents, cross-rhythms) were "doing
+too much". Find one small idea worth loving before adding anything to it.
+
+## Melody and accompaniment (project 22)
+
+- **A melody tells a story across the whole phrase:** a question, a rise, a climax,
+  a return.
+  - Bar-by-bar shapes "don't go anywhere... only work in the measure they're in".
+  - Forcing every bar back to one motif made the melodies confused.
+- **Dissonance only on purpose.**
+  - Long notes and strong beats sit inside the chord.
+  - Other notes are short passing notes.
+  - The pedal changes with the chord.
+  - Kyle heard held non-chord tones (A over G#7, C# over D) as "botched harmony".
+  - `continuo.harmony.check` finds these before a render.
+- **An accompaniment is a second line, not a pattern transposed to each chord.**
+  - It moves up and down against the melody.
+  - The bass anchors each chord in a strong position.
+
 ## Dislikes (heard so far)
+
+- **Too close to the reference:** a gesture that sounds like a known piece (the bells
+  opening read as Rachmaninoff). Evoke the qualities, never the recognisable gesture.
+
+- **Notes cut off at each new note** (project 20). Kyle heard this in every per-note
+  synth voice, long before he could name it: each note dies as the next starts from
+  silence. Lines need real transitions (legato, overlap, a held voice).
+- **A bare plucked string** (project 20, `wire`): "sounds too much like a metal wire
+  being struck". No EQ, envelope or performance fix rescued it. That is the uncanny
+  middle of emulation.
 
 - **Too electronic:** static waveforms, detuned layered copies (synth-pad tricks),
   white-noise hats, noise "sizzle" on snare and cymbals, sine-sweep kicks. Fine for

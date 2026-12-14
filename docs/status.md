@@ -2,6 +2,40 @@
 
 Read this first in a new session, after CLAUDE.md and docs/taste-profile.md.
 
+## Latest (2026-12-14): sound vocabulary and voice build-up (another session)
+- **`projects/20-terms`:** Kyle names a word, and Claude renders clips of each meaning.
+  - Done: "clean", "distortion", "tinny" and "harsh".
+  - New voices are in `continuo/synth.py` (glass, keys, pipe, sub, saw, wire, analog,
+    analog_line, sine, harmonic).
+  - New digital distortions are in `continuo/fx.py` (bitcrush, downsample, wavefold).
+  - Glass works from motif root C3 to about C4 and is too high from E5. The top edge
+    isn't pinned yet.
+  - Kyle liked the sub syncopated rhythm and wants to explore it more.
+- **Key finding:**
+  - Kyle disliked every synth voice so far. After many wrong guesses (harsh, tinny,
+    strike/ring, tone balance, MIDI-ness), he named the flaw: **how each note is cut
+    off when the next one plays.**
+  - `synth.play()` renders every note as its own sound. `analog_line` is the first
+    continuous (legato) voice, in `transitions.py`. Kyle heard it but named "something
+    else wrong" without saying what, and asked how the sound is made.
+  - Untested suspects: the L/R double-take flam, the room's discrete early echoes, and
+    instant level/filter jumps.
+- **`projects/23-build-up`** (paused, Kyle wants a different approach):
+  - Start from a pure sine and add one piece per step.
+  - Every step plays scale, chords and melody in one clip.
+  - Step 2 (three overtone recipes) is waiting for his pick.
+- **Project 22, Romantic piece:** paused.
+  - Opening (`gallop.py`) and the C#m arrival are keepers.
+  - The melody over the progression isn't working yet.
+  - See its README, "Where it stands".
+- **New tools:**
+  - **Score window** (`Score.lnk`): live sheet music in a dark theme, with zoom,
+    click a note to play from there, and chord labels.
+  - **`continuo/score.py`:** pieces written in beats, for piano plus cellos and basses.
+  - **`continuo/sampler.py`:** plays SFZ instruments.
+  - **`continuo/harmony.py`:** a clash check.
+- **Commit:** still nothing committed since `e5d92a1`.
+
 ## Next session: start here
 1. **BBC Symphony Orchestra Discover** (Spitfire, free, about 200 MB, VST3). Kyle is
    excited to try it.
@@ -20,9 +54,14 @@ Read this first in a new session, after CLAUDE.md and docs/taste-profile.md.
    - Kyle likes cellos, finds woodwinds manageable, brass often tinny, and violins whiny.
    - **Samples downloaded** in `references/samples/`: Salamander Grand Piano V3
      (48k/24, CC-BY 3.0: credit it) and VSCO 2 CE (75 SFZ, CC0; no loops/legato).
-     `continuo/sfz.py` still needs pitched-instrument support (pitch_keycenter,
-     lokey/hikey, release, ampeg).
-3. **Live MuseScore link ("hot reload")**: Kyle wants real-time back-and-forth on an
+     Both now play through `continuo/sampler.py`; the listening tour is
+     `projects/21-sample-tour` (waiting for Kyle's ears).
+3. **Live score: a read-only Score window now exists.** It is `Score.lnk`, built from
+   `scoreview/app.py`. It is a dark-theme desktop window: Verovio renders whatever
+   `continuo.score.Piece.save` last wrote to `renders/scores/`. Kyle can see notes and
+   rhythm, zoom (Ctrl+wheel or the − + buttons), and click a note to hear the render
+   from there with the notes lighting up. He can't edit them. Editing in MuseScore is still the plan below:
+   **Live MuseScore link ("hot reload")**: Kyle wants real-time back-and-forth on an
    open score; reloading MusicXML is too slow. MuseScore Studio 4.7.4 is installed.
    - Plan: **our own plugin plus a small server**, modelled on ghchen99/mcp-musescore
      (best of the community ones, active, MS 4.7+).

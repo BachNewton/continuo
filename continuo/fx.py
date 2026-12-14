@@ -115,3 +115,31 @@ def guitar_cab(x, top_hz: float = 5200.0, presence_db: float = 5.0, sr: int = SR
     breakup notch, then a steep fall above 5 kHz."""
     return eq(x, ("highpass", 75, 0.9), ("peak", 110, 1.2, 4), ("peak", 2500, 1.2, presence_db),
               ("peak", 4200, 3.0, -6), ("lowpass", top_hz, 0.7), ("lowpass", top_hz * 1.25, 0.7), sr=sr)
+
+
+# --- digital and synthetic distortion ---------------------------------------------------
+
+def bitcrush(x, bits: int = 5):
+    """Quantize the amplitude to 2**bits levels, no dither. The rounding error follows the
+    signal, so it is heard as grit on loud notes and as a buzzy, gated hash as notes fade
+    toward the smallest step (quantization distortion)."""
+    peak = max(np.max(np.abs(x)), 1e-12)
+    step = 2.0 / 2 ** bits
+    return np.round(x / peak / step) * step * peak
+
+
+def downsample(x, rate_hz: float = 4000.0, sr: int = SR):
+    """Sample-and-hold at a lower rate with no anti-alias filter. Everything above
+    rate/2 folds back down as inharmonic tones (aliasing), and the steps of the hold add
+    images above it: a metallic, ringing, out-of-tune halo on every note."""
+    k = max(1, int(round(sr / rate_hz)))
+    idx = (np.arange(len(x)) // k) * k
+    return x[idx]
+
+
+def wavefold(x, folds: float = 3.0):
+    """West-coast wavefolder: past the threshold the waveform folds back on itself
+    instead of flattening (sin of the input). Louder input means more folds and a
+    brighter, hollow, vocal timbre, so the tone sweeps as a note decays. Oversampled."""
+    peak = max(np.max(np.abs(x)), 1e-12)
+    return oversampled(lambda v: np.sin(np.pi / 2 * folds * v / peak), x) * peak
