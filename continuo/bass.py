@@ -63,7 +63,8 @@ def _sinc(x):
 
 def note(bass: Bass, pluck: Pluck, string: int, fret: int, velocity: float,
          duration: float, tail: float = 0.4, sr: int = SR, seed=None,
-         bend_semis: float = 0.0, bend_delay: float = 0.06, bend_time: float = 0.12) -> np.ndarray:
+         bend_semis: float = 0.0, bend_delay: float = 0.06, bend_time: float = 0.12,
+         pitch_curve=None) -> np.ndarray:
     """One plucked note: `duration` seconds held, then muted, plus `tail` to ring out.
 
     Returns the raw string-velocity signal at the pickup, before the coil filter, so that
@@ -103,7 +104,14 @@ def note(bass: Bass, pluck: Pluck, string: int, fret: int, velocity: float,
     released = np.maximum(t - duration, 0.0)
 
     g = pluck.pitch_glide * velocity**2
-    if bend_semis:
+    if pitch_curve is not None:
+        # Any pitch movement, in semitones per sample (e.g. a slide stepping across frets).
+        c = np.zeros(total)
+        c[: min(total, len(pitch_curve))] = pitch_curve[:total]
+        if len(pitch_curve) < total:
+            c[len(pitch_curve):] = pitch_curve[-1]
+        warp = np.cumsum((1 + g * np.exp(-t / pluck.glide_tau)) * 2 ** (c / 12)) / sr
+    elif bend_semis:
         # A bend raises the string's tension after the pick: every partial rises together.
         r = np.clip((t - bend_delay) / bend_time, 0, 1)
         r = r * r * (3 - 2 * r)  # smooth start and arrival, like a finger pushing

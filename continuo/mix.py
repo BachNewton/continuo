@@ -14,6 +14,8 @@ to RMS 0.1 sits at -20 dBFS.
 Sections: helpers · EQ and mid/side · dynamics · saturation · space · master ·
 measurement (LUFS, true peak, band shares, stereo correlation).
 """
+from concurrent.futures import ThreadPoolExecutor
+
 import numpy as np
 from scipy import signal
 from scipy.ndimage import maximum_filter1d, minimum_filter1d, uniform_filter1d
@@ -333,10 +335,27 @@ def plate(x, decay_s=1.6, predelay_ms=20.0, damping=0.5, hp_hz=200.0, lp_hz=8000
     low-pass it (lp_hz) so it sits behind the dry sound instead of hissing. Output is
     scaled to the input's RMS: set the amount with the send level."""
     x = stereo(x)
+    wet = _plate_tail(x, decay_s, predelay_ms, damping, hp_hz, lp_hz, seed, sr)
+    return wet * rms(x) / max(rms(wet), 1e-12)
+
+
+def plate_shares(sends, decay_s=1.6, predelay_ms=20.0, damping=0.5, hp_hz=200.0, lp_hz=8000.0,
+                 seed=0, sr=SR):
+    """One plate(sum of sends), split into each send's own share: {name: wet}. The sends
+    ({name: audio}) are all one length. Sent through plate() alone, each would be scaled
+    by itself, and a bass part would come back far wetter than it is in the mix."""
+    sends = {k: stereo(x) for k, x in sends.items()}
+    with ThreadPoolExecutor(4) as pool:
+        tails = dict(zip(sends, pool.map(
+            lambda x: _plate_tail(x, decay_s, predelay_ms, damping, hp_hz, lp_hz, seed, sr), sends.values())))
+    gain = rms(sum(sends.values())) / max(rms(sum(tails.values())), 1e-12)
+    return {k: wet * gain for k, wet in tails.items()}
+
+
+def _plate_tail(x, decay_s, predelay_ms, damping, hp_hz, lp_hz, seed, sr):
     m = eq(x.mean(axis=1), ("highpass", hp_hz, 0.7), ("lowpass", lp_hz, 0.7), sr=sr)
     ir = plate_ir(decay_s, predelay_ms, damping, seed=seed, sr=sr)
-    wet = np.stack([signal.fftconvolve(m, ir[:, c]) for c in range(2)], axis=1)
-    return wet * rms(x) / max(rms(wet), 1e-12)
+    return np.stack([signal.fftconvolve(m, ir[:, c]) for c in range(2)], axis=1)
 
 
 def room_send(x, rt60=0.5, hp_hz=150.0, sr=SR):

@@ -79,6 +79,11 @@ for what it buys us musically, never for realism as a goal.
   finished-sounding riff or line written in one go comes out generic ("AI slop").
   Begin with a single idea (one gesture, a few notes), get it right, and add only
   what Kyle asks for or approves.
+- **Compose in both notations, and note which.** We have two ways to write notes down:
+  Python (`Piece.add`, with helpers and loops) and the shorthand (`continuo/shorthand.py`,
+  every note by hand as text). Kyle wants sessions to try some of each to see which works
+  better. Say in the project's README which one a piece used, and when he reacts to the
+  writing, add a line to the log in `projects/28-notation/README.md`.
 - **Offer variations.** When a choice is subjective, render two or three labelled
   variants and let Kyle pick, rather than guessing once.
 

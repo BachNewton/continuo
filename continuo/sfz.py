@@ -63,7 +63,7 @@ def parse_regions(text: str):
         if m.group(1):
             h = m.group(1)
             if h == "region":
-                current = {**levels["global"], **levels["master"], **levels["group"]}
+                current = {**levels["control"], **levels["global"], **levels["master"], **levels["group"]}
                 regions.append(current)
             else:
                 current = None

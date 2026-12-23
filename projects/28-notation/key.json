@@ -1,0 +1,26 @@
+{
+ "romantic-1": [
+  "shorthand",
+  "python"
+ ],
+ "romantic-2": [
+  "python",
+  "shorthand"
+ ],
+ "counterpoint-1": [
+  "shorthand",
+  "python"
+ ],
+ "counterpoint-2": [
+  "python",
+  "shorthand"
+ ],
+ "mischief-1": [
+  "python",
+  "shorthand"
+ ],
+ "mischief-2": [
+  "python",
+  "shorthand"
+ ]
+}

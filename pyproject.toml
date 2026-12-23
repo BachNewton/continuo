@@ -3,7 +3,7 @@ name = "continuo"
 version = "0.1.0"
 description = "Kyle and Claude's music workshop: sound design, instruments, composition in code"
 requires-python = ">=3.12"
-dependencies = ["numpy", "scipy", "soundfile", "matplotlib"]
+dependencies = ["numpy", "scipy", "soundfile", "matplotlib", "music21", "verovio", "pywebview", "numba"]
 
 [build-system]
 requires = ["setuptools>=69"]
@@ -11,3 +11,6 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
 packages = ["continuo"]
+
+[tool.setuptools.package-data]
+continuo = ["*.json"]

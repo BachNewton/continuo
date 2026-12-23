@@ -70,6 +70,31 @@ right 11 ms later) with the clean sub kept in the middle. Kyle: "something about
 wide is doing magic." Mono renders sound like "a bad speaker at a low bitrate".
 Default to stereo: a mono low end, with different voicings of the dirt on each side.
 
+## Acoustic guitar (project 27)
+
+A steel-string acoustic plucked with bare fingertips: soft, warm, close. Not nails, not a
+pick, not a classical guitar. Get the softness from how the guitar was played, never by
+processing a firmer recording.
+
+**Chosen:** the Crafter (`sampler.steel("crafter")`).
+
+## Hopeful, quiet music (project 27)
+
+- Likes a low cello line that moves by half steps under slow chords, a rising five-note
+  harp figure ("a good uplifting sound"), and harmony that starts wistful and lightens.
+- Doesn't like the glockenspiel there.
+
+## Strings (project 29)
+
+**Go-to:** Muse Strings (`muse.use(piece)`, `continuo/muse.py`), "much better" than every
+string sound before it. Kyle also likes a synth voice inside the strings, neither better nor
+worse but "a nice stylistic choice": some pieces want mostly strings, some mostly synth,
+some a mix. Choose the blend per piece.
+
+**Why the mix works for him** (project 27): the strings give an "old-time era vibe,
+grandparents' legacy", and the synth behind them is "future forward-looking... digital
+technology, the future".
+
 ## Openings (project 22)
 
 A piece should grab you from the first second: open loud, on dissonance and tension,
@@ -114,9 +139,26 @@ too much". Find one small idea worth loving before adding anything to it.
   game music or an electronic kit, wrong for the rock sound.
 - **Copy-paste performance:** every note the same, with no energy going anywhere. A
   good tone still sounds plain if the playing doesn't move.
+- **Generic riffs** (projects 24 to 26): "all generic, average. They never do anything
+  interesting, they never take risks, they never take shape." Technique demonstrations
+  and tidy AAAB loops fail even with good sound and drums. So do structural tricks
+  (a shrinking riff, a tritone jump, a kill switch) on any instrument: "I'm not feeling
+  any of these." A clever plan doesn't replace a few notes worth loving.
 
+- **Safe melodies and wallpaper accompaniment** (project 27): harp tunes made only of chord
+  tones "never go anywhere", never do "anything unsafe, risky, or new". A repeating
+  arpeggio is boring, and if a part "could be completely dropped" with no difference, it
+  has no reason to be there.
+- **Loose timing** (project 27): random timing, chords spread note by note and slowdowns at
+  phrase ends sounded "drunk". Keep strict time, and put the life in the dynamics.
 - **Metallic "pling":** a bright, steely ring under a note, like a wire under tension.
   First heard in the physically modelled picked bass (project 01).
+- **Sampled strings played one note at a time** (project 28, VSCO 2 cellos and basses):
+  "so bad it's nearly unbearable". The go-to strings are under
+  "Strings" above.
+- **General MIDI SoundFont guitars** (project 23, SGM through FluidSynth): "all crap,
+  nothing like the real song". A GM distortion patch is a few pre-distorted samples
+  pitched across the neck, with no amp, cab or playing behind it. Not even a baseline.
 
 ## Already done, so not interesting as a challenge
 

@@ -1,8 +1,95 @@
-# Status: where we left off (2026-12-11)
+# Status: where we left off (2026-12-23)
 
 Read this first in a new session, after CLAUDE.md and docs/taste-profile.md.
 
-## Latest (2026-12-14): sound vocabulary and voice build-up (another session)
+## Go-to strings: Muse Strings, with a synth inside when it suits (project 29, 2026-12-23)
+- `muse.use(piece)` puts every string staff on them; `muse.use(piece, "half")` adds the synth
+  ("warmed", "half", "mostly", or a dict per staff). It follows rubato (`at`) exactly, plays
+  sus, pizz, trem and spic, and is as loud as whatever it replaces.
+- Kyle: "definitely want to save this as our go-to strings"; the blend is a style choice.
+- How to write for them, and what to avoid: `projects/29-strings/README.md`.
+- Needs MuseScore 4 and Muse Strings from MuseHub (installed). MuseHub needn't be running.
+
+## Now: a commission, music for how-to videos (project 27, 2026-12-23)
+- Daybreak is the piece being developed. `6f-daybreak-build` (`build.py`) awaits Kyle's ears:
+  river-style piano, harp, and all four Muse string sections with synth inside. The layers
+  gather, with no climax.
+- It has no guitar yet. Steel is out; three solo clips (two clean electrics and a nylon, from
+  Muse Guitars) await his pick. Then `build(guitar="Electric SC - Clean")` or the like puts it in.
+- After that: the two-minute loop, with an opening and an ending. Everything is in
+  `projects/27-howto-music/README.md`.
+- In `continuo`: harp, marimba, glockenspiel and two guitar staves in `score.py`.
+  `sampler.steel()` loads the steel-string guitars, `sampler.even()` levels an instrument
+  from key to key, and `tight` skips the dead air before each attack.
+
+## Guitar sound and riffs (projects 23 to 26, ended 2026-12-23)
+- **The guitar sound is usable.** Kyle picked `top-66` ("Let's work with this"), built by
+  measuring Muse's "Survival" in the full mix. It is `continuo/muse_rig.py`: riff text in,
+  finished guitar and sub out. How it was built: `projects/23-tab-riff/README.md`.
+- **The riffs all failed.** Ten in `projects/24-muse-riffs`, four in `projects/25-riffs`,
+  nine pieces in `projects/26-risks`. Kyle's last word: "I'm not feeling any of these".
+  None is worth developing.
+- **Likely why (Claude's reading, not Kyle's):** every riff was written complete, in
+  batches, which is what CLAUDE.md warns against. The sound moved forward because each
+  round changed one thing in answer to Kyle's ear; the writing never worked that way.
+- **To try next:** one gesture of a few notes, alone, until Kyle likes it.
+- `continuo/muse_rig.py` needs downloads that git doesn't hold: Metal-GTX in
+  `references/samples/metal-gtx`, and the Diezel capture and cab IR in
+  `references/tone3000`. Links are in project 23's README. It also needs
+  `neural-amp-modeler` in `.venv`.
+
+## Composer's best parts, now in `continuo` (2026-12-23)
+- **Ported:** `band.py` (the mix), `clarity.py` (line clarity and whine), `resonance.py`
+  (open strings), piano key releases, and two voices per staff in the notation. How to
+  switch each on is at the top of `continuo/score.py`. All are off by default, so older
+  pieces sound the same.
+- **Its synth instruments:** `analog.py` has the 21 non-piano sounds from its two river
+  bands, matched to Composer's output. Any staff can play one through `Piece.sounds`.
+- **The river's mix (project 24):** Kyle picked `river-synth-fuller`, where the backing
+  instruments come forward, as closer to what he's after.
+- **Muse's orchestra:** `muse.play`/`whole` perform winds and brass as well as strings, and
+  `muse.piano` a piano with every note's own time and touch. `river-all-muse` is that mix with
+  Muse in every chair but the percussion, waiting for Kyle's ear. A mix of several Muse
+  sections needs each one narrowed first (`SIDE_DB` in the river's `synths.py`).
+- **Score window:** folders by project and piece, and a list edge that drags. It jumps to
+  each new score, except while something is playing. Clicking an instrument's name solos
+  that part, from the recordings `Piece.save` writes next to the mix (`<name>.parts/`); a
+  script that mixes by itself calls `save_solos` (`projects/24-river-under-ice/synths.py`).
+  Each staff
+  is named twice, the printed instrument and the sound that played it. `Piece.save` does
+  that by itself, from each player's `title`; older scores get it when they're rendered again.
+- **Left in Composer:** its pianos, its 16-bit FM sounds, its streaming player, its automatic key and spelling
+  detection (our note names already carry spelling), pedal marks on the page, and its
+  analysis format and checker.
+- **How the notes get written (Kyle's hunch: it makes a big difference to quality):**
+  - Composer stores raw numbers, but its writers composed in a shorthand of note names
+    with a bar check, then compiled it. The shorthand itself was never saved.
+  - Ours are Python: helper functions generate many of the notes. Composer's own test
+    found that code makes repetition so cheap it pulls toward sameness, and that the
+    notes can't be seen without printing them.
+  - That test (four formats, one brief) found the brief shaped the music more than the
+    format did. Its lean: notes written out as text, code only for form and
+    development.
+  - Our blind test (project 28): Kyle heard no big difference. Both notations stay, and
+    sessions try some of each (CLAUDE.md); the log is in that project's README.
+  - Composer also plans themes by name, and checks every return of one against the notes.
+
+## Latest (2026-12-14): The River Under the Ice on VSCO 2 (project 24)
+- Composer's Rachmaninoff-style concerto movement (from Novelty-World) now plays on
+  Salamander and VSCO 2. It shows in the Score window with the playhead following
+  the rubato.
+- **New:**
+  - `continuo/events.py` reads any Composer events score.
+  - `continuo/score.py` covers the full orchestra.
+  - The sampler can hold long notes and stretch 3 semitones past an instrument's range.
+  - Timing sidecars drive the Score window.
+- **Sampler pitch bugs fixed** (Kyle heard wrong notes):
+  - Salamander's B3–C#4 played a semitone sharp in every earlier piano render, in
+    projects 21 and 22.
+  - VSCO's timpani hits were up to 78 cents off; a measured correction now fixes them.
+- **Waiting for Kyle's ears.** See `projects/24-river-under-ice/README.md`.
+
+## Earlier (2026-12-14): sound vocabulary and voice build-up (another session)
 - **`projects/20-terms`:** Kyle names a word, and Claude renders clips of each meaning.
   - Done: "clean", "distortion", "tinny" and "harsh".
   - New voices are in `continuo/synth.py` (glass, keys, pipe, sub, saw, wire, analog,
