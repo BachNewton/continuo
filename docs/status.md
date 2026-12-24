@@ -58,6 +58,13 @@ Read this first in a new session, after CLAUDE.md and docs/taste-profile.md.
   Each staff
   is named twice, the printed instrument and the sound that played it. `Piece.save` does
   that by itself, from each player's `title`; older scores get it when they're rendered again.
+- **Score window, piano roll** (`scoreview/roll.js`): the button at the top right switches
+  between sheet music and a piano roll, where every instrument's notes fall onto a
+  keyboard as wide as the window. An instrument keeps its colour in every piece. The notes come from
+  the score, so they last as long as they're written. Kyle: "It's good", with a short
+  keyboard that leaves room for the notes.
+- **Known fault:** Verovio misreads the fives in `16c-five-over-three` (120 s of sheet music
+  for a 100 s recording), so the sheet view drifts there. The piano roll is right.
 - **Left in Composer:** its pianos, its 16-bit FM sounds, its streaming player, its automatic key and spelling
   detection (our note names already carry spelling), pedal marks on the page, and its
   analysis format and checker.

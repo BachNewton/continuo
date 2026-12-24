@@ -1,4 +1,5 @@
-"""Score: a desktop window that shows the sheet music Claude is writing, live.
+"""Score: a desktop window that shows the music Claude is writing, live, as sheet music
+or as a piano roll. The button at the top right switches between them, mid-play too.
 
 Every time a piece is saved (continuo.score.Piece.save writes renders/scores/*.musicxml
 and the matching WAV) the window redraws within half a second and jumps to that score.
@@ -7,7 +8,7 @@ version of the score on show is drawn when the sound stops.
 The list on the left has a folder per project, and inside it a folder per piece with
 several versions (arrive2-falling, arrive2-lament), newest first. The folder of the
 score on show opens by itself. Drag the list's right edge to make it wider or narrower.
-Open folders and the width are remembered in renders/scores/_view.json.
+Open folders, the width and the view are remembered in renders/scores/_view.json.
 Each staff is named twice: the instrument as sheet music prints it, and in small type
 under it the sound that played it (Violins / Cathedral Strings).
 
@@ -17,6 +18,17 @@ under it the sound that played it (Violins / Cathedral Strings).
     solo   click an instrument's name to hear that part alone, as loud as it is in the
            mix; again for everyone (or Esc, once stopped). While something plays, it carries on from
            the same place. Needs renders/<project>/<name>.parts/ (from Piece.save).
+
+The piano roll (roll.js) fills the window: a keyboard along the bottom, and every
+instrument's notes falling onto it as bars, a colour for each. The piece's name at the
+top left opens the list. Zoom, play and solo work as above, and also:
+
+    space  plays from where the roll is, or stops there
+    wheel  moves through the piece
+    hover  a note to see whose it is, in the names along the top
+
+Its notes are the score's (roll_of), on the same clock as the sheet music, so a note
+lasts as long as it's written.
 
 The sound is the piece's own render (renders/<project>/<name>.wav), started at the
 clicked note's time from Verovio's timemap, which uses the score's tempo. A score with
@@ -38,6 +50,7 @@ import time
 import wave
 import winsound
 import xml.etree.ElementTree as ET
+from fractions import Fraction
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -71,6 +84,7 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
   #zoom { position: fixed; top: 10px; right: 18px; display: flex; gap: 6px; z-index: 2; }
   #zoom button { width: 30px; height: 30px; border-radius: 6px; border: 1px solid #3a3d46;
                  background: #24262c; color: #e8e5de; font-size: 18px; cursor: pointer; }
+  #zoom #other { width: auto; padding: 0 12px; font: inherit; }
   #zoom button:hover { background: #3a3d46; }
   /* Verovio draws in currentColor: light ink on the dark page */
   .page { position: relative; margin-bottom: 12px; content-visibility: auto; }
@@ -86,11 +100,30 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
   #main svg g.note, #main svg g.rest, #main svg g.chord { cursor: pointer; }
   .lights .hover { color: #9fc4ff; }
   .lights .playing { color: #f0b54a; }
+  /* The roll lies over the sheet music, which keeps its size and place underneath */
+  #roll { display: none; position: fixed; inset: 0; z-index: 3; flex-direction: column; background: #1b1c1f; }
+  .rolling #roll { display: flex; }
+  .rolling #zoom { z-index: 5; }
+  .rolling.listing #list, .rolling.listing #edge { position: relative; z-index: 4; }
+  #bar { display: flex; gap: 14px; align-items: center; min-height: 50px; padding: 0 230px 0 10px; background: #141518; }
+  #roll canvas { flex: 1; min-height: 0; width: 100%; display: block; }
+  #bar button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer;
+                padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+  #bar button:not(:disabled):hover { background: #24262c; }
+  #bar button:disabled { cursor: default; }
+  #piece { font-weight: 600 !important; }
+  #players { display: flex; flex-wrap: wrap; }
+  #players i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; }
+  #players .dim { opacity: .4; }
+  #players .mine, #players .under { background: #3a3d46 !important; color: #fff; opacity: 1; }
   #empty { opacity: .5; margin-top: 40vh; text-align: center; }
 </style></head><body>
 <div id="list"></div><div id="edge"></div>
 <div id="main"><div id="empty">No scores yet. They appear here as Claude writes them.</div></div>
-<div id="zoom"><button onclick="zoom(-1)" title="Zoom out (Ctrl -)">&minus;</button>
+<div id="roll"><div id="bar"><button id="piece" onclick="listing()" title="Choose a piece"></button>
+<div id="players"></div></div><canvas></canvas></div>
+<div id="zoom"><button id="other" onclick="setView(!roll.shown()); saveView()">Piano roll</button>
+<button onclick="zoom(-1)" title="Zoom out (Ctrl -)">&minus;</button>
 <button onclick="zoom(1)" title="Zoom in (Ctrl +)">+</button></div>
 <script>
   let timemap = [], timers = [];
@@ -128,7 +161,7 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
     const y = list().scrollTop;
     list().innerHTML = '';
     const file = (s, depth) => row(s.label, s.when, depth, s.name === current ? 'on' : '',
-                                   () => pywebview.api.select(s.name));
+                                   () => { listing(false); pywebview.api.select(s.name); });
     for (const [project, mine] of groupBy(scores, 'project')) {
       if (!folder(project, project, mine.length, 0, 'project')) continue;
       for (const [piece, versions] of groupBy(mine, 'piece')) {
@@ -141,7 +174,24 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
   }
 
   function saveView() {
-    pywebview.api.save_view({ open: [...open], width: Math.round(list().getBoundingClientRect().width) });
+    pywebview.api.save_view({ open: [...open], width: Math.round(list().getBoundingClientRect().width),
+                              roll: roll.shown(), speed: roll.speed });
+  }
+
+  function setView(rolling) {
+    document.body.classList.toggle('rolling', rolling);
+    listing(false);
+    document.getElementById('other').textContent = rolling ? 'Sheet music' : 'Piano roll';
+    document.activeElement?.blur();  // so space plays, and doesn't press the button again
+    stopLights();
+    if (began) schedule();
+    roll.draw();
+  }
+
+  // The list, over the piano roll
+  function listing(on) {
+    document.body.classList.toggle('listing', on);
+    document.activeElement?.blur();
   }
 
   const edge = document.getElementById('edge');
@@ -163,6 +213,8 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
     if (data.view) {  // sent once, when the window opens
       open = new Set(data.view.open);
       if (data.view.width) list().style.width = data.view.width + 'px';
+      if (data.view.speed) roll.speed = data.view.speed;
+      if (data.view.roll) setView(true);
     }
     if (data.current !== current) {  // show where the score is
       current = data.current;
@@ -171,8 +223,10 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
     }
     scores = data.scores;
     drawList();
+    document.getElementById('piece').textContent = '\\u2630\\u2002' + (scores.find(s => s.name === current)?.label || 'Pieces');
     if (data.svg) {
       stopLights();
+      if (!data.same) { asked++; began = null; at = 0; }
       const y = data.same ? main().scrollTop : 0;
       main().innerHTML = data.svg;
       for (const page of main().querySelectorAll('.page')) {  // sized, so it can go undrawn
@@ -182,11 +236,17 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
       main().scrollTop = y;
       timemap = data.timemap || [];
       if (!data.same || !data.solos.includes(solo)) solo = null;
+      if (data.roll) roll.load(data.roll, data.solos);
       findParts(data.parts, data.solos);
+      if (began) schedule();
     }
   }
 
-  function zoom(step) { pywebview.api.zoom(step); }
+  function zoom(step) {
+    if (!roll.shown()) { pywebview.api.zoom(step); return; }
+    roll.speed *= step > 0 ? 1.15 : 1 / 1.15;
+    saveView();
+  }
 
   // tell Python how wide the paper can be, so the score never needs a sideways scroll
   const paperWidth = () => main().clientWidth - 48 - 6;  // 6 px slack for rounding
@@ -206,7 +266,7 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
     timers.forEach(clearTimeout); timers = [];
     for (const id of [...lit.keys()]) unlight(id);
   }
-  function stop() { stopLights(); asked++; began = null; pywebview.api.stop(); }
+  function stop() { stopLights(); asked++; at = clock(); began = null; roll.draw(); pywebview.api.stop(); }
 
   // Solo. `parts`: [{name, short, staves}] from the top of the score; `solos`: the names
   // that have a recording of their own.
@@ -230,12 +290,13 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
     main().classList.toggle('solo', solo !== null);
     for (const g of main().querySelectorAll('[data-part]'))
       g.classList.toggle('mine', g.dataset.part === solo);
+    roll.drawPlayers();
   }
 
   function setSolo(name) {
     solo = name;
     drawSolo();
-    if (began) play(began.ms + performance.now() - began.at);
+    if (began) play(clock());
   }
 
   // The clear layer over a note's page: the same frame as the music, with nothing in it
@@ -265,6 +326,7 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
   const lit = new Map();  // note id -> its lit copy
   function unlight(id) { lit.get(id)?.remove(); lit.delete(id); }
   function light(ids, on) {
+    if (roll.shown()) return;  // the sheet music is out of sight
     for (const id of ids || []) {
       unlight(id);
       const g = on && document.getElementById(id);
@@ -282,21 +344,31 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
   });
 
   let began = null;  // what's playing: from which ms of the piece, and when that was
+  let at = 0;  // where the music stands when nothing plays, in ms
   let asked = 0;
+  const clock = () => began ? Math.min(began.ms + performance.now() - began.at, Math.max(roll.end, began.ms)) : at;
+  function seek(ms) { at = Math.min(Math.max(ms, 0), roll.end); roll.draw(); }
+
   async function play(from) {  // a note's id, or ms from the start
     stopLights();
     const mine = ++asked;
     const startMs = await pywebview.api.play(from, solo);
     if (mine !== asked) return;  // a later click has taken over
+    at = clock();
     began = startMs === null ? null : { ms: startMs, at: performance.now() };
-    if (!began) return;
+    roll.draw();
+    if (began) schedule();
+  }
+
+  // From where the playing is: light each note as it comes, and finish at the end
+  function schedule() {
+    const now = began.ms + performance.now() - began.at;
     for (const ev of timemap) {
-      if (ev.tstamp < startMs - 1) continue;
-      timers.push(setTimeout(() => { light(ev.off, false); light(ev.on, true); },
-                             ev.tstamp - startMs));
+      if (ev.tstamp < now - 1) continue;
+      timers.push(setTimeout(() => { light(ev.off, false); light(ev.on, true); }, ev.tstamp - now));
     }
     const end = timemap.length ? timemap[timemap.length - 1].tstamp : 0;
-    timers.push(setTimeout(() => { stopLights(); began = null; }, end - startMs + 1500));
+    timers.push(setTimeout(() => { stopLights(); at = clock(); began = null; roll.draw(); }, end - now + 1500));
   }
 
   document.addEventListener('click', e => {
@@ -310,12 +382,16 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
   document.addEventListener('keydown', e => {
     if (e.key === ' ' || e.key === 'Escape') {
       e.preventDefault();
-      if (e.key === 'Escape' && !began && solo) setSolo(null); else stop();
+      if (e.key === 'Escape' && document.body.classList.contains('listing')) listing(false);
+      else if (e.key === 'Escape' && !began && solo) setSolo(null);
+      else if (e.key === ' ' && roll.shown() && !began) { if (!e.repeat) play(at < roll.end ? at : 0); }
+      else if (!e.repeat) stop();
     }
     if (e.ctrlKey && (e.key === '=' || e.key === '+')) { e.preventDefault(); zoom(1); }
     if (e.ctrlKey && e.key === '-') { e.preventDefault(); zoom(-1); }
   });
-</script></body></html>"""
+</script><script>/*roll.js*/</script></body></html>""".replace(
+    "/*roll.js*/", Path(__file__).with_name("roll.js").read_text(encoding="utf8"))
 
 
 def place(files):
@@ -373,6 +449,63 @@ def follow(timemap, timing):
              secs[-1] + (q - beats[-1]) * hi if q > beats[-1] else np.interp(q, beats, secs))
         ev["tstamp"] = float(t) * 1000
     return timemap
+
+
+def roll_of(path, timemap):
+    """The score's notes for the piano roll, timed by the sheet music's own timemap:
+    {"parts": [name], "notes": [[part, midi, start ms, end ms]], "bars": [ms]}. Tied notes
+    are one note. On a percussion staff the pitch only says which line it's written on, so
+    midi is None."""
+    root = ET.parse(path).getroot()
+    beats, ms = [ev["qstamp"] for ev in timemap], [ev["tstamp"] for ev in timemap]
+    notes, bars = [], []
+    for i, part in enumerate(root.iter("part")):
+        start, per_beat, shift, drum = Fraction(0), 1, 0, False
+        held = {}  # midi -> the note a tie carries on
+        for measure in part.iter("measure"):
+            if i == 0:
+                bars.append(start)
+            t = longest = last = Fraction(0)
+            for el in measure:
+                length = Fraction(el.findtext("duration") or 0) / per_beat
+                if el.tag == "attributes":
+                    per_beat = int(el.findtext("divisions") or per_beat)
+                    if el.find("transpose") is not None:
+                        shift = (int(el.findtext("transpose/chromatic") or 0)
+                                 + 12 * int(el.findtext("transpose/octave-change") or 0))
+                    if el.find("clef") is not None:
+                        drum = el.findtext("clef/sign") == "percussion"
+                elif el.tag == "backup":
+                    t -= length
+                elif el.tag == "forward":
+                    t += length
+                elif el.tag == "note":
+                    if el.find("chord") is None:
+                        last, t = t, t + length
+                    if el.find("rest") is None:
+                        pitch = el.find("pitch")
+                        midi = None if drum or pitch is None else (
+                            12 * (int(pitch.findtext("octave")) + 1) + "C D EF G A B".index(pitch.findtext("step"))
+                            + round(float(pitch.findtext("alter") or 0)) + shift)
+                        ties = {x.get("type") for x in el.findall("tie")}
+                        on, off = start + last, start + last + length
+                        note = held.pop(midi, None) if "stop" in ties else None
+                        if note is not None and note[3] == on:
+                            note[3] = off
+                        else:
+                            note = [i, midi, on, off]
+                            notes.append(note)
+                        if "start" in ties:
+                            held[midi] = note
+                longest = max(longest, t)
+            start += longest
+
+    def at(beat):
+        return round(float(np.interp(float(beat), beats, ms)), 1)
+
+    return {"parts": [p.findtext("part-name") or "" for p in root.iter("score-part")],
+            "notes": sorted(([p, m, at(on), at(off)] for p, m, on, off in notes), key=lambda n: n[2]),
+            "bars": [at(b) for b in bars]}
 
 
 def write_from(wav, start_s, out=PLAY_FILE):
@@ -455,13 +588,14 @@ class Api:
             files = self.scores()
             if self.current is None and files:
                 self.current = files[0].name
-            svg, timemap, parts = None, [], []
+            svg, timemap, parts, roll = None, [], [], None
             path = SCORES / self.current if self.current else None
             if page and path and path.exists():
                 svg, timemap = self.render(path)
                 parts = parts_of(path)
+                roll = roll_of(path, timemap) if timemap else None
             data = {"current": self.current, "same": same, "svg": svg, "timemap": timemap,
-                    "view": self._view, "parts": parts,
+                    "view": self._view, "parts": parts, "roll": roll,
                     "solos": [p["name"] for p in parts if solo_for(self.current, p["name"]).exists()],
                     "scores": [{"name": f.name, "project": project, "label": label, "piece": piece,
                                 "when": when(f.stat().st_mtime)}
