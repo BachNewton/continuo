@@ -11,6 +11,8 @@
   memories, kids, generations, ambient spaces.
 
 **Kyle's direction:**
+- **Any length.** "I'd rather do whatever length we want, and she can cut it down to whatever she likes inside of it. I'll
+  make this piece for me, and she can sample it." So sections should cut out cleanly.
 - Simple, beautiful and delightful without distracting. He wants to experiment.
 - The look is 1970s sci-fi, but it feels early 20th century to him.
 - Ideas to play with: Rachmaninoff, Gershwin, Philip Glass, Debussy preludes, Chopin, lo-fi.
@@ -785,7 +787,7 @@ New clips go on the Score app's "To listen" list (`continuo/listening.py`); his 
 | 47–48 | Ending | G |
 
 What is strange: the first tune never comes back, not even in Coming home; the climb happens once; the dream's groove
-stops as soon as it's established. The client asked for about two minutes.
+stops as soon as it's established.
 
 **Ways to answer those, not agreed yet:**
 - *21c's heartbreaking part.* "A violin line and a dream sequence with completely new chords moving into a grandparent
@@ -794,7 +796,6 @@ stops as soon as it's established. The client asked for about two minutes.
   and 21c's Am7♭5 goes through his own bar 8 (D7♭9) to G/B. It also brings the first tune back.
 - *The dream dry* (`dry_dream.py`), as a second dream. The cello plucks are one new place for the pizzicato.
 - *The climb a second time*, bigger, into the dry dream.
-- Everything together would run well past the two minutes the client asked for.
 - *Something that yearns while his tune holds.* "There's something in it that I feel like is missing in our piece." Two
   models, for study only, none of their notes in our music:
   - `yearning.py`: the inner line under Gershwin's Rhapsody in Blue love theme.
