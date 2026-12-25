@@ -422,14 +422,15 @@ def save_solos(name, parts):
 def split_voices(notes):
     """A staff's notes as (upper, lower): two voices where some notes are held while
     others move, one (all upper) where they all go together. At each onset, a note that
-    lasts past the next onset on the staff is held; the held notes and the moving ones
+    lasts past the next onset on the staff, or past a shorter note of its chord, is held; the held notes and the moving ones
     part ways, and the higher of the two is the upper voice until both have ended."""
     upper, lower = [], []
     onsets = sorted({n.onset for n in notes})
     held_up, until = True, F(0)  # which voice holds, and for how long
     for on, nxt in zip(onsets, onsets[1:] + [None]):
         group = [n for n in notes if n.onset == on]
-        held = [n for n in group if nxt is not None and n.onset + n.dur > nxt]
+        over = min([on + n.dur for n in group] + ([nxt] if nxt is not None else []))
+        held = [n for n in group if on + n.dur > over] if len({n.dur for n in group}) > 1 or nxt is not None else []
         moving = [n for n in group if n not in held]
         pitch = lambda ns: float(np.mean([midi(n.name) for n in ns]))
         if on >= until:

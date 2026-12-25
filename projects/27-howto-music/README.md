@@ -841,3 +841,34 @@ stops as soon as it's established.
 Draft 1 is clip 57 on "To listen", with its sheet music (`journey.py score` writes only that). It is composed in Python,
 from Kyle's MuseScore file. The kick keeps one level throughout while the other parts are moved section by section;
 the dream with everything measures as the loudest section. No gaps or clicks at the joins. Kyle hasn't reacted yet.
+
+**Kyle's notes on draft 1, and the plan for draft 2.** Measures are draft 1's. "Clip" means he picks by ear first.
+
+| where | what he said | draft 2 |
+|---|---|---|
+| start | "opens a bit abruptly ... a little intro or a little quiet" | two bars: strings fade in on G, the triplets alone, and the coming-home gesture (D B G, D) once on soft piano |
+| 2–3 | "strings are still absent" | violins climb D D♯ E over their held B |
+| 3–8 | guitar "so quiet"; "can't just cut out at measure 6. It at least needs to resolve" | louder, on through the D7♭9 to the G of 9 |
+| 7 | piano's A on beat 3 "sounds a bit electronic" | the A measures nearly pure, its two sides barely alike; bring them together, or another touch or piano |
+| 17 | into the synth strings "too quickly ... almost like it sneaks up on you" | from 9 to about 20 (it took one bar); every other change gradual too |
+| 21–23 | the harp shouldn't carry it; nor strings | warm synth, overlapping the harp in 20 |
+| 29 | viola "too harsh" | clip: the viola softened, a section, a horn |
+| 37 | low guitar strings "a lot louder"; synth "a bit louder"; guitar's first chord "abrupt" | low strings recorded apart from the tune; synth +3 dB; low strings start in 35 |
+| 37 | perhaps drop the piano, but "something needs to take the other hand" | clip: with it, or the synth on both hands with a sound for each |
+| all | pulse "a tad bit louder" | +1.5 dB |
+| 45–46 | the viola can't play the repeated E's; "needs to resolve to something in 47" | guitar keeps the tune, down to D over a soft C chord |
+| 64 | can't hear the harp: "too low or too quiet" | up an octave, +4 dB |
+| 68 | abrupt: fade things, or "a bit of a rest" | one extra bar ringing out, no kick |
+| 72 | the marimba has a hand and the melody | marimba the threes, plucked cellos the fives, dry piano the tune |
+| 72 | the piano's low note to double the kick pedal, perhaps an octave up as well | on every kick, short, the upper octave louder |
+| 76 | the deep piano wants "a rhythm of its own" | beats 1, 2½ and 4; with the kick's hits too from 80 |
+| 76 | not the marimba; plucked cello? | clip: cello alone, or with a quiet harp two octaves up |
+| before 84 | the dreams go on "for too long"; call back to something | eight bars of the first tune, soft piano and real strings, with the coming-home gesture in its gaps |
+| 84 | "way too loud. You don't need to bump the volume" | no section is turned up; parts enter over the first bars |
+| 84 | everything at once "might be too much"; guitar to "lead a driving rhythm" | one player a job: viola tune, guitar the kick's rhythm (clip), piano five against three, horn late; no pulse, warble or warm synth |
+| 84 | viola can be "really beautiful", but no control: harsh, breathy | one dynamic a phrase with a swell, chosen joins, several takes |
+| 92–93 | can the viola play it? "open to ideas" | viola holds the E, guitar plays the quick ones |
+| 96 | "We need it sooner ... little teasers", like Tchaikovsky | its gesture once in the intro, twice in 47–52, three times before 84; whole only at 96 |
+| end | "The final harp note can be a whole note" | whole, and left to ring |
+
+He asked that nothing be edited while he listens: a new version gets a new name, and the one he has open stays as it is.

@@ -20,7 +20,6 @@ import cradle_orbit as co
 import dream_first as d
 import dry_dream as dry
 import full_15a as f
-import low_guitar
 import pulse
 import real_kick
 import taking_turns as tt
@@ -47,14 +46,14 @@ FORM = [("The past", "his", 1, 8, ""), ("Opening up", "his", 9, 16, ""), ("The f
         ("The dream, everything", "his", 27, 34, "all"), ("", "his", 35, 38, "leave"),
         ("Coming home", "his", 39, 46, ""), ("Ending", "his", 47, 48, "")]
 # dB against the soft piano, over the bars where each plays
-LEVELS = dict(rh=0, lh=0, answer=0, harp=LEVEL["harp"] + f.HARP + 5, fives=-3, threes=-4, synth=-1, viola=3, guitar=3, low=1, horn=1.5, warble=-1, pulse=-3,
+LEVELS = dict(rh=0, lh=0, answer=0, harp=LEVEL["harp"] + f.HARP + 5, fives=-3, threes=-4, synth=-1, viola=3, guitar=3, horn=1.5, warble=-1, pulse=-3,
               lead=-2, roll=0, dry5=0, dry3=-2, drybass=-4, drytune=3, **{st: LEVEL[st] for st in STRINGS})
 # how loud each section is to be, dB against the first; the mix is ridden toward it, no more than RIDE
 ARC = {"": None, "The past": 0, "Opening up": 1, "The future": 1, "The rhythm alone": -2, "The dream gathers": 0, "The dream on guitar": 2, "21c's passage": 0,
        "The first tune, far from home": 0, "The climb again": 2.5, "The dream dry: piano": 0, "cellos and marimba": .5, "sequencer": 1.5,
        "The dream, everything": 6, "Coming home": 1, "Ending": -1}
 RIDE = 7
-SHOWN = "Short scores for Kyle/00 - The journey, draft 1"
+SHOWN = "Short scores for Kyle/00 - The journey, draft 2"
 MODERN = {"The future": .95, "one": .5, "bare": .5, "two": .5, "leave": .5, "all": .6, "21c": .4, "climb": .15}  # how much of the strings is synth
 
 
@@ -117,6 +116,8 @@ def gathered():
             hits += [(at - (first - 1) * 4 + to, force, second) for at, force, second in p.hits if (first - 1) * 4 <= at < last * 4]
         else:
             hits += [(to + 4 * b + q, 1 - .2 * bool(q), bool(q)) for b in range(last - first + 1) for q in (0, .5)]
+    first = next(n for n in parts["vn"] if n.name == "d4")  # the violins climb D D# E over their held B, with the cellos
+    parts["vn"] += [replace(first, onset=F(q), name=k, at=his.when(F(q))) for q, k in ((4, "d#4"), (8, "e4"))]
     for st in STRINGS:  # a note held over a join keeps its bow
         joined = []
         for n in sorted(parts[st], key=lambda n: n.onset):
@@ -174,7 +175,6 @@ def perform():
     x["viola"] = kept("viola", parts["viola"], lambda: au.on_beat(np.asarray(au.MANY["viola-octave-lower"](parts["viola"], 64), float), parts["viola"], 1)[0])
     top = [replace(n, at=Loop.LEAD + float(n.onset) * BEAT) for n, _ in tunes]
     x["guitar"] = kept("guitar", top, lambda: au.on_beat(vd.strummed(vd.fingered(tunes), 64, size), top, 0)[0])
-    x["low"] = kept("low", parts["lh"][:60], lambda: low_guitar.guitar("Acoustic Nylon"))
     muse.BAND.setdefault("horn", ("Horn in F", "treble", "Muse Brass/French Horn"))
     horn = written(vd.HORN, every, "horn")
     x["horn"] = kept("horn", horn, lambda: au.on_beat(muse.ride(muse.play(flat(horn), 64, "4/4", "horn"), flat(horn), 64), horn, 0)[0])
@@ -252,7 +252,6 @@ def perform():
     far = far * 10 ** ((level + LEVELS["warble"] - raw["warble"]) / 20)
     # who steps forward when
     x["rh"] = x["rh"] * steps(size, [(0, f.RIGHT), (up - .5, f.RIGHT), (up, f.RIGHT + 3), (up + 7.5, f.RIGHT + 3), (up + 8, f.RIGHT)])
-    x["low"] = x["low"] * steps(size, [(2, -60), (2.5, 0), (5, 0)])
     x["warble"] = x["warble"] * steps(size, [(first, -60), (first + .9, -60), (first + 2, 0), (two, 0), (two + 1, -3), (two + 8, 0), (two + 10, 0), (two + 10.5, -60), (every - .5, -60), (every, -2), (every + 8, 0), (every + 12, -20)])
     for k in ("fives", "threes"):
         x[k] = x[k] * steps(size, [(two - .5, 0), (two + .5, -4), (two + 7.5, -4), (two + 8.5, 0), (every - .5, 0), (every, -3), (every + 8, -1)])
@@ -296,7 +295,7 @@ def score():
     INSTRUMENTS.update({k: v for k, v in old.items() if k in ("hn", "mar")} | WRITTEN | {k: v for k, v in old.items() if k not in ("hn", "mar", *WRITTEN)})
     parts, tunes, hits, his = gathered()
     theirs = d.compose()
-    p = Loop("The long way round: the journey, draft 1", bpm=64, key_sharps=1)
+    p = Loop("The long way round: the journey, draft 2", bpm=64, key_sharps=1)
     p.voices = True
 
     def put(staff, notes, up=0):
@@ -325,8 +324,6 @@ def score():
     put("hn", written(vd.HORN, every))
     put("harp", [replace(n, onset=n.onset + (up + 3) * 4) for n in written(climb.UP, 0)] +
         [replace(model, onset=F((up + 4 + b) * 4) + F(i, 2), name=k, dur=F(1, 2), hold=F(1, 2), secs=BEAT / 2) for b, row in enumerate(climb.ROLL) for i, k in enumerate(row.split())])
-    rows = low_guitar.his_left_hand()
-    put("gtr", [replace(model, onset=F(b * 4) + at, name=k, dur=F(1, 3), hold=F(1, 3), secs=BEAT / 3) for b in (2, 3, 4) for at, k in rows[b]])
     put("gtr", [n for string in vd.fingered(tunes) for n in string])
     dreams = [q for q in plan()[0] if q[4] in ("bare", "one", "two", "leave", "all")]
     onsets = sorted({(F(q).limit_denominator(16), dub) for q, _, dub in hits})
@@ -360,7 +357,7 @@ def alone(x, size):
     dry5, dry3, tune = x["dry5"], x["dry3"], x["drytune"]
     (up,), (every,) = begins("climb"), begins("all")
     out = {"piano": x["rh"] + x["lh"] + x["answer"] + x["fives"] + x["threes"] + x["drybass"] + (dry5 + dry3 + tune) * piano,
-           "mar": dry3 * plucks + tune * (plucks + seq), "solo viola": x["viola"], "hn": x["horn"], "gtr": x["guitar"] + x["low"], "harp": x["harp"] + x["roll"],
+           "mar": dry3 * plucks + tune * (plucks + seq), "solo viola": x["viola"], "hn": x["horn"], "gtr": x["guitar"], "harp": x["harp"] + x["roll"],
            "synth high": x["lead"] + x["synth"] * .5 + dry3 * seq, "synth low": x["synth"] * .5 + dry5 * seq, "beat": x["warble"] + x["pulse"], "kick": x["kick"],
            **{st: x[st] for st in STRINGS}}
     out["vc"] = out["vc"] + dry5 * plucks
