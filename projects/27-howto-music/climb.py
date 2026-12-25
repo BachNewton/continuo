@@ -5,9 +5,8 @@ something, even if that means we have to add something new."
 Bars 9 to 16. Smooth bows are the sound; the tremolo is a shimmer about 10 dB under them, its top taken off, only in bars
 11 and 12. The strings start low and swell, the violas join the cellos' climb an octave up from bar 10, and at Cmaj9:
 
-    climb-again-1-violins   a high violin line opens over the wider chord: G, B, up to D, and down
-    climb-again-2-harp      the harp runs up through G7 into the chord and keeps rolling
-    climb-again-3-both      both
+    climb-warm-synth    the warm synth sings a high line over the wider chord, G, B, up to D, and down (it was violins: "Try
+                        the warm synth"), and the harp runs up through G7 into the chord and keeps rolling, louder
 
 He hears it "as a callback not an opening". The piano's tune stays on top (RH), with the violins under it and the harp well up.
 His notes are all as he wrote them.
@@ -24,7 +23,7 @@ import cradle_orbit as co
 import full_15a as f
 import real_kick
 import taking_turns as tt
-from continuo import SR, muse
+from continuo import SR, hybrid, muse
 from continuo.audio_io import write_wav
 from continuo.mix import lufs, match_lufs, pad_to
 from continuo.score import RENDERS, by_staff, plate_shares
@@ -66,17 +65,18 @@ if __name__ == "__main__":
     shake = bow(line(8, "b3+g4:4 | b3+g4:4", "trem"), "vn") + bow(line(8, "e4:4 | f4:4", "trem", "va"), "va")
     shake = sosfilt(butter(2, 2200, fs=SR, output="sos"), shake, axis=0)
     base["shimmer"] = at(shake, LEVEL["vn"] - 1) * over((2, -14), (3.7, 2), (4.05, 0), (4.3, -60))
-    high = at(bow(line(16, HIGH), "vn"), LEVEL["vn"] - 3) * over((4, 0), (5.5, 2), (8, -2))
+    lead = hybrid.voice([replace(n, at=None, secs=None) for n in line(16, HIGH)], 64, 0.35, width=0.3)
+    high = at(fit(np.pad(lead, ((round(Loop.LEAD * SR), 0), (0, 0)))), LEVEL["vn"] - 2) * over((4, 0), (5.5, 2), (8, -2))
     hp = Loop("", bpm=64)
     for a, ks, n, _ in read(UP):
         hp.play(12 + a, ks, 40 + int((a - 2) * 8), n, until=16, staff="harp")
     for b, row in enumerate(ROLL):
         for i, k in enumerate(row.split()):
             hp.play(16 + b * 4 + F(i, 2), [k], 46 - (0 if i == 0 else 6), F(1, 2), until=20 + b * 4, staff="harp")
-    harp = at(fit(by_staff(hp.stems())["harp"]), 1)
+    harp = at(fit(by_staff(hp.stems())["harp"]), 5)
     hits = [(p.when(q) - (FIRST - 1) * 4 * BEAT, force, second) for q, force, second in p.hits if (FIRST - 1) * 4 <= q < LAST * 4]
     kick = real_kick.played("pedal", hits, size)
-    for name, more in (("1-violins", {"high": high}), ("2-harp", {"harp": harp}), ("3-both", {"high": high, "harp": harp})):
+    for name, more in (("warm-synth", {"high": high, "harp": harp}),):
         parts = base | more
         wet = plate_shares(parts, decay_s=2.6, predelay_ms=30, hp_hz=200)
         parts = {k: x + 0.26 * wet[k][:size] for k, x in parts.items()}
@@ -84,7 +84,7 @@ if __name__ == "__main__":
         fade = (np.minimum(1, np.arange(size)[::-1] / (2 * SR)) * np.minimum(1, np.arange(size) / 96))[:, None]
         x = match_lufs((sum(parts.values()) + kick * 10 ** ((real_kick.felt(ref) + 1 - real_kick.felt(kick)) / 20)) * fade, -20)
         x = x * min(1, 10 ** (-1 / 20) / abs(x).max())
-        write_wav(RENDERS / OUT / f"climb-again-{name}.wav", x, norm=False)
+        write_wav(RENDERS / OUT / f"climb-{name}.wav", x, norm=False)
         by = lambda y: [float(round(10 * np.log10(np.mean(y[round(b * 4 * BEAT * SR):round((b + 1) * 4 * BEAT * SR)] ** 2) + 1e-12), 1)) for b in range(bars)]
         bows = sum(parts[st] for st in STRINGS)
         print(f"{name}: {size / SR:.1f} s, {lufs(x):.1f} LUFS, peak {20 * np.log10(abs(x).max()):.1f}\n  strings by bar {by(bows + parts['join'] + parts.get('high', 0))}\n"

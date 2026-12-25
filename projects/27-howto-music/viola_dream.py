@@ -1,12 +1,13 @@
-"""The dream led by the viola, an octave below where he wrote the tune ("I think this works"), and what goes with it. From his
-notes on the first round:
+r"""The dream led by the viola, an octave below where he wrote the tune ("I think this works"), and what goes with it:
 
-    viola-horn      the horn "can't lead, maybe it can accompany": a slow line under the viola that leans and falls, D C# B C
-    viola-flute     the flute "should accompany lower": two notes a bar, down by step or third, in its low register
-    viola-synth-five, viola-synth-three    the warm synth lead "playing one of the dream's arpeggios": the fives, or the threes
-    guitar-chords   the nylon guitar leading "with chords not notes": his tune on top of a rolled chord on every beat
+    viola-horn-louder    a slow line under the viola that leans and falls, D C# B C. "Can't hear it, string quieter, horn louder."
+    viola-synth-fades    the warm synth plays the dream's arpeggios: "would it be crazy to fade between them which hand it gets?"
+    guitar-chords-ring   the nylon guitar leads "with chords not notes": his tune on top of a rolled chord on every beat.
+                         "We keep this. We need some lower strings to ring too": the two lowest ring through the bar.
 
-    .venv\\Scripts\\python projects\\27-howto-music\\second_round.py [names]
+A flute was tried beside the viola: "Don't like flute here."
+
+    .venv\Scripts\python projects\27-howto-music\viola_dream.py [names]
 """
 import sys
 from dataclasses import replace
@@ -29,7 +30,6 @@ from sketches import OUT
 FIRST, LAST = 24, 34  # bars, from 0
 # from bar 27, a bar for each |
 HORN = "d4:4 | e4:2 d4:2 | d4:2 c#4:2 | c#4:4 | d4:2 b3:2 | b3:4 | d4:2 c4:2 | c4:4"
-FLUTE = "b4:2 a4:2 | b4:2 a4:2 | a4:2 f#4:2 | a4:2 f#4:2 | b4:2 g4:2 | b4:2 g4:2 | a4:2 g4:2 | g4:2 e4:2"
 # under his tune, by the bar they start in: bass, then what the fingers hold
 HOLD = {27: "g2 g3 b3 f#4", 29: "f#2 a3 d4 e4", 31: "e2 g3 b3 d4", 33: "a2 g3 c4 d4"}
 ROLL = 0.02  # seconds from string to string
@@ -47,41 +47,37 @@ def led(name):
     return x
 
 
-def guitar():
-    """His tune an octave down, and under each of its notes the chord, rolled up from the bass on the first beat of a chord."""
+def fingered(tune):
+    """`tune`: [(note, his bar)], notes an octave below his. Five strings, lowest first. The lowest two ring through the bar;
+    the bass is struck again halfway through its chord. The upper ones follow the tune, a beat at a time."""
     strings = [[] for _ in range(5)]
-    for n in au.down([n for n in p.notes if n.staff == "song" and n.onset < LAST * 4]):
-        now = int(n.onset // 4) + 1
-        bass, *inner = HOLD[max(b for b in HOLD if b <= now)].split()
+    for n, bar in tune:
+        bass, *inner = HOLD[max(b for b in HOLD if b <= bar)].split()
+        put = lambda i, k, vel, beats: strings[i].append(replace(n, at=None, secs=None, name=k, vel=vel, dur=F(beats), hold=F(beats)))
         strings[4].append(replace(n, at=None, secs=None, vel=66))
-        if n.onset % 1:
-            continue
-        for i, k in enumerate(inner):
-            if midi(k) < midi(n.name) - 1:
-                strings[1 + i].append(replace(n, at=None, secs=None, name=k, vel=50))
-        if n.onset % 8 == 0:
-            strings[0].append(replace(n, at=None, secs=None, name=bass, vel=58, dur=F(4), hold=F(4)))
-    out = np.zeros((round((s.bars + 12) * bar), 2))
+        if n.onset % 4 == 0:
+            put(0, bass, 64, 4)
+            put(1, inner[0], 58, 4)
+        if n.onset % 1 == 0:
+            for i, k in enumerate(inner[1:]):
+                if midi(k) < midi(n.name) - 1:
+                    put(2 + i, k, 50, n.dur)
+    return strings
+
+
+def strummed(strings, bpm, size):
+    out = np.zeros((size, 2))
     for i, ns in enumerate(strings):
-        x = pad_to(muse_guitar.play([replace(n, at=None) for n in around(ns, bpm)], bpm, sound="Acoustic Nylon"), len(out))[:len(out)]
+        x = pad_to(muse_guitar.play(ns, bpm, sound="Acoustic Nylon"), size)[:size]
         a = round(i * ROLL * SR)
-        out[a:] += x[:len(out) - a]
-    return au.on_beat(out, song, 1)[0]
-
-
-def breaths(notes):
-    """The recorded flute, one note at a time: each has faded out when the next one starts. (In the first round it had the
-    pedal's lengths, and "another note would start before the first note would end".)"""
-    out = 0
-    for i, n in enumerate(notes):
-        x = np.asarray(au.vsco([n], bpm, "fl"), float)
-        end = round((n.at + float(n.dur) * 60 / bpm) * SR)
-        x = pad_to(x, max(len(x), end))
-        x[end - round(.07 * SR):end] *= np.linspace(1, 0, round(.07 * SR))[:, None] ** 2
-        x[end:] = 0
-        size = max(len(x), len(out) if i else 0)
-        out = pad_to(x, size) + (pad_to(out, size) if i else 0)
+        out[a:] += x[:size - a]
     return out
+
+
+def guitar():
+    tune = [(n, int(n.onset // 4) + 1) for n in au.down([n for n in p.notes if n.staff == "song" and n.onset < LAST * 4])]
+    strings = [[replace(n, at=None) for n in around(ns, bpm)] for ns in fingered(tune)]
+    return au.on_beat(strummed(strings, bpm, round((s.bars + 12) * bar)), song, 1)[0]
 
 
 def finished(x):
@@ -110,20 +106,20 @@ if __name__ == "__main__":
         flat = [replace(n, at=None, secs=None) for n in ns]
         x, k, _ = au.on_beat(muse.ride(muse.play(flat, bpm, "4/4", "horn"), flat, bpm), ns, 0)
         print(f"  horn moved {-k / SR * 1000:.0f} ms")
-        return rest + viola + like(finished(x), viola, -4)
+        softer = sum(wet[st] for st in ("vn", "va", "vc", "cb")) * (1 - 10 ** (-5 / 20))
+        return rest - softer + viola * 10 ** (-2 / 20) + like(finished(x), viola, 1)
 
-    def flute():
-        return rest + viola + like(finished(breaths(line(FLUTE, "fl"))), viola, -4)
+    def synth():
+        """Four bars on the left hand's fives, four on the right hand's threes, a bar to cross. The piano keeps both, further back."""
+        out = rest + viola
+        t = (np.arange(size) / SR - p.LEAD) / (240 / bpm) - FIRST  # bars into the clip
+        right = np.interp(t, [3.5, 4.5, 7.5, 8.5], [0, 1, 1, 0])[:, None]
+        for hand, share in (("five", np.sqrt(1 - right)), ("three", np.sqrt(right))):
+            x = like(finished(hybrid.voice([replace(n, at=None, secs=None) for n in around(p.hands[hand], bpm)], bpm, 0.35, width=0.3)), wet[hand], 4)
+            out = out + x * share - wet[hand] * share * .5
+        return out
 
-    def synth(hand):
-        notes = [replace(n, at=None, secs=None) for n in around(p.hands[hand], bpm)]
-        x = finished(hybrid.voice(notes, bpm, 0.35, width=0.3))
-        now = co.loudness(x[first:b], 0.02)
-        print(f"  synth {hand}: rises and falls {np.ptp(np.percentile(now, [10, 90])):.1f} dB", flush=True)
-        return rest - wet[hand] + viola + like(x, wet[hand], 3)
-
-    MAKE = {"viola-horn": horn, "viola-flute": flute, "viola-synth-five": lambda: synth("five"), "viola-synth-three": lambda: synth("three"),
-            "guitar-chords": lambda: rest + like(finished(guitar()), wet["song"], 1)}
+    MAKE = {"viola-horn-louder": horn, "viola-synth-fades": synth, "guitar-chords-ring": lambda: rest + like(finished(guitar()), wet["song"], 1)}
     for name, make in MAKE.items():
         if sys.argv[1:] and name not in sys.argv[1:]:
             continue

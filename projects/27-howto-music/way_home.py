@@ -14,7 +14,8 @@ brings his first tune back, which his piece never does.
 
 "Lovely beautiful", and "both the short and long work". 21c gives the violins' line to the harp as well, in unison, and beside
 its plucks their bows were heard to speak late. So every section is moved until it speaks on the beat, and the harp's notes
-go to the piano (way-home-piano) or, an octave lower, to the solo viola he chose for the dream (way-home-viola).
+go to the piano (way-home-piano) ("Better"); the solo viola on
+them was "too close ... too breathy, it's not gentle".
 
     .venv\\Scripts\\python projects\\27-howto-music\\way_home.py
 """
@@ -68,7 +69,7 @@ if __name__ == "__main__":
     _, his = f.compose()
     theirs = d.compose()
     asleep = {id(n) for hand in his.hands.values() for n in hand}
-    for name, route in (("piano", ROUTES["1"]), ("viola", ROUTES["1"])):
+    for name, route in (("piano", ROUTES["1"]), ("piano-short", ROUTES["2"])):
         if sys.argv[1:] and name not in sys.argv[1:]:
             continue
         parts, hits, to, marks, edges = {}, [], 0, [], []
@@ -104,7 +105,7 @@ if __name__ == "__main__":
             y = fit(tt.soft_piano(parts[k], 64))
             x[k] = fit(delay(y, 1.5 * BEAT / 4, feedback=0.45, mix=0.22)) if k in ("threes", "fives") else y
         x["song"] = fit(f.keys(parts["song"], 64, "Upright Piano"))
-        x["harp"] = fit(tt.soft_piano(parts["harp"], 64) if name == "piano" else spoken(audition.MANY["viola-octave-lower"](parts["harp"], 64), audition.down(parts["harp"]), "viola"))
+        x["harp"] = fit(tt.soft_piano(parts["harp"], 64))
         for st in STRINGS:
             flat = parts[st]
             bow = fit(spoken(muse.ride(muse.play(flat, 64, "4/4", st), flat, 64), flat, st))

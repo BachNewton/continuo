@@ -320,28 +320,36 @@ class Piece:
                                   overrideStatus=True)
                 part.insert(F(i) * F(bar), m)
         # labels go in after the notes: append() places notes after the last element
+        def mark_at(part, onset, el):
+            bars = part.getElementsByClass(stream.Measure)  # a staff in two voices is made of bars, and prints only what's in them
+            if bars:
+                home = [m for m in bars if m.offset <= onset][-1]
+                home.insert(onset - home.offset, el)
+            else:
+                part.insert(onset, el)
+
         for onset, sharps in self.keys:
             for part in parts.values():
-                part.insert(onset, key.KeySignature(sharps))
+                mark_at(part, onset, key.KeySignature(sharps))
         for onset, bpm, text, st in self.tempos:
             home = parts.get(st, top)
             if bpm is not None:
                 mark = tempo.MetronomeMark(number=round(bpm, 2), referent=1.0)
                 mark.style.hideObjectOnPrint = True
-                home.insert(onset, mark)
+                mark_at(home, onset, mark)
             if text:
                 words = expressions.TextExpression(text)
                 words.placement = "above"
                 words.style.fontStyle = "italic"
                 words.style.fontWeight = "bold"
-                home.insert(onset, words)
+                mark_at(home, onset, words)
         for onset, symbol, roman in self.labels:
             for st, text, place in (("rh", symbol, "above"), ("lh", roman, "below")):
                 if text:
                     te = expressions.TextExpression(pretty(text))
                     te.placement = place
                     te.style.fontWeight = "bold" if st == "rh" else "normal"
-                    parts.get(st, top).insert(onset, te)
+                    mark_at(parts.get(st, top), onset, te)
         for part in parts.values():
             score.insert(0, part)
         if has_piano:

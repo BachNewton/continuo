@@ -345,7 +345,7 @@ def plate_shares(sends, decay_s=1.6, predelay_ms=20.0, damping=0.5, hp_hz=200.0,
     ({name: audio}) are all one length. Sent through plate() alone, each would be scaled
     by itself, and a bass part would come back far wetter than it is in the mix."""
     sends = {k: stereo(x) for k, x in sends.items()}
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(8) as pool:
         tails = dict(zip(sends, pool.map(
             lambda x: _plate_tail(x, decay_s, predelay_ms, damping, hp_hz, lp_hz, seed, sr), sends.values())))
     gain = rms(sum(sends.values())) / max(rms(sum(tails.values())), 1e-12)

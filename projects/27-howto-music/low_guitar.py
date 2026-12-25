@@ -5,7 +5,7 @@ Bars 1 to 5, E2 to B3 only. The guitar plays his left hand note for note, an oct
 for it. (A first try wrote the figure a triplet early against his: "completely off the beat".) Every attack is measured
 and put on the beat. The piano keeps his tune and the bass. Pianobook's guitars may only be used mixed.
 
-    guitar-low-louder
+    guitar-low-only-the-guitar-louder    against the first try, nothing else moves: the kick's level is set without the guitar
 
     .venv\\Scripts\\python projects\\27-howto-music\\low_guitar.py
 """
@@ -27,7 +27,7 @@ from sketches import OUT
 from tremolo_pizz import BEAT, cut
 
 BARS = 5
-GUITARS = {"louder": "Acoustic Nylon"}  # the one that works; Crafter, MDM and the clean electric "suck"
+GUITARS = {"only-the-guitar-louder": "Acoustic Nylon"}  # the one that works; Crafter, MDM and the clean electric "suck"
 UNDER = 3  # LU against the piano; at -3 he could "barely hear what it's doing"
 
 
@@ -95,9 +95,9 @@ if __name__ == "__main__":
         parts = base | {"gtr": g * 10 ** ((level + UNDER - lufs(g)) / 20)}
         wet = plate_shares(parts, decay_s=2.6, predelay_ms=30, hp_hz=200)
         parts = {k: x + 0.26 * wet[k][:size] for k, x in parts.items()}
-        music = sum(parts.values())
+        music, others = sum(parts.values()), sum(x for k, x in parts.items() if k != "gtr")
         fade = (np.minimum(1, np.arange(size)[::-1] / (2 * SR)) * np.minimum(1, np.arange(size) / 96))[:, None]
-        x = match_lufs((music + kick * 10 ** ((real_kick.felt(music) - real_kick.felt(kick)) / 20)) * fade, -20)
+        x = match_lufs((music + kick * 10 ** ((real_kick.felt(others) - real_kick.felt(kick)) / 20)) * fade, -20)
         x = x * min(1, 10 ** (-1 / 20) / abs(x).max())
         write_wav(RENDERS / OUT / f"guitar-low-{name}.wav", x, norm=False)
         m = g.mean(axis=1)

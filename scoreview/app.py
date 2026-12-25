@@ -280,7 +280,7 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
       timemap = data.timemap || [];
       if (!data.same || !data.solos.includes(solo)) solo = null;
       if (data.roll) roll.load(data.roll, data.solos);
-      findParts(data.parts, data.solos);
+      findParts(data.parts, data.solos, data.rows);
       if (began) schedule();
     }
   }
@@ -314,11 +314,9 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
   // Solo. `parts`: [{name, short, staves}] from the top of the score; `solos`: the names
   // that have a recording of their own.
   let solo = null;
-  function findParts(parts, solos) {
+  function findParts(parts, solos, staff) {  // `staff`: a drawn staff's id -> which row of the full score it is
     const rows = parts.flatMap(p => Array(p.staves).fill(p.name));  // staff by staff
-    for (const bar of main().querySelectorAll('g.measure'))
-      [...bar.children].filter(g => g.classList.contains('staff'))
-                       .forEach((g, i) => { g.dataset.part = rows[i]; });
+    for (const g of main().querySelectorAll('g.measure > g.staff')) g.dataset.part = rows[staff[g.id]];
     for (const g of main().querySelectorAll('g.label, g.labelAbbr')) {
       const text = g.querySelector('.text')?.textContent.replace(/\\s+/g, ' ').trim();
       const part = parts.find(p => p.name === text || p.short === text);
@@ -627,6 +625,7 @@ class Api:
         except (OSError, ValueError):
             self._view = None
         self._onset = None  # element id -> ms, when a timing sidecar drives the clock
+        self._rows = {}
         self._shown = set()  # the clips on the To listen page
         self._until = 0.0  # when the sound runs out, on time.monotonic()'s clock
 
@@ -639,10 +638,11 @@ class Api:
         width = int(self._width * 100 / self._scale)
         self._tk.setOptions({"pageWidth": max(width, 600), "adjustPageHeight": True,
                             "scale": self._scale, "breaks": "auto", "header": "auto",
-                            "footer": "none", "pageMarginLeft": 50, "pageMarginRight": 50})
+                            "footer": "none", "condense": "auto", "pageMarginLeft": 50, "pageMarginRight": 50})
         if not self._tk.loadFile(str(path)):
             return f"<p>Couldn't read {path.name}</p>", []
         self._tk.loadData(with_sounds(self._tk.getMEI(), path.read_text(encoding="utf8")))
+        self._rows = {i: int(n) - 1 for i, n in re.findall(r'<staff xml:id="([^"]+)" n="(\d+)"', self._tk.getMEI())}  # resting staves aren't drawn
         svg = "".join(f'<div class="page">{self._tk.renderToSVG(i)}</div>' for i in range(1, self._tk.getPageCount() + 1))
         svg = svg.replace("\u00e2\u20ac\u201c", "\u2013")  # Verovio garbles the dashes round a page number
         timemap = self._tk.renderToTimemap({"includeRests": True})
@@ -668,7 +668,7 @@ class Api:
             shelf = sorted((f for f in files if f.name.startswith(FIRST)), key=lambda f: f.name)
             files = shelf + [f for f in files if f not in shelf]
             data = {"current": self.current, "same": same, "svg": svg, "timemap": timemap,
-                    "view": self._view, "parts": parts, "roll": roll,
+                    "view": self._view, "parts": parts, "rows": self._rows if svg else {}, "roll": roll,
                     "solos": [p["name"] for p in parts if solo_for(self.current, p["name"]).exists()],
                     "scores": [{"name": f.name, "project": project, "label": label, "piece": piece,
                                 "when": when(f.stat().st_mtime)}

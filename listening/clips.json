@@ -559,8 +559,18 @@
    "question": "Who plays along with the violins?",
    "score": null,
    "added": "2026-12-26 00:05"
+  },
+  {
+   "n": 57,
+   "wav": "Short scores for Kyle/00 - The journey, draft 1.wav",
+   "title": "The long way round: the journey, draft 1 (6:34)",
+   "about": "0:00 the past, 0:30 opening up, 1:00 the future, 1:30 rhythm alone, 1:38 dream gathers, 2:15 dream on guitar, 2:52 21c's passage, 3:15 first tune far from home, 3:41 climb again, 4:11 dream dry (piano, cellos and marimba, sequencer), 5:11 dream with everything, 5:56 coming home, 6:26 ending. The sheet music follows along.",
+   "group": "The whole piece, draft 1",
+   "question": "Does it hold together as one journey, and where does it get lost?",
+   "score": "Short scores for Kyle__00 - The journey, draft 1.musicxml",
+   "added": "2026-12-26 00:38"
   }
  ],
- "read": 23,
- "next": 56
+ "read": 35,
+ "next": 57
 }

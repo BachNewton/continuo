@@ -59,8 +59,9 @@ def struck(t, hits):
     """Close at once on every hit, then away again."""
     near = np.zeros(len(t))
     for at, force in hits:
-        u = t - at
-        near = np.maximum(near, force * np.where(u < 0, np.clip(1 + u / 0.025, 0, 1), np.exp(-np.maximum(u, 0) / 0.24)))
+        here = slice(*np.searchsorted(t, (at - 0.025, at + 3)))  # by then it is gone
+        u = t[here] - at
+        near[here] = np.maximum(near[here], force * np.where(u < 0, np.clip(1 + u / 0.025, 0, 1), np.exp(-np.maximum(u, 0) / 0.24)))
     return near
 
 

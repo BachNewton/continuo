@@ -775,6 +775,40 @@ New clips go on the Score app's "To listen" list (`continuo/listening.py`); his 
 | 21c's bars in his piece | "Lovely beautiful but the harp is off beat with the string"; "both the short and long work" | strings on the beat; piano or viola for the harp: `way_home.py` |
 | Gershwin's inner line | "Yes this is what I liked. And I think already our piece has a lot of this." | |
 
+**His notes on the next 14** (43 to 56):
+
+| clip | what he said | next |
+|---|---|---|
+| Tchaikovsky's horn sigh | "Yes this is it. Not sure if or how we'd get something like this into our piece. Sometimes too many ideas can make a thing worse." | left out |
+| Warble and pulse on the kick | "I like both." Loudness "matches with melody". "Everything combined could be a cacophony of beauty. We can get there by adding layers at a time or playing parts in isolation. Also repeating." | the shape of `journey.py`'s dreams |
+| Viola with French horn | "Can't hear it, string quieter, horn louder" | horn up, strings down |
+| Viola with flute | "Don't like flute here" | out |
+| Warm synth on the fives, on the threes | "would it be crazy to fade between them which hand it gets?" | it crosses from hand to hand |
+| Low nylon, louder | "When I said louder you knew I just meant the guitar right?" (the kick had risen with it) | only the guitar |
+| Dream melody in guitar chords | "We keep this. We need some lower strings to ring too." | the two lowest strings ring through the bar |
+| Climb: violins; harp; both | "Try the warm synth"; "harp too quiet"; "Yeah I like it" | synth and harp, harp up |
+| 21c's bars: piano; solo viola | "Better"; "too close... too breathy, it's not gentle" | piano |
+
+**Putting it together** (`journey.py`). "We still don't know how this is all going to be put together." "If this ends up being 8
+minutes or something like that, and it keeps the listener engaged, and it doesn't feel like it gets lost, but it takes the
+listener on a journey, with themes coming back, getting redeveloped, respoken with new instrumentation, I'm okay with all that."
+Draft 1 is 105 bars, 6:34:
+
+| from | section | his bars | who has it |
+|---|---|---|---|
+| 0:00 | The past | 1–8 | piano; the low nylon doubles his left hand in bars 3 to 5 |
+| 0:30 | Opening up | 9–16 | as he wrote it; the climb is still small |
+| 1:00 | The future | 17–24 | harp tune, strings turning to synth |
+| 1:30 | The dream gathers | 25–26 twice, 27–34 | kick alone, warble, left hand, viola tune, then right hand |
+| 2:15 | The dream on guitar | 27–36 | guitar chords have the tune; the synth crosses hands; the pulse joins |
+| 2:52 | 21c's passage, and the first tune in E♭ | 21c 9–20, his 8 | violins and piano |
+| 3:41 | The climb again | 9–16 | warm synth and harp, the big one |
+| 4:11 | The dream dry | 27–34 twice | piano, then plucked cellos and marimba, then sequencer; the marimba takes the tune |
+| 5:11 | The dream, everything | 27–38 | viola and guitar, horn, both arpeggios, warble and pulse, then it thins |
+| 5:56 | Coming home, ending | 39–48 | as he wrote it |
+
+Left out on purpose: the horn sigh, the glockenspiel, the warble that speeds up.
+
 **The form as he wrote it** (48 bars, 3:00):
 
 | bars | section | what's in it |
@@ -803,3 +837,7 @@ stops as soon as it's established.
     878034, public domain), bars 389 to 398. The horns fall by step twice a bar, and the pair itself sinks: B-A, A-G♯,
     G-F♯, F♯-E, E-D♯, E-D, D-C♯. They keep moving in even quarters while the tune holds its long notes. It comes first at
     bar 213 in D♭, one horn alone under flutes and oboes, with murmuring strings.
+
+Draft 1 is clip 57 on "To listen", with its sheet music (`journey.py score` writes only that). It is composed in Python,
+from Kyle's MuseScore file. The kick keeps one level throughout while the other parts are moved section by section;
+the dream with everything measures as the loudest section. No gaps or clicks at the joins. Kyle hasn't reacted yet.
