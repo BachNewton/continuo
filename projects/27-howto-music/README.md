@@ -763,7 +763,7 @@ New clips go on the Score app's "To listen" list (`continuo/listening.py`); his 
 | Low guitar | Muse nylon is the "only one in the set that works but much too quiet"; the others "suck" | `low_guitar.py` |
 | Dream melody: solo viola, octave lower | "I think this works" | leads in `second_round.py` |
 | French horn | "Pretty but the slow attack means it can't lead, maybe it can accompany" | accompanies the viola |
-| Flute | "Pretty", but the sustains are messy and it is out of its good range: "it should accompany lower" | accompanies, low, in half notes |
+| Flute | "Pretty", but too high: "it should accompany lower". "Another note would start before the first note would end" (it had the pedal's lengths) | accompanies, low, in half notes |
 | Nylon guitar | "Maybe but with chords not notes" | his tune on rolled chords |
 | Marimba | "Yes, but maybe as a repeat, a callback later" | for a second dream |
 | Glockenspiel | "maybe" | |

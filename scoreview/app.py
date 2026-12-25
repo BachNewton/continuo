@@ -38,7 +38,7 @@ performance with rubato: the timemap is redrawn to its times (follow()).
 
 "To listen", at the top of the list, is what Claude has made that Kyle hasn't answered (listen.js,
 continuo/listening.py): each clip plays there and has a place for his note, and leaves once he sends
-one or presses Done. Space stops and goes on; click a clip's line to jump.
+one or presses Done. New clips come in when he presses Refresh, never by themselves. Space stops and goes on; click a clip's line to jump.
 
 Rendering: Verovio (MusicXML to SVG) in Python; the window is pywebview (Edge
 WebView2). A full score is some 30,000 shapes, far too many to repaint for every note,
@@ -154,6 +154,7 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
                      color: inherit; font: inherit; padding: 5px 8px; }
   #listen .say button { padding: 5px 14px; }
   #listen .told { opacity: .8; font-style: italic; }
+  #listen .fresh { position: sticky; top: 4px; float: right; padding: 6px 14px; z-index: 1; }
   #listen .past { margin-top: 30px; border: 0; background: none; opacity: .7; }
   #empty { opacity: .5; margin-top: 40vh; text-align: center; }
 </style></head><body>
@@ -591,13 +592,16 @@ def with_sounds(mei, xml):
     return mei
 
 
-def listen_data():
-    """What listen.js draws: {"groups": [{name, question, clips}] still waiting, "done": answered, newest first, "drafts"}."""
+def listen_data(shown):
+    """What listen.js draws: {"groups": [{name, question, clips}] still waiting, "done": answered, newest first, "drafts"}.
+    `shown`: the numbers of the clips on his page."""
     notes, told = listening.load(listening.NOTES), {}
     for note in notes["notes"]:
         told.update({n: note["text"] for n in note["clips"]})
     groups, done = {}, []
     for c in listening.load(listening.CLIPS)["clips"]:
+        if c["n"] not in shown:
+            continue
         wav = RENDERS / c["wav"]
         if not wav.is_file():
             continue
@@ -623,6 +627,7 @@ class Api:
         except (OSError, ValueError):
             self._view = None
         self._onset = None  # element id -> ms, when a timing sidecar drives the clock
+        self._shown = set()  # the clips on the To listen page
         self._until = 0.0  # when the sound runs out, on time.monotonic()'s clock
 
     def scores(self):
@@ -671,8 +676,13 @@ class Api:
             self._view = None
         self._window.evaluate_js(f"show({json.dumps(data)})")
 
+    def refresh_listen(self):
+        """New clips come onto the page only here: when the window opens, and when he presses Refresh."""
+        self._shown = {c["n"] for c in listening.load(listening.CLIPS)["clips"]}
+        self.push_listen()
+
     def push_listen(self):
-        self._window.evaluate_js(f"hear({json.dumps(listen_data())})")
+        self._window.evaluate_js(f"hear({json.dumps(listen_data(self._shown))})")
 
     def play_clip(self, n, start_s):
         """A clip from "To listen". Returns how long it will sound, or None if there's nothing to play."""
@@ -760,13 +770,10 @@ class Api:
 def watch(api):
     seen = {}
     stale = False  # the score on show was saved again while it played
-    told = None
+    time.sleep(0.5)
+    api.refresh_listen()
     while True:
         time.sleep(0.5)
-        now = listening.CLIPS.stat().st_mtime if listening.CLIPS.exists() else 0
-        if now != told:
-            told = now
-            api.push_listen()
         files = api.scores()
         stamp = {f.name: f.stat().st_mtime for f in files}
         changed = [n for n, m in stamp.items() if seen.get(n) != m]

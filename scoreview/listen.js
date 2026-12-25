@@ -100,7 +100,8 @@ function drawListen() {
   const y = desk().scrollTop, typing = document.activeElement?.dataset?.key, caret = document.activeElement?.selectionStart;
   desk().innerHTML = '';
   const page = make('div', 'sheet', null, desk());
-  if (!heard.groups.length) make('p', 'none', 'Nothing waiting. New clips land here as Claude makes them.', page);
+  make('button', 'fresh', '\u21BB Refresh', page).onclick = () => pywebview.api.refresh_listen();
+  if (!heard.groups.length) make('p', 'none', 'Nothing waiting. Refresh brings in what Claude has made since.', page);
   for (const g of heard.groups) {
     make('h2', '', g.name, page);
     make('p', 'ask', g.question, page);

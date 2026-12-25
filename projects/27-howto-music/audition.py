@@ -77,7 +77,7 @@ MANY = {
     "electric-piano-rhodes": K("Suitcase Piano"), "electric-piano-wurly": K("Wurly 200A"),
     "celesta": K("Celesta"), "harpsichord": K("Harpsichord"), "hammond-organ": K("Hammond Organ", 1),
     "violin": B("soloist"), "viola-octave-lower": B("solo", 1), "cello-octave-lower": B("cello", 1), "violin-section": B("vn"),
-    "french-horn-octave-lower": B("horn", 1), "trumpet-octave-lower": B("high trumpet", 1), "flute": V("fl"),
+    "french-horn-octave-lower": B("horn", 1), "trumpet-octave-lower": B("high trumpet", 1), "flute": lambda ns, bpm: vsco([replace(n, secs=float(n.dur) * 60 / bpm - .05) for n in ns], bpm, "fl"),
     "nylon-guitar-octave-lower": G("Acoustic Nylon"), "electric-guitar-octave-lower": G("Electric LP - Clean"),
     "marimba-octave-lower": V("mar", 1), "glockenspiel": V("glock", 1),
     "synth-strings-lead": lambda ns, bpm: hybrid.voice([replace(n, at=None, secs=None) for n in ns], bpm, 0.35, width=0.3),

@@ -51,8 +51,8 @@ def guitar():
     """His tune an octave down, and under each of its notes the chord, rolled up from the bass on the first beat of a chord."""
     strings = [[] for _ in range(5)]
     for n in au.down([n for n in p.notes if n.staff == "song" and n.onset < LAST * 4]):
-        bar = int(n.onset // 4) + 1
-        bass, *inner = HOLD[max(b for b in HOLD if b <= bar)].split()
+        now = int(n.onset // 4) + 1
+        bass, *inner = HOLD[max(b for b in HOLD if b <= now)].split()
         strings[4].append(replace(n, at=None, secs=None, vel=66))
         if n.onset % 1:
             continue
@@ -67,6 +67,21 @@ def guitar():
         a = round(i * ROLL * SR)
         out[a:] += x[:len(out) - a]
     return au.on_beat(out, song, 1)[0]
+
+
+def breaths(notes):
+    """The recorded flute, one note at a time: each has faded out when the next one starts. (In the first round it had the
+    pedal's lengths, and "another note would start before the first note would end".)"""
+    out = 0
+    for i, n in enumerate(notes):
+        x = np.asarray(au.vsco([n], bpm, "fl"), float)
+        end = round((n.at + float(n.dur) * 60 / bpm) * SR)
+        x = pad_to(x, max(len(x), end))
+        x[end - round(.07 * SR):end] *= np.linspace(1, 0, round(.07 * SR))[:, None] ** 2
+        x[end:] = 0
+        size = max(len(x), len(out) if i else 0)
+        out = pad_to(x, size) + (pad_to(out, size) if i else 0)
+    return out
 
 
 def finished(x):
@@ -98,7 +113,7 @@ if __name__ == "__main__":
         return rest + viola + like(finished(x), viola, -4)
 
     def flute():
-        return rest + viola + like(finished(au.vsco(line(FLUTE, "fl"), bpm, "fl")), viola, -4)
+        return rest + viola + like(finished(breaths(line(FLUTE, "fl"))), viola, -4)
 
     def synth(hand):
         notes = [replace(n, at=None, secs=None) for n in around(p.hands[hand], bpm)]

@@ -18,6 +18,7 @@ go to the piano (way-home-piano) or, an octave lower, to the solo viola he chose
 
     .venv\\Scripts\\python projects\\27-howto-music\\way_home.py
 """
+import sys
 from dataclasses import replace
 
 import numpy as np
@@ -68,6 +69,8 @@ if __name__ == "__main__":
     theirs = d.compose()
     asleep = {id(n) for hand in his.hands.values() for n in hand}
     for name, route in (("piano", ROUTES["1"]), ("viola", ROUTES["1"])):
+        if sys.argv[1:] and name not in sys.argv[1:]:
+            continue
         parts, hits, to, marks, edges = {}, [], 0, [], []
         for whose, first, last in route:
             p, beat = (his, 60 / his.bpm) if whose == "his" else (theirs, d.BEAT)

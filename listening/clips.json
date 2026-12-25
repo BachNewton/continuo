@@ -419,8 +419,148 @@
    "question": "Is this the feeling you mean?",
    "score": null,
    "added": "2026-12-25 23:43"
+  },
+  {
+   "n": 43,
+   "wav": "27-howto-music/yearning-tchaikovsky.wav",
+   "title": "Tchaikovsky, Romeo and Juliet love theme",
+   "about": "the horns' sigh alone first; from 0:25 again, under the violins",
+   "group": "Yearning under a held tune",
+   "question": "Is this the horn part you mean?",
+   "score": null,
+   "added": "2026-12-26 00:05"
+  },
+  {
+   "n": 44,
+   "wav": "27-howto-music/warble-dream-longer.wav",
+   "title": "The warble",
+   "about": "closer on every kick, now ringing on",
+   "group": "Your kick rhythm, louder and longer",
+   "question": "Which one doubles the kick?",
+   "score": null,
+   "added": "2026-12-26 00:05"
+  },
+  {
+   "n": 45,
+   "wav": "27-howto-music/pulse-longer.wav",
+   "title": "The synth pulse",
+   "about": "longer notes, louder",
+   "group": "Your kick rhythm, louder and longer",
+   "question": "Which one doubles the kick?",
+   "score": null,
+   "added": "2026-12-26 00:05"
+  },
+  {
+   "n": 46,
+   "wav": "27-howto-music/dream-viola-horn.wav",
+   "title": "With French horn",
+   "about": "one slow line underneath that leans and falls",
+   "group": "The viola leads the dream",
+   "question": "Who keeps it company?",
+   "score": null,
+   "added": "2026-12-26 00:05"
+  },
+  {
+   "n": 47,
+   "wav": "27-howto-music/dream-viola-flute.wav",
+   "title": "With low flute",
+   "about": "two notes a bar, now only one sounding at a time",
+   "group": "The viola leads the dream",
+   "question": "Who keeps it company?",
+   "score": null,
+   "added": "2026-12-26 00:05"
+  },
+  {
+   "n": 48,
+   "wav": "27-howto-music/dream-viola-synth-five.wav",
+   "title": "Warm synth plays the fives",
+   "about": "your left-hand arpeggio",
+   "group": "The viola leads the dream",
+   "question": "Who keeps it company?",
+   "score": null,
+   "added": "2026-12-26 00:05"
+  },
+  {
+   "n": 49,
+   "wav": "27-howto-music/dream-viola-synth-three.wav",
+   "title": "Warm synth plays the threes",
+   "about": "your right-hand arpeggio",
+   "group": "The viola leads the dream",
+   "question": "Who keeps it company?",
+   "score": null,
+   "added": "2026-12-26 00:05"
+  },
+  {
+   "n": 50,
+   "wav": "27-howto-music/guitar-low-louder.wav",
+   "title": "Low strings, much louder",
+   "about": "the opening, playing your left hand",
+   "group": "Nylon guitar",
+   "question": "Does the guitar have a place now?",
+   "score": null,
+   "added": "2026-12-26 00:05"
+  },
+  {
+   "n": 51,
+   "wav": "27-howto-music/dream-guitar-chords.wav",
+   "title": "Your dream melody in chords",
+   "about": "your tune on top of a rolled chord on each beat",
+   "group": "Nylon guitar",
+   "question": "Does the guitar have a place now?",
+   "score": null,
+   "added": "2026-12-26 00:05"
+  },
+  {
+   "n": 52,
+   "wav": "27-howto-music/climb-again-1-violins.wav",
+   "title": "Violins",
+   "about": "your right hand up, violins under it",
+   "group": "The climb, as a callback",
+   "question": "Does it work with the piano on top?",
+   "score": null,
+   "added": "2026-12-26 00:05"
+  },
+  {
+   "n": 53,
+   "wav": "27-howto-music/climb-again-2-harp.wav",
+   "title": "Harp",
+   "about": "the harp well up",
+   "group": "The climb, as a callback",
+   "question": "Does it work with the piano on top?",
+   "score": null,
+   "added": "2026-12-26 00:05"
+  },
+  {
+   "n": 54,
+   "wav": "27-howto-music/climb-again-3-both.wav",
+   "title": "Both",
+   "about": "",
+   "group": "The climb, as a callback",
+   "question": "Does it work with the piano on top?",
+   "score": null,
+   "added": "2026-12-26 00:05"
+  },
+  {
+   "n": 55,
+   "wav": "27-howto-music/way-home-piano.wav",
+   "title": "Piano instead of the harp",
+   "about": "the strings moved onto the beat",
+   "group": "21c's violins and chords, in time",
+   "question": "Who plays along with the violins?",
+   "score": null,
+   "added": "2026-12-26 00:05"
+  },
+  {
+   "n": 56,
+   "wav": "27-howto-music/way-home-viola.wav",
+   "title": "Solo viola instead of the harp",
+   "about": "the same, an octave lower",
+   "group": "21c's violins and chords, in time",
+   "question": "Who plays along with the violins?",
+   "score": null,
+   "added": "2026-12-26 00:05"
   }
  ],
  "read": 23,
- "next": 42
+ "next": 56
 }
