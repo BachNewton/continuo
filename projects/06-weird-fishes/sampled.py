@@ -9,16 +9,19 @@ amp, so nothing distorts. Low notes sit back (Kyle on the synthesised version: t
 """
 import sys
 from collections import defaultdict
+from fractions import Fraction as F
 from pathlib import Path
 
 import numpy as np
 
+from continuo import SR, muse_guitar
 from continuo.analyze import report
 from continuo.audio_io import write_wav
 from continuo.midi_read import read
 from continuo.mix import match_lufs
 from continuo.rig import cab, load_ir
 from continuo.sampler import Instrument, Timeline, steel
+from continuo.score import Note
 from continuo.space import delay, room
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -85,6 +88,21 @@ def acoustic(name):
     return panned(play(low, guitar), play(high, guitar))
 
 
+def nylon():
+    """The nylon guitar of Muse Guitars Vol. 1, performed by MuseScore."""
+    def one(line):
+        notes = []
+        for s, d, m, v in line:
+            again = min((s2 for s2, _, m2, _ in line if m2 == m and s2 > s), default=1e9)
+            at, n = (F(round(k * 4), 4) for k in (s, d))
+            name = "c c# d d# e f f# g g# a a# b".split()[m % 12] + str(m // 12 - 1)
+            notes.append(Note(at, name, 46, max(n, F(1, 4)), n, "gtr", secs=(min(s + d + RING, again) - s) * BEAT))
+        x = muse_guitar.play(notes, 154, sound="Acoustic Nylon").mean(axis=1)
+        return np.concatenate([np.zeros(int(0.1 * SR)), x])
+    low, high = players()
+    return panned(one(low), one(high))
+
+
 def echo_space(x):  # the first round's step 2, which Kyle liked: a dotted eighth, long room
     return room(delay(x, 0.75 * BEAT, feedback=0.45, mix=0.35), mix=0.35, rt60=2.5)
 
@@ -93,6 +111,7 @@ VERSIONS = {
     "real-1-electric-close": lambda: room(electric(), mix=0.15, rt60=0.5),
     "real-2-electric-dream": lambda: echo_space(electric()),
     "acoustic-A-crafter": lambda: echo_space(acoustic("crafter")),
+    "acoustic-C-muse-nylon": lambda: echo_space(nylon()),
     "acoustic-B-mdm": lambda: echo_space(acoustic("mdm")),
 }
 

@@ -21,6 +21,7 @@ loudness, so its attack is brighter (centre about 800 Hz) than the fingertip aco
 | real-1-electric-close | the electric in a small room |
 | real-2-electric-dream | the same, with version 2's dotted-eighth echo and long room |
 | acoustic-A-crafter | an acoustic played with the fingers, that echo and room (first sent as real-3) |
+| acoustic-C-muse-nylon | the same on the nylon of Muse Guitars Vol. 1 |
 | acoustic-B-mdm | the same on the MDM acoustic, brighter |
 
 **What Kyle heard:** of the acoustic one, "Can I hear this same mix, but using the crafter

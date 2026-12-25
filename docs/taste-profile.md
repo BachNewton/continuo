@@ -39,6 +39,7 @@ All seven hold. None is subordinate to the others.
 - **Rock / metal:** Muse, Queens of the Stone Age, Royal Blood, Slipknot, Radiohead,
   Smashing Pumpkins, Deftones, Chevelle, Paramore, Kings of Leon, Alien Ant Farm,
   Incubus, Foo Fighters.
+- **Piano:** Muse's Soft Piano. "I love this one. This is usually my go-to when I'm writing music."
 - **Synths:** Nine Inch Nails, "the masters of keyboard synths" (*Into the Void*,
   *Only*). Muse's synth and guitar sounds on *Unravelling*.
 - **Djent guitar** (the sound, at least). Reference: *Beyond the Flame*, an Epic Games
@@ -76,10 +77,17 @@ A steel-string acoustic plucked with bare fingertips: soft, warm, close. Not nai
 pick, not a classical guitar. Get the softness from how the guitar was played, never by
 processing a firmer recording.
 
-**Chosen:** the Crafter (`sampler.steel("crafter")`).
+**Chosen:** the Crafter (`sampler.steel("crafter")`), **at A3 and below**. "The
+lower notes have a really warm vibrance"; the higher ones "come off harsh" and "very plucky".
+
+**Out:** the nylon of Muse Guitars Vol. 1. "It doesn't matter how pretty this might be. The pluck
+on this instrument is so overwhelmingly powerful", with "a very ugly slap". It is one recording at
+every dynamic, so playing it gently doesn't help.
 
 ## Hopeful, quiet music (project 27)
 
+- For the guitar idea after Rosemary: likes its dotted-eighth echo, and wants to "lean into maj7
+  chords".
 - Likes a low cello line that moves by half steps under slow chords, a rising five-note
   harp figure ("a good uplifting sound"), and harmony that starts wistful and lightens.
 - Doesn't like the glockenspiel there.
@@ -95,6 +103,13 @@ some a mix. Choose the blend per piece.
 grandparents' legacy", and the synth behind them is "future forward-looking... digital
 technology, the future".
 
+**Hold with strings, move with synth** (project 27, 15a to 15c). Bowed strings sound right on long
+notes that barely move, and bad when they move about. Synth strings are the opposite: they sound
+good moving up and down, and dull on long notes. He was most taken by 17c, where one
+half of the strings moves while the other holds, and they swap.
+He called 21c's strings "absolutely beautiful romantic string accompaniment" (project 27): one section flows
+in eighths while the others hold, the line is handed on, and the violins sing long phrases in the dream.
+
 ## Openings (project 22)
 
 A piece should grab you from the first second: open loud, on dissonance and tension,
@@ -107,6 +122,10 @@ something truly great." The Chopin-style openings (torrents, cross-rhythms) were
 too much". Find one small idea worth loving before adding anything to it.
 
 ## Melody and accompaniment (project 22)
+
+**Kyle writes the melodies.** (Project 27: "Your melodies suck... Let me focus on melody. You focus on
+instruments, arrangement, chords, voicing, mixing, dynamics.") Claude writes no tunes: ask him for one, or arrange
+the one he has, moving, stretching or reharmonising his phrases without adding notes to them. Arpeggios are fine: "You're allowed to do arpeggios."
 
 - **A melody tells a story across the whole phrase:** a question, a rise, a climax,
   a return.
@@ -121,6 +140,10 @@ too much". Find one small idea worth loving before adding anything to it.
 - **An accompaniment is a second line, not a pattern transposed to each chord.**
   - It moves up and down against the melody.
   - The bass anchors each chord in a strong position.
+
+**How Kyle writes a melody himself** (project 27, his tune for 15a; one piece, Claude's reading):
+wide leaps as often as steps, over an octave and a half. A shape returns with the same notes over
+a new chord, or with one note changed. Long notes may join the bass, and the high point climbs bar by bar.
 
 ## Dislikes (heard so far)
 
@@ -156,6 +179,9 @@ too much". Find one small idea worth loving before adding anything to it.
 - **Sampled strings played one note at a time** (project 28, VSCO 2 cellos and basses):
   "so bad it's nearly unbearable". The go-to strings are under
   "Strings" above.
+- **VSCO pizzicato violins and violas** (project 27): "awful. Try Muse."
+- **Muse's woodwinds** (project 27, clarinet and flute singing a tune): "too breathy, too
+  inconsistent, too clicky. We can't use those instruments."
 - **General MIDI SoundFont guitars** (project 23, SGM through FluidSynth): "all crap,
   nothing like the real song". A GM distortion patch is a few pre-distorted samples
   pitched across the neck, with no amp, cab or playing behind it. Not even a baseline.

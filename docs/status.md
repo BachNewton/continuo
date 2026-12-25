@@ -11,11 +11,23 @@ Read this first in a new session, after CLAUDE.md and docs/taste-profile.md.
 - Needs MuseScore 4 and Muse Strings from MuseHub (installed). MuseHub needn't be running.
 
 ## Now: a commission, music for how-to videos (project 27, 2026-12-23)
-- Daybreak is the piece being developed. `6f-daybreak-build` (`build.py`) awaits Kyle's ears:
-  river-style piano, harp, and all four Muse string sections with synth inside. The layers
-  gather, with no climax.
-- It has no guitar yet. Steel is out; three solo clips (two clean electrics and a nylon, from
-  Muse Guitars) await his pick. Then `build(guitar="Electric SC - Clean")` or the like puts it in.
+- Daybreak is the piece being developed. `6g-long-notes` (`long_notes.py`) awaits Kyle's ears: it
+  works the way the love theme of Rhapsody in Blue does (the part he meant), with our own notes.
+  It replaces `6f-daybreak-build`, which took after the music around that theme.
+- It has no guitar yet. Steel from MuseHub is out; Kyle now names the Muse nylon and guitar A
+  (Crafter). Three guitar ideas on both (12 to 14, `guitar_ideas.py`) await him.
+- 3-cradle and 4-orbit on Muse Strings, with and without synth (`muse_sketches.py`), also await him.
+- Three two-minute loops that combine 3-cradle and 4-orbit, strings (past) turning into synth
+  (future) and back: 15a to 15c (`cradle_orbit.py`). "15a has potential": rebuilt on
+  his form A B A B C as 19a and 19b (`taking_turns.py`), awaiting Kyle.
+- **Who does what:** Kyle writes the melody; Claude does instruments, arrangement, chords, voicing, mixing and dynamics.
+- **In focus:** Kyle's own melody for 15a, written in MuseScore (`kyles_tune.py` renders his file).
+  Now worked on as **short scores** (piano and heartbeat, in MuseScore; `short_15a.py`, `short_21a.py`,
+  `short_play.py`): composition first, then instruments and mix.
+- Idea 14, five against three, on the piano: 18a to 18c (`more_of_14.py`) stay close to it and await him.
+  16a to 16c went too far from it ("not right").
+- Five Muse guitar tours (scales, arpeggios, chords) and three floating loops that aren't
+  Daybreak (10a to 10c, `floating.py`) also await him.
 - After that: the two-minute loop, with an opening and an ending. Everything is in
   `projects/27-howto-music/README.md`.
 - In `continuo`: harp, marimba, glockenspiel and two guitar staves in `score.py`.
@@ -48,8 +60,9 @@ Read this first in a new session, after CLAUDE.md and docs/taste-profile.md.
 - **The river's mix (project 24):** Kyle picked `river-synth-fuller`, where the backing
   instruments come forward, as closer to what he's after.
 - **Muse's orchestra:** `muse.play`/`whole` perform winds and brass as well as strings, and
-  `muse.piano` a piano with every note's own time and touch. `river-all-muse` is that mix with
-  Muse in every chair but the percussion, waiting for Kyle's ear. A mix of several Muse
+  `muse.piano` a piano with every note's own time and touch. `river-all-muse-our-piano` is
+  what Kyle asked for: that mix with Muse's strings, winds and brass around our piano (its
+  percussion isn't installed). He's happy enough with it to stop there. A mix of several Muse
   sections needs each one narrowed first (`SIDE_DB` in the river's `synths.py`).
 - **Score window:** folders by project and piece, and a list edge that drags. It jumps to
   each new score, except while something is playing. Clicking an instrument's name solos
