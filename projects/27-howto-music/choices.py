@@ -6,6 +6,7 @@ draft 1's.
                 synth and pulse up, and the tune's ending on the guitar, landing on D over C
     cello       75-83: the dream tune on plucked cellos, alone or with a quiet harp two octaves up; the deep piano has its own rhythm
     driving     83-91: the nylon guitar plays the kick's rhythm in chords, one player for each job
+    pedal       75-83: the sequencer with a sustain pedal going down and up: "a real fading in and out effect, like a bit of a wobble"
 
     .venv\Scripts\python projects\27-howto-music\choices.py [names]
 """
@@ -250,6 +251,55 @@ def driving():
     parts |= {k: s[k] * here for k in ("Marimba", "Warm synth", "Warm synth, low", "Pulse synth")}
     parts |= {"viola": c.like(tune, was, 84, 91, -4.4), "guitar": wet(c.like(guitar, was, 84, 91, -4.4 - 1), .15)}
     c.save("driving-guitar", parts)
+
+
+def pedalled(c, notes, bright, held):
+    """The sequencer's note, dry, or ringing for as long as the pedal is down. `held(beat)`: until which beat a note struck then
+    is held (its own beat if the pedal is up)."""
+    out = np.zeros((c.size + 4 * SR, 2))
+    for n in notes:
+        hz = 440 * 2 ** ((midi(n.name) - 69) / 12)
+        until = held(float(n.onset))
+        rings = max((until - float(n.onset)) * BEAT, 0)
+        t = np.arange(round((max(rings, .27) + .12) * SR)) / SR
+        cut = 250 + bright * np.exp(-t / .045) + (450 * np.exp(-t / .5) if rings else 0)
+        y = sum(np.sin(2 * np.pi * hz * m * t) / m / np.sqrt(1 + (hz * m / cut) ** 4) for m in range(1, int(8000 / hz) + 1))
+        tail = np.exp(-t / .09)
+        if rings > .1:
+            tail = np.where(t < rings, .35 * tail + .65 * np.exp(-t / .9), 0) + np.where(t >= rings, (.35 * np.exp(-rings / .09) + .65 * np.exp(-rings / .9)) * np.exp(-(t - rings) / .03), 0)
+        y *= np.minimum(1, t / .002) * tail * np.clip((t[-1] - t) / .03, 0, 1) * (n.vel / 50) ** 2
+        a = round((Loop.LEAD + float(n.onset) * BEAT) * SR)
+        out[a:a + len(t)] += y[:, None]
+    return out[:c.size]
+
+
+def pedal():
+    """No tune on top: "if we do this it needs to be the focus, another melody on top is too much"."""
+    c = Cut(75, 83)
+    dry.SIZE = c.size
+    s = c.stems
+    start = 4
+    group = lambda ns, n: [replace(m, vel=54 if i % n == 0 else 44) for i, m in enumerate(ns)]
+    fives, threes = group(c.notes(PARTS["sequencer5"]), 5), group(c.notes(PARTS["sequencer3"]), 3)
+    lows = {int(n.onset // 4) + 1: n for n in PARTS["drybass"]}
+    ns = [c.on(lows[int(q // 4) + 1], F(q) - (c.a - 1) * 4, vel=44 if dub else 52) for q, _, dub in HITS if 75 * 4 <= q < 83 * 4]
+    up = [replace(n, name=n.name[:-1] + str(int(n.name[-1]) + 1)) for n in ns]
+    low, high = (dry.on_the_beat(c.fit(f.keys(dry.short(q, .2), 64, "Piano")), q)[0] for q in (ns, up))
+    piano = low * 10 ** ((lufs(high) - 5 - lufs(low)) / 20) + high
+    gone, here = c.gain((75.95, 0), (76, -80)), c.gain((76, -80), (76.003, 0))
+    base = {k: x for k, x in s.items() if k not in ("Marimba", "Piano", "Warm synth", "Warm synth, low", "Cellos")}
+    base |= {"before": s["Marimba"] * gone + s["Piano"] * gone, "Cellos": s["Cellos"] * c.gain((75.97, 0), (75.998, -80)),
+             "piano": wet(c.like(piano, s["Piano"], 76, 83, 3), .08)}
+    was = s["Warm synth"] + s["Warm synth, low"]
+    every = lambda length, down: (lambda b: (b // length) * length + down if (b % length) < down - 1e-6 else b)
+    for name, held in (("1-quarter-on-quarter-off", every(2, 1)), ("2-every-quarter", every(1, .5))):
+        x = pedalled(c, fives, 1500, held) * [1, .75] + pedalled(c, threes, 2600, held) * [.75, 1]
+        c.save("pedal-alone-" + name, base | {"sequencer": wet(c.like(x * here, was, 76, 83, 4), .1)})
+    # no steps: dry and ringing side by side, and a slow wave between them, two beats long
+    short, long = ((pedalled(c, fives, 1500, h) * [1, .75] + pedalled(c, threes, 2600, h) * [.75, 1]) * here for h in (lambda b: b, lambda b: b + 1))
+    wave = .5 - .5 * np.cos(2 * np.pi * (np.arange(c.size) / SR - Loop.LEAD) / (2 * BEAT))[:, None]
+    long = c.like(long, short, 76, 83, 1)
+    c.save("pedal-alone-3-smooth-wave", base | {"sequencer": wet(c.like(short * np.sqrt(1 - wave) + long * np.sqrt(wave), was, 76, 83, 4), .1)})
 
 
 if __name__ == "__main__":

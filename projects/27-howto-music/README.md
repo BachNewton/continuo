@@ -877,3 +877,42 @@ He asked that nothing be edited while he listens: a new version gets a new name,
 the viola's velocities wandered between 44 and 58, which `muse.play` turns into markings that flip between pp and p from note
 to note; `phrased()` gives the tune one marking. Muse guitars play at one loudness whatever the velocity, so the guitar's
 low strings and light strokes are separate layers.
+
+**His picks from the clips** (58 to 65): the horn leads the first dream ("I love it"), backed by the viola softened even more; the
+viola section "doesn't work"; the guitar's dream without the piano; at 76 no rhythm of the deep piano's own ("have the piano double
+the kick"), and the plucked cello is "too close to synth so it gets muddied. Let's keep looking"; the guitar on the kick's rhythm
+needs its follow-up notes louder. Later, on hearing draft 1 again, he thought he had been "too harsh" about the viola.
+
+**Draft 2** (`journey_2.py`, 128 bars, 8:00). He would not cut any of the dream, but break it up: "Sounds like the future section
+needs to be doubled somewhere."
+
+| from | section | who has it |
+|---|---|---|
+| 0:00 | Before | strings from nothing, his triplets, the first hint of Coming home |
+| 0:08 | The past | as draft 1; violins climb with the cellos; the low guitar goes on to the G of the next section |
+| 0:38 | Opening up | the synth starts to creep into the strings |
+| 1:08 | The future | the warm synth takes the tune from the harp at his bar 21 |
+| 1:38 | The dream gathers | horn, the viola far behind it |
+| 2:22 | The dream on guitar | no piano; the synth has both hands; the guitar finishes the tune and lands on D over C |
+| 3:00 | 21c's passage; the first tune in E♭ | two hints on the harp |
+| 3:49 | The climb again, then a bar of rest | harp an octave up |
+| 4:22 | The dream dry, first half | piano, then cellos and marimba with the piano still on the tune; the low piano doubles the kick |
+| 4:52 | The future, again | horn, both piano hands on the nylon guitar, bowed strings only |
+| 5:22 | The dream dry, second half | the sequencer alone in front, its sustain pedal going down and up; no tune (which pedalling is his to pick) |
+| 5:52 | The first tune, remembered | 21c bars 15 to 22, "touchingly beautiful", a third up: his tune at its own pitch in G; three hints |
+| 6:22 | The strings build, again | 21c bars 11 to 14, "absolutely beautiful", a third up, so that they arrive in G |
+| 6:38 | The dream, everything | viola, driving guitar, piano five against three, horn in the second half; no pulse, warble or synth |
+| 7:22 | Coming home, ending | his |
+
+No section is turned up. A part's level is set once, against the past's piano and the kick. `journey_2.py record NAMES` plays layers
+in separate processes: eight at a time takes a few minutes where one after another took over ten.
+
+**The sequencer with a pedal** (`choices.py pedal`, clips 66 to 71). His idea for draft 1's bar 76: "the pedal on and off every quarter
+note ... a real fading in and out effect, like a bit of a wobble". Three ways: a quarter down and a quarter up; down and up inside
+every quarter; a smooth wave between dry and ringing. With the harp's tune over it: "Drop the harp so I can hear it better. I think
+if we do this it needs to be the focus, another melody on top is too much." So the section has no tune at all.
+
+More from hearing draft 1 again: the strings' build at 49 to 52 is "absolutely beautiful" and the piano after it "touchingly
+beautiful", and neither came back (now both do); the triplets at 59 build and are dropped without intention (now three bars of them, then
+a bar of almost nothing); the left hand at 101 is "a tad too quiet" (now 2 dB up, growing to 4). He asked for each draft's sheet music
+to say what was changed and why: `CHANGED` in `journey_2.py` prints NEW and CHANGED over the measures.

@@ -116,8 +116,9 @@ def gathered():
             hits += [(at - (first - 1) * 4 + to, force, second) for at, force, second in p.hits if (first - 1) * 4 <= at < last * 4]
         else:
             hits += [(to + 4 * b + q, 1 - .2 * bool(q), bool(q)) for b in range(last - first + 1) for q in (0, .5)]
-    first = next(n for n in parts["vn"] if n.name == "d4")  # the violins climb D D# E over their held B, with the cellos
-    parts["vn"] += [replace(first, onset=F(q), name=k, at=his.when(F(q))) for q, k in ((4, "d#4"), (8, "e4"))]
+    pasts = [bar * 4 for _, whose, first, _, _, bar in plan()[0] if (whose, first) == ("his", 1)]
+    d4 = next(n for n in parts["vn"] if n.name == "d4")  # the violins climb D D# E over their held B, with the cellos
+    parts["vn"] += [replace(d4, onset=F(b + q), name=k) for b in pasts for q, k in ((4, "d#4"), (8, "e4"))]
     for st in STRINGS:  # a note held over a join keeps its bow
         joined = []
         for n in sorted(parts[st], key=lambda n: n.onset):

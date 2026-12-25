@@ -649,8 +649,78 @@
    "question": "Can the nylon guitar carry this rhythm?",
    "score": null,
    "added": "2026-12-26 01:14"
+  },
+  {
+   "n": 66,
+   "wav": "27-howto-music/choice-pedal-1-quarter-on-quarter-off.wav",
+   "title": "1. A quarter down, a quarter up",
+   "about": "Pedal down for a beat, up for a beat. Blurry, then dry. The biggest contrast.",
+   "group": "Sequencer with a pedal (draft 1's measure 76)",
+   "question": "Which one sticks, if any?",
+   "score": null,
+   "added": "2026-12-26 01:36"
+  },
+  {
+   "n": 67,
+   "wav": "27-howto-music/choice-pedal-2-every-quarter.wav",
+   "title": "2. Down and up inside every quarter",
+   "about": "Down for the first half of each beat, up for the second. The fastest wobble.",
+   "group": "Sequencer with a pedal (draft 1's measure 76)",
+   "question": "Which one sticks, if any?",
+   "score": null,
+   "added": "2026-12-26 01:36"
+  },
+  {
+   "n": 68,
+   "wav": "27-howto-music/choice-pedal-3-smooth-wave.wav",
+   "title": "3. A smooth wave",
+   "about": "No on and off: sustain and dry fade into each other over two beats.",
+   "group": "Sequencer with a pedal (draft 1's measure 76)",
+   "question": "Which one sticks, if any?",
+   "score": null,
+   "added": "2026-12-26 01:36"
+  },
+  {
+   "n": 69,
+   "wav": "27-howto-music/choice-pedal-alone-1-quarter-on-quarter-off.wav",
+   "title": "1. A quarter down, a quarter up",
+   "about": "No tune on top. One blurry beat, one dry beat.",
+   "group": "Sequencer with a pedal, no harp",
+   "question": "Which one goes in the piece?",
+   "score": null,
+   "added": "2026-12-26 01:41"
+  },
+  {
+   "n": 70,
+   "wav": "27-howto-music/choice-pedal-alone-2-every-quarter.wav",
+   "title": "2. Down and up inside every quarter",
+   "about": "No tune on top. The fastest wobble.",
+   "group": "Sequencer with a pedal, no harp",
+   "question": "Which one goes in the piece?",
+   "score": null,
+   "added": "2026-12-26 01:41"
+  },
+  {
+   "n": 71,
+   "wav": "27-howto-music/choice-pedal-alone-3-smooth-wave.wav",
+   "title": "3. A smooth wave",
+   "about": "No tune on top. Sustain and dry fade into each other over two beats.",
+   "group": "Sequencer with a pedal, no harp",
+   "question": "Which one goes in the piece?",
+   "score": null,
+   "added": "2026-12-26 01:41"
+  },
+  {
+   "n": 72,
+   "wav": "Short scores for Kyle/00 - The journey, draft 2.wav",
+   "title": "The journey, draft 2",
+   "about": "8:00. The sheet music says NEW or CHANGED where something is different. New returns: The future 4:52, the gentle piano 5:52, the string build 6:22, the big dream 6:38. The sequencer at 5:22 waits for your melody and pedal pick.",
+   "group": "The journey, draft 2",
+   "question": "Where does it lose you?",
+   "score": "Short scores for Kyle__00 - The journey, draft 2.musicxml",
+   "added": "2026-12-26 01:47"
   }
  ],
- "read": 36,
- "next": 65
+ "read": 43,
+ "next": 72
 }
