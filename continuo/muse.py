@@ -69,6 +69,8 @@ BAND = {"fl": ("Flute", "treble", "Muse Woodwinds/Flute 1"), "ob": ("Oboe", "tre
 
 BEYOND = {"tpt": (range(85, 128), "high trumpet"), "tbn": (range(0, 40), "bass trombone")}  # above C6, below E2
 
+MARKS = DYNAMICS | {"ppp": 1}  # a velocity only `piano`'s touch asks for
+
 # blend -> brightness of the synth, its level over the strings in dB, and where the
 # strings roll off in Hz (the violins an octave higher), which is where the bow scrapes
 BLENDS = {"strings": None, "warmed": (0.15, -3, None), "half": (0.45, 0, 2500), "mostly": (0.7, 8, 1800)}
@@ -249,12 +251,14 @@ def _asked_for(score, folder):
     return out
 
 
-def piano(notes, bpm):
+def piano(notes, bpm, touch=None):
     """Both hands on Muse's piano, from time 0. MuseScore knows one tempo at a time and seven
     loudnesses, which would flatten rolled chords and the voicing inside a chord. So each
     voice, one note at a time, is performed by itself, held as long as the pedal holds it,
     and its notes are then set to their own velocities. The piano's own balance from low to
-    high stays."""
+    high stays. `touch`: a marking ("ppp") every note is struck with, whatever its velocity, so
+    the tone stays that of one recording and only the loudness follows the velocities. Muse's
+    Soft Piano is far darker at pp than at p; ppp is a little darker still, but hisses."""
     beat, grid = 60 / bpm, 64  # steps a second
     seconds = lambda n: n.at if n.at is not None else float(n.onset) * beat
     twin, keyed = {}, []
@@ -273,13 +277,13 @@ def piano(notes, bpm):
         for k, a, b in zip(line, steps, steps[1:] + [10 ** 9]):
             length = max(1, min(round(k.t1 * grid) - a, b - a))
             out.append(replace(twin[id(k)], onset=F(a, 16), dur=F(length, 16), hold=F(length, 16), at=k.t0,
-                               secs=None, staff="piano", art="sus"))
+                               secs=None, staff="piano", art="sus", **({"vel": MARKS[touch]} if touch else {})))
         x = play(out, grid / 16 * 60, "4/4", "piano", cache=False)
         power = uniform_filter1d((x.astype(float) ** 2).sum(axis=1), SR // 20, mode="constant")
         loud = [10 * np.log10(power[int(k.t0 * SR):int((k.t0 + 0.35) * SR)].max() + 1e-12) for k in line]
         return x, loud
 
-    done = CACHE / f"{hashlib.sha1(repr(('piano', [(k.key, k.t0, k.t1, k.vel) for k in keyed])).encode()).hexdigest()}.npy"
+    done = CACHE / f"{hashlib.sha1(repr(('piano', *([touch] if touch else []), [(k.key, k.t0, k.t1, k.vel) for k in keyed])).encode()).hexdigest()}.npy"
     if done.exists():
         return np.load(done)
     with ThreadPoolExecutor(4) as pool:
@@ -387,7 +391,7 @@ def _markings(part, line, sounding):
     keep getting louder or softer. MuseScore ignores a hairpin that crosses a rest."""
     from music21 import dynamics
 
-    level = lambda v: min(DYNAMICS, key=lambda d: abs(DYNAMICS[d] - v))
+    level = lambda v: min(MARKS, key=lambda d: abs(MARKS[d] - v))
     ramps, i = [], 0
     while i < len(line) - 1:
         touch = lambda k: line[k].onset + line[k].dur >= line[k + 1].onset

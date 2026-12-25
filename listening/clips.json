@@ -1,0 +1,426 @@
+{
+ "clips": [
+  {
+   "n": 1,
+   "wav": "27-howto-music/climb-1-violins.wav",
+   "title": "High violins",
+   "about": "smooth bows with a faint shimmer, then a high line opens at Cmaj9",
+   "group": "The climb, building to something",
+   "question": "Which arrival at bar 13?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 2,
+   "wav": "27-howto-music/climb-2-harp.wav",
+   "title": "Harp",
+   "about": "the harp runs up into Cmaj9 and keeps rolling",
+   "group": "The climb, building to something",
+   "question": "Which arrival at bar 13?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 3,
+   "wav": "27-howto-music/climb-3-both.wav",
+   "title": "Both",
+   "about": "violins and harp together",
+   "group": "The climb, building to something",
+   "question": "Which arrival at bar 13?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 4,
+   "wav": "27-howto-music/warble-1-opening-speeds-up.wav",
+   "title": "Speeds up on G+",
+   "about": "once a beat on G, three times a beat on G augmented",
+   "group": "Warble, near and far",
+   "question": "Which rhythm, and where in the piece?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 5,
+   "wav": "27-howto-music/warble-2-opening-five-three.wav",
+   "title": "Five against three",
+   "about": "high notes move five times a bar, the low note three",
+   "group": "Warble, near and far",
+   "question": "Which rhythm, and where in the piece?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 6,
+   "wav": "27-howto-music/warble-3-dream-kick-rhythm.wav",
+   "title": "Your kick rhythm, in the dream",
+   "about": "comes close on every kick",
+   "group": "Warble, near and far",
+   "question": "Which rhythm, and where in the piece?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 7,
+   "wav": "27-howto-music/pulse-1-dream.wav",
+   "title": "The dream with the synth",
+   "about": "it doubles your kick exactly, higher up",
+   "group": "Kick rhythm on a synth",
+   "question": "Does the synth earn its place?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 8,
+   "wav": "27-howto-music/pulse-2-small-speaker.wav",
+   "title": "Same, as a small speaker plays it",
+   "about": "is the rhythm still there?",
+   "group": "Kick rhythm on a synth",
+   "question": "Does the synth earn its place?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 9,
+   "wav": "27-howto-music/pulse-3-small-speaker-kick-only.wav",
+   "title": "Small speaker, kick only",
+   "about": "for comparison: the rhythm mostly goes",
+   "group": "Kick rhythm on a synth",
+   "question": "Does the synth earn its place?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 10,
+   "wav": "27-howto-music/guitar-on-the-beat-1-crafter.wav",
+   "title": "Crafter steel",
+   "about": "your left hand, note for note",
+   "group": "Low guitar, now on the beat",
+   "question": "Is any of these the guitar?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 11,
+   "wav": "27-howto-music/guitar-on-the-beat-2-mdm.wav",
+   "title": "MDM steel",
+   "about": "the same notes",
+   "group": "Low guitar, now on the beat",
+   "question": "Is any of these the guitar?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 12,
+   "wav": "27-howto-music/guitar-on-the-beat-3-muse-nylon.wav",
+   "title": "Muse nylon",
+   "about": "the same notes",
+   "group": "Low guitar, now on the beat",
+   "question": "Is any of these the guitar?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 13,
+   "wav": "27-howto-music/guitar-on-the-beat-4-electric-clean.wav",
+   "title": "Clean electric",
+   "about": "the same notes",
+   "group": "Low guitar, now on the beat",
+   "question": "Is any of these the guitar?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 14,
+   "wav": "27-howto-music/dream-melody-01-upright-piano.wav",
+   "title": "Upright piano",
+   "about": "",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 15,
+   "wav": "27-howto-music/dream-melody-02-grand-piano.wav",
+   "title": "Grand piano",
+   "about": "",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 16,
+   "wav": "27-howto-music/dream-melody-03-dream-piano.wav",
+   "title": "Dream Piano",
+   "about": "",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 17,
+   "wav": "27-howto-music/dream-melody-04-electric-piano-rhodes.wav",
+   "title": "Electric piano, Rhodes type",
+   "about": "",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 18,
+   "wav": "27-howto-music/dream-melody-05-electric-piano-wurly.wav",
+   "title": "Electric piano, Wurlitzer",
+   "about": "",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 19,
+   "wav": "27-howto-music/dream-melody-06-celesta.wav",
+   "title": "Celesta",
+   "about": "",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 20,
+   "wav": "27-howto-music/dream-melody-07-harpsichord.wav",
+   "title": "Harpsichord",
+   "about": "",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 21,
+   "wav": "27-howto-music/dream-melody-08-hammond-organ.wav",
+   "title": "Hammond organ",
+   "about": "an octave lower",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 22,
+   "wav": "27-howto-music/dream-melody-09-violin.wav",
+   "title": "Solo violin",
+   "about": "",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 23,
+   "wav": "27-howto-music/dream-melody-10-viola-octave-lower.wav",
+   "title": "Solo viola",
+   "about": "an octave lower",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 24,
+   "wav": "27-howto-music/dream-melody-11-cello-octave-lower.wav",
+   "title": "Solo cello",
+   "about": "an octave lower",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 25,
+   "wav": "27-howto-music/dream-melody-12-violin-section.wav",
+   "title": "Violin section",
+   "about": "",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 26,
+   "wav": "27-howto-music/dream-melody-13-french-horn-octave-lower.wav",
+   "title": "French horn",
+   "about": "an octave lower",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 27,
+   "wav": "27-howto-music/dream-melody-14-trumpet-octave-lower.wav",
+   "title": "Trumpet",
+   "about": "an octave lower",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 28,
+   "wav": "27-howto-music/dream-melody-15-flute.wav",
+   "title": "Flute",
+   "about": "",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 29,
+   "wav": "27-howto-music/dream-melody-16-nylon-guitar-octave-lower.wav",
+   "title": "Nylon guitar",
+   "about": "an octave lower",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 30,
+   "wav": "27-howto-music/dream-melody-17-electric-guitar-octave-lower.wav",
+   "title": "Clean electric guitar",
+   "about": "an octave lower",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 31,
+   "wav": "27-howto-music/dream-melody-18-marimba-octave-lower.wav",
+   "title": "Marimba",
+   "about": "an octave lower",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 32,
+   "wav": "27-howto-music/dream-melody-19-glockenspiel.wav",
+   "title": "Glockenspiel",
+   "about": "",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 33,
+   "wav": "27-howto-music/dream-melody-20-synth-strings-lead.wav",
+   "title": "Synth, warm lead",
+   "about": "",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 34,
+   "wav": "27-howto-music/dream-melody-21-synth-theremin.wav",
+   "title": "Synth, theremin",
+   "about": "slides between notes, 70s sci-fi",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 35,
+   "wav": "27-howto-music/dream-melody-22-synth-music-box.wav",
+   "title": "Synth, music box",
+   "about": "",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 36,
+   "wav": "27-howto-music/dream-melody-23-synth-warm-bell-octave-lower.wav",
+   "title": "Synth, warm bell",
+   "about": "an octave lower",
+   "group": "Who sings the dream melody?",
+   "question": "Which one grabs you?",
+   "score": null,
+   "added": "2026-12-25 23:36"
+  },
+  {
+   "n": 37,
+   "wav": "27-howto-music/dream-dry-1-piano.wav",
+   "title": "Piano, no pedal",
+   "about": "your exact notes, every one let go at once",
+   "group": "The dream again, dry",
+   "question": "Which sound should the repeat have?",
+   "score": null,
+   "added": "2026-12-25 23:37"
+  },
+  {
+   "n": 38,
+   "wav": "27-howto-music/dream-dry-2-cellos-marimba.wav",
+   "title": "Plucked cellos and marimba",
+   "about": "the cellos pluck the fives, the marimba plays the threes",
+   "group": "The dream again, dry",
+   "question": "Which sound should the repeat have?",
+   "score": null,
+   "added": "2026-12-25 23:37"
+  },
+  {
+   "n": 39,
+   "wav": "27-howto-music/dream-dry-3-synth-sequencer.wav",
+   "title": "Synth sequencer",
+   "about": "short synth plucks, very 1970s",
+   "group": "The dream again, dry",
+   "question": "Which sound should the repeat have?",
+   "score": null,
+   "added": "2026-12-25 23:37"
+  },
+  {
+   "n": 40,
+   "wav": "27-howto-music/way-home-1.wav",
+   "title": "The whole passage",
+   "about": "your dream, then 21c's new chords and violins, your first tune in E flat, and into Coming home",
+   "group": "21c's violins and chords in your piece",
+   "question": "Is this the way out of the dream?",
+   "score": null,
+   "added": "2026-12-25 23:41"
+  },
+  {
+   "n": 41,
+   "wav": "27-howto-music/way-home-2.wav",
+   "title": "A shorter way",
+   "about": "the same journey, three bars quicker",
+   "group": "21c's violins and chords in your piece",
+   "question": "Is this the way out of the dream?",
+   "score": null,
+   "added": "2026-12-25 23:41"
+  },
+  {
+   "n": 42,
+   "wav": "27-howto-music/yearning-gershwin.wav",
+   "title": "Gershwin, Rhapsody in Blue love theme",
+   "about": "the tune with no inner line first; from 0:23 again, with three half steps turning underneath",
+   "group": "Yearning under a held tune",
+   "question": "Is this the feeling you mean?",
+   "score": null,
+   "added": "2026-12-25 23:43"
+  }
+ ],
+ "read": 23,
+ "next": 42
+}

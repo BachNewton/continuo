@@ -5,6 +5,7 @@ Every time a piece is saved (continuo.score.Piece.save writes renders/scores/*.m
 and the matching WAV) the window redraws within half a second and jumps to that score.
 While something plays it stays where it is: a new score only joins the list, and a new
 version of the score on show is drawn when the sound stops.
+The folder "Short scores for Kyle" always comes first, in the order of its numbers.
 The list on the left has a folder per project, and inside it a folder per piece with
 several versions (arrive2-falling, arrive2-lament), newest first. The folder of the
 score on show opens by itself. Drag the list's right edge to make it wider or narrower.
@@ -35,6 +36,10 @@ clicked note's time from Verovio's timemap, which uses the score's tempo. A scor
 a timing sidecar (<name>.timing.json: [[beat, seconds], ...], from Piece.save) is a
 performance with rubato: the timemap is redrawn to its times (follow()).
 
+"To listen", at the top of the list, is what Claude has made that Kyle hasn't answered (listen.js,
+continuo/listening.py): each clip plays there and has a place for his note, and leaves once he sends
+one or presses Done. Space stops and goes on; click a clip's line to jump.
+
 Rendering: Verovio (MusicXML to SVG) in Python; the window is pywebview (Edge
 WebView2). A full score is some 30,000 shapes, far too many to repaint for every note,
 so the music is never touched once drawn: lit notes are copies on a clear layer over
@@ -44,6 +49,7 @@ it with Score.lnk in the repo root (make_shortcut.ps1).
 import io
 import json
 import re
+import sys
 import tempfile
 import threading
 import time
@@ -60,9 +66,13 @@ import verovio
 import webview
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from continuo import listening  # noqa: E402
+
 RENDERS = ROOT / "renders"
 SCORES = RENDERS / "scores"
 VIEW = SCORES / "_view.json"
+FIRST = "Short scores for Kyle__"  # projects/27-howto-music/short_play.py fills it
 PLAY_FILE = Path(tempfile.gettempdir()) / "continuo-score-play.wav"
 
 PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
@@ -116,10 +126,40 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
   #players i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; }
   #players .dim { opacity: .4; }
   #players .mine, #players .under { background: #3a3d46 !important; color: #fff; opacity: 1; }
+  #list .hear { font-weight: 600; padding: 10px; border-bottom: 1px solid #23252a; }
+  #list .hear.some small { opacity: 1; background: #f0b54a; color: #1b1c1f; border-radius: 9px; padding: 1px 8px; font-weight: 700; }
+  #listen { display: none; flex: 1; min-width: 0; overflow-y: auto; padding: 8px 24px 60px; }
+  .hearing #listen { display: block; }
+  .hearing #main, .hearing #roll, .hearing #zoom { display: none; }
+  #listen .sheet { max-width: 860px; margin: 0 auto; }
+  #listen h2 { font-size: 19px; margin: 30px 0 2px; }
+  #listen .ask { margin: 0 0 12px; color: #f0b54a; }
+  #listen .none { opacity: .5; margin-top: 40vh; text-align: center; }
+  #listen .clip { display: flex; gap: 12px; padding: 10px 12px; margin-bottom: 8px; border-radius: 8px; background: #212328; }
+  #listen .clip.on { background: #2c2f37; }
+  #listen button { border: 1px solid #3a3d46; background: #24262c; color: #e8e5de; border-radius: 6px; font: inherit; cursor: pointer; }
+  #listen button:hover { background: #3a3d46; }
+  #listen .go { width: 38px; height: 38px; flex: none; font-size: 15px; }
+  #listen .on .go { color: #f0b54a; }
+  #listen .body { flex: 1; min-width: 0; }
+  #listen .head { display: flex; gap: 10px; align-items: baseline; }
+  #listen .head b { white-space: nowrap; }
+  #listen .head span { flex: 1; opacity: .75; }
+  #listen .head small { opacity: .5; }
+  #listen .head a { color: #9fc4ff; cursor: pointer; white-space: nowrap; }
+  #listen .line { height: 4px; margin: 4px 0; padding: 5px 0; background: #3a3d46; background-clip: content-box; cursor: pointer; }
+  #listen .line i { display: block; height: 4px; width: 0; background: #f0b54a; }
+  #listen .say { display: flex; gap: 8px; align-items: flex-start; }
+  #listen textarea { flex: 1; resize: none; overflow: hidden; border: 1px solid #33363e; border-radius: 6px; background: #191a1d;
+                     color: inherit; font: inherit; padding: 5px 8px; }
+  #listen .say button { padding: 5px 14px; }
+  #listen .told { opacity: .8; font-style: italic; }
+  #listen .past { margin-top: 30px; border: 0; background: none; opacity: .7; }
   #empty { opacity: .5; margin-top: 40vh; text-align: center; }
 </style></head><body>
 <div id="list"></div><div id="edge"></div>
 <div id="main"><div id="empty">No scores yet. They appear here as Claude writes them.</div></div>
+<div id="listen"></div>
 <div id="roll"><div id="bar"><button id="piece" onclick="listing()" title="Choose a piece"></button>
 <div id="players"></div></div><canvas></canvas></div>
 <div id="zoom"><button id="other" onclick="setView(!roll.shown()); saveView()">Piano roll</button>
@@ -160,8 +200,10 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
   function drawList() {
     const y = list().scrollTop;
     list().innerHTML = '';
-    const file = (s, depth) => row(s.label, s.when, depth, s.name === current ? 'on' : '',
-                                   () => { listing(false); pywebview.api.select(s.name); });
+    const waiting = heard.groups.reduce((n, g) => n + g.clips.length, 0);
+    row('To listen', waiting || '', 0, 'folder hear' + (waiting ? ' some' : '') + (hearing() ? ' on' : ''), () => { listing(false); setHearing(true); });
+    const file = (s, depth) => row(s.label, s.when, depth, s.name === current && !hearing() ? 'on' : '',
+                                   () => { listing(false); if (hearing()) setHearing(false); pywebview.api.select(s.name); });
     for (const [project, mine] of groupBy(scores, 'project')) {
       if (!folder(project, project, mine.length, 0, 'project')) continue;
       for (const [piece, versions] of groupBy(mine, 'piece')) {
@@ -380,6 +422,10 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
   });
 
   document.addEventListener('keydown', e => {
+    if (hearing()) {
+      if ((e.key === ' ' || e.key === 'Escape') && clip) { e.preventDefault(); if (!e.repeat && (clip.on || e.key === ' ')) toggleClip(clip.n); }
+      return;
+    }
     if (e.key === ' ' || e.key === 'Escape') {
       e.preventDefault();
       if (e.key === 'Escape' && document.body.classList.contains('listing')) listing(false);
@@ -390,8 +436,9 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
     if (e.ctrlKey && (e.key === '=' || e.key === '+')) { e.preventDefault(); zoom(1); }
     if (e.ctrlKey && e.key === '-') { e.preventDefault(); zoom(-1); }
   });
-</script><script>/*roll.js*/</script></body></html>""".replace(
-    "/*roll.js*/", Path(__file__).with_name("roll.js").read_text(encoding="utf8"))
+</script><script>/*roll.js*/</script><script>/*listen.js*/</script></body></html>"""
+for _js in ("roll.js", "listen.js"):
+    PAGE = PAGE.replace(f"/*{_js}*/", Path(__file__).with_name(_js).read_text(encoding="utf8"))
 
 
 def place(files):
@@ -544,6 +591,25 @@ def with_sounds(mei, xml):
     return mei
 
 
+def listen_data():
+    """What listen.js draws: {"groups": [{name, question, clips}] still waiting, "done": answered, newest first, "drafts"}."""
+    notes, told = listening.load(listening.NOTES), {}
+    for note in notes["notes"]:
+        told.update({n: note["text"] for n in note["clips"]})
+    groups, done = {}, []
+    for c in listening.load(listening.CLIPS)["clips"]:
+        wav = RENDERS / c["wav"]
+        if not wav.is_file():
+            continue
+        c = c | {"secs": sf.info(wav).duration}
+        if c["n"] in told:
+            done.append(c | {"told": told[c["n"]]})
+        else:
+            groups.setdefault(c["group"], {"name": c["group"], "question": c["question"], "clips": []})["clips"].append(c)
+    order = [n for note in notes["notes"] for n in note["clips"]]
+    return {"groups": list(groups.values()), "done": sorted(done, key=lambda c: -order.index(c["n"])), "drafts": notes["drafts"]}
+
+
 class Api:
     def __init__(self):
         self._window = None
@@ -594,6 +660,8 @@ class Api:
                 svg, timemap = self.render(path)
                 parts = parts_of(path)
                 roll = roll_of(path, timemap) if timemap else None
+            shelf = sorted((f for f in files if f.name.startswith(FIRST)), key=lambda f: f.name)
+            files = shelf + [f for f in files if f not in shelf]
             data = {"current": self.current, "same": same, "svg": svg, "timemap": timemap,
                     "view": self._view, "parts": parts, "roll": roll,
                     "solos": [p["name"] for p in parts if solo_for(self.current, p["name"]).exists()],
@@ -602,6 +670,37 @@ class Api:
                                for f, (project, label, piece) in zip(files, place(files))]}
             self._view = None
         self._window.evaluate_js(f"show({json.dumps(data)})")
+
+    def push_listen(self):
+        self._window.evaluate_js(f"hear({json.dumps(listen_data())})")
+
+    def play_clip(self, n, start_s):
+        """A clip from "To listen". Returns how long it will sound, or None if there's nothing to play."""
+        wav = next((RENDERS / c["wav"] for c in listening.load(listening.CLIPS)["clips"] if c["n"] == n), None)
+        self.stop()
+        path = write_from(wav, float(start_s)) if wav and wav.is_file() else None
+        if path is None:
+            return None
+        secs = sf.info(path).duration
+        winsound.PlaySound(str(path), winsound.SND_FILENAME | winsound.SND_ASYNC)
+        self._until = time.monotonic() + secs
+        return secs
+
+    def say(self, clips, text, group):
+        """His note on these clips, "" if he only ticked them off; `group`: its name, when the note is on all of it."""
+        with self._lock:
+            data = listening.load(listening.NOTES)
+            data["notes"].append({"at": time.strftime("%Y-%m-%d %H:%M"), "clips": clips, "group": group, "text": text})
+            gone = {f"c{n}" for n in clips} | {f"g{group}"}
+            data["drafts"] = {k: v for k, v in data["drafts"].items() if k not in gone}
+            listening.save(listening.NOTES, data)
+        self.push_listen()
+
+    def save_drafts(self, drafts):
+        with self._lock:
+            data = listening.load(listening.NOTES)
+            data["drafts"] = {k: v for k, v in drafts.items() if v.strip()}
+            listening.save(listening.NOTES, data)
 
     def save_view(self, view):
         VIEW.write_text(json.dumps(view), encoding="utf8")
@@ -661,8 +760,13 @@ class Api:
 def watch(api):
     seen = {}
     stale = False  # the score on show was saved again while it played
+    told = None
     while True:
         time.sleep(0.5)
+        now = listening.CLIPS.stat().st_mtime if listening.CLIPS.exists() else 0
+        if now != told:
+            told = now
+            api.push_listen()
         files = api.scores()
         stamp = {f.name: f.stat().st_mtime for f in files}
         changed = [n for n, m in stamp.items() if seen.get(n) != m]
