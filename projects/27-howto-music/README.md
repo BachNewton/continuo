@@ -872,3 +872,8 @@ the dream with everything measures as the loudest section. No gaps or clicks at 
 | end | "The final harp note can be a whole note" | whole, and left to ring |
 
 He asked that nothing be edited while he listens: a new version gets a new name, and the one he has open stays as it is.
+
+`choices.py` renders the open choices, cut from draft 1 with only the parts in question replaced: clips 58 to 65. In draft 1
+the viola's velocities wandered between 44 and 58, which `muse.play` turns into markings that flip between pp and p from note
+to note; `phrased()` gives the tune one marking. Muse guitars play at one loudness whatever the velocity, so the guitar's
+low strings and light strokes are separate layers.

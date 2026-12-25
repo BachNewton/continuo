@@ -569,8 +569,88 @@
    "question": "Does it hold together as one journey, and where does it get lost?",
    "score": "Short scores for Kyle__00 - The journey, draft 1.musicxml",
    "added": "2026-12-26 00:38"
+  },
+  {
+   "n": 58,
+   "wav": "27-howto-music/choice-viola-1-softened.wav",
+   "title": "Viola, softened",
+   "about": "One steady marking, a gentle swell each two bars, less bow noise, further back.",
+   "group": "Draft 2, measure 29: who has the tune?",
+   "question": "Which one leads the dream as it gathers?",
+   "score": null,
+   "added": "2026-12-26 01:14"
+  },
+  {
+   "n": 59,
+   "wav": "27-howto-music/choice-viola-2-section.wav",
+   "title": "Viola section",
+   "about": "The same phrasing, many players.",
+   "group": "Draft 2, measure 29: who has the tune?",
+   "question": "Which one leads the dream as it gathers?",
+   "score": null,
+   "added": "2026-12-26 01:14"
+  },
+  {
+   "n": 60,
+   "wav": "27-howto-music/choice-viola-3-horn.wav",
+   "title": "Horn",
+   "about": "The same phrasing. You once said its slow attack means it can't lead, so listen for that.",
+   "group": "Draft 2, measure 29: who has the tune?",
+   "question": "Which one leads the dream as it gathers?",
+   "score": null,
+   "added": "2026-12-26 01:14"
+  },
+  {
+   "n": 61,
+   "wav": "27-howto-music/choice-piano-1-with.wav",
+   "title": "With the piano",
+   "about": "Low guitar strings louder and starting in 35, synth and pulse up, the guitar finishes the tune and lands on D at 47.",
+   "group": "Draft 2, measures 35 to 47: the guitar's dream",
+   "question": "With the piano, or without it?",
+   "score": null,
+   "added": "2026-12-26 01:14"
+  },
+  {
+   "n": 62,
+   "wav": "27-howto-music/choice-piano-2-without.wav",
+   "title": "Without the piano",
+   "about": "The same, but the synth has both hands: fives darker and left, threes brighter and right. The piano returns at 47.",
+   "group": "Draft 2, measures 35 to 47: the guitar's dream",
+   "question": "With the piano, or without it?",
+   "score": null,
+   "added": "2026-12-26 01:14"
+  },
+  {
+   "n": 63,
+   "wav": "27-howto-music/choice-cello-1-alone.wav",
+   "title": "Plucked cello alone",
+   "about": "The deep piano has its own rhythm underneath, and adds the kick's hits from 80.",
+   "group": "Draft 2, measure 76: plucked cello",
+   "question": "Cello alone, or with the harp on top?",
+   "score": null,
+   "added": "2026-12-26 01:14"
+  },
+  {
+   "n": 64,
+   "wav": "27-howto-music/choice-cello-2-with-harp.wav",
+   "title": "With a quiet harp",
+   "about": "The harp doubles the tune two octaves up.",
+   "group": "Draft 2, measure 76: plucked cello",
+   "question": "Cello alone, or with the harp on top?",
+   "score": null,
+   "added": "2026-12-26 01:14"
+  },
+  {
+   "n": 65,
+   "wav": "27-howto-music/choice-driving-guitar.wav",
+   "title": "Guitar on the kick's rhythm",
+   "about": "Viola tune with the new phrasing, piano five against three, cellos and basses. No pulse, warble or warm synth.",
+   "group": "Draft 2, measure 84: the guitar drives",
+   "question": "Can the nylon guitar carry this rhythm?",
+   "score": null,
+   "added": "2026-12-26 01:14"
   }
  ],
- "read": 35,
- "next": 57
+ "read": 36,
+ "next": 65
 }
