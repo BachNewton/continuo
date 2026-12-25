@@ -204,7 +204,9 @@ def cello():
     harp = dry.on_the_beat(c.fit(by_staff(hp.stems())["harp"]), tune)[0]
     deep = deep_piano(c, 76, 83)
     base = {k: x for k, x in s.items() if k not in ("Marimba", "Piano", "Warm synth, low")}
-    base |= {"before": was * out, "piano": s["Piano"] * out + wet(c.like(deep, s["Piano"], 76, 83, 3), .08), "fives": s["Warm synth, low"] * c.gain((75.95, 0), (76, -3)),
+    base["Cellos"] = s["Cellos"] * c.gain((75.97, 0), (75.998, -80))  # the parts switch over in one sample there
+    base["Warm synth"] = s["Warm synth"] * c.gain((76, -80), (76.003, 0))
+    base |= {"before": was * out, "piano": s["Piano"] * out + wet(c.like(deep, s["Piano"], 76, 83, 3), .08), "fives": s["Warm synth, low"] * c.gain((76, -80), (76.003, -3)),
              "cello": wet(c.like(plucked, was, 76, 83, 0), .12)}
     c.save("cello-1-alone", base)
     c.save("cello-2-with-harp", base | {"harp": wet(c.like(harp, was, 76, 83, -8), .2)})

@@ -352,7 +352,7 @@ def alone(x, size):
     """{staff: its sound}, for the window's solo."""
     spans = plan()[0]
     t = (np.arange(size) / SR - Loop.LEAD) / (4 * BEAT)
-    where = lambda how: sum(((t >= bar) & (t < bar + b - a + 1)) for _, _, a, b, h, bar in spans if h == how)[:, None]
+    where = lambda how: sum(np.clip(np.minimum(t - bar, bar + b - a + 1 - t) / .002, 0, 1) for _, _, a, b, h, bar in spans if h == how)[:, None]  # 7 ms in and out
     piano, plucks, seq = (where("dry " + k) for k in ("piano", "plucks", "sequencer"))
     dry5, dry3, tune = x["dry5"], x["dry3"], x["drytune"]
     (up,), (every,) = begins("climb"), begins("all")
