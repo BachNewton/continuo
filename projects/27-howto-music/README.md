@@ -940,6 +940,8 @@ to say what was changed and why: `CHANGED` in `journey_2.py` prints NEW and CHAN
 | 84 to 85 | "the horn carries the melody so beautifully" | don't touch: same recording, level and accompaniment, also when the joins at 79 and 87 are smoothed |
 | 87 | "drop the pedal down, pedal up thing"; instead "pull out that syncopated rhythm buried in the polyrhythm, and we give it to something like maybe the warm synth". He no longer means to write a tune here himself | `buried_tune.py`: two ways of finding it, the sequencer dry, heartbeat and low piano 3 dB down; his to pick |
 | 88 | no piano here again, but "something back the 16th note rhythm"; "hearing the pulse again here would be nice" | the pulse has the heartbeat's rhythm and the piano is out, 87 to 94 (`buried_tune.py backing`; a muted guitar beside it to compare) |
+| 95 | the join is "so bad, it's as if something broke" | `join_95.py`: sequencer, pulse and heartbeat fade out over the new chord, strings from 93 |
+| 95 to 102 | the harp's hints are so high that they ask to be continued; "maybe we just ... have the piano and the strings", the "first quietness we've gotten in a while" | no harp here, right hand up 10 dB and left up 2; measure 2 is the only early hint of Coming home left |
 | 119 on | of the horn at 84: "definitely don't touch, but it might be add somewhere else. I'm not sure" | maybe: a short horn phrase answering the harp in Coming home. Count the horn's moments first (31, perhaps 73, 79, perhaps 115): too many and none is special |
 | all guitars | "bump the bass and drop the treble" | `guitar_eq.py`: how far is his to pick; no added string sound |
 

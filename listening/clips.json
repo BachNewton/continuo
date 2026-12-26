@@ -879,8 +879,18 @@
    "question": "Can you still hear the hidden rhythm under the pulse?",
    "score": null,
    "added": "2026-12-26 02:20"
+  },
+  {
+   "n": 89,
+   "wav": "27-howto-music/choice-join-95-piano-and-strings.wav",
+   "title": "The new way into 95",
+   "about": "The sequencer and pulse fade out over the change, the heartbeat slows and stops, the strings creep in from 93. No harp. Both piano hands louder, the right one most.",
+   "group": "Draft 3, measures 91 to 100: into the gentle piano",
+   "question": "Does 95 arrive naturally now?",
+   "score": null,
+   "added": "2026-12-26 02:23"
   }
  ],
  "read": 43,
- "next": 88
+ "next": 89
 }
