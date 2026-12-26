@@ -49,6 +49,7 @@ def film(module, start, end, out, name=pieces.DRAFT, size=(1920, 1080), fps=60, 
            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
            "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-af", fades, "-c:a", "aac", "-b:a", "384k",
            "-movflags", "+faststart", str(out)]
+    importlib.import_module(module).scene(p, start, end)  # once here, so the workers find what it measured already saved
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     with ProcessPoolExecutor(workers, initializer=_begin, initargs=(module, name, start, end, size)) as pool:
         for f in pool.map(_frame, [start + i / fps for i in range(n)], chunksize=8):

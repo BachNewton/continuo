@@ -82,10 +82,20 @@ heritage and heirlooms. But try not to do too much art. Focus on math and colors
 | **3. The family tree, full screen** | The whole form as descent: each return of a theme, with its key, speed and changes | One tune growing into a family over the piece | Medium: `themes()` already finds it |
 | **4. The living score** | Engraved notation, lit as it plays | Little, unless they read music | Medium: Verovio is here |
 
-**The roll** (`roll.py`): a piano roll. Each instrument has its colour, a note lights up as it crosses the line and throws
-sparks, and the line pulses with the kick. **A bar's thickness is how loud the note really was**, measured from the
-instrument's solo recording against that instrument's own loud, over 14 dB. So a quiet instrument at full strength looks as
-thick as a loud one. Notes one instrument plays together share a thickness, because the recording can't separate them.
+**The roll** (`roll.py`): a piano roll. Notes fall to a line, low pitches at the left and high at the right, as on a keyboard.
+Each instrument has its colour, a note lights up as it crosses the line and throws sparks, and the line pulses with the kick.
+- **A bar's thickness is how loud the note really was**, measured from the instrument's solo recording against that
+  instrument's own loud, over 14 dB. So a quiet instrument at full strength looks as thick as a loud one. Notes one
+  instrument plays together share a thickness, because the recording can't separate them.
+- **Instruments on the same pitch at the same time lie side by side**, like strands of a ribbon. Together they get at most 1.6
+  half steps of width, so they are thinner than the same notes would be alone. Draft 2 has 1,237 such pairs and River Under
+  Ice 1,074; none cover each other. A few loud notes a half step apart still overlap (3 and 17 pairs).
+
+- **A slide is a line joining two notes**, drawn at the moments it was heard. The score doesn't mark slides, so `slides.py`
+  finds them in the solo recordings: a slide is one unbroken path through the pitches in between. On draft 2 the two warm
+  synths slide all through the dream on guitar (143 to 180 s), and violins and violas once together, B to A at 86 s.
+  Everything struck (piano, guitar, harp, marimba) came out at none, and so did all of River Under Ice. A half step is too
+  narrow to hear this way; it, and any missed step, is filled in when most of the steps around it slide.
 
 **`lanes.py`, set aside for later:** a roll with the chord's notes as bending lanes in place of a keyboard, colour by
 distance from home on the circle of fifths, and the whole piece in small below, with arcs joining each return of a tune
@@ -118,7 +128,10 @@ tree at the left gains a branch. Concept 3 could be the ending: pull back and se
 - On section names: they "are composer notes, but I think I would want to tell a different story. If someone is watching the video."
 - Then: "just let's do a simple piano roll so we have that. We could do more fancy stuff later", with "particle effects and
   other fun colors", and "what if the thickness of the bar was relative to its velocity, its loudness?"
-- *(the roll itself: reaction pending)*
+- On the roll: "It's good. The problem with this visualization is if there's multiple instruments on the same pitch, they can't
+  be seen", and "it should come top to bottom", with the pitches across.
+- "Are you able to detect which pitches slide? Because that would be nice to draw a line between them."
+- *(the falling version: reaction pending)*
 
 ## Before anything goes public
 
