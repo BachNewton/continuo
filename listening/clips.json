@@ -959,8 +959,28 @@
    "question": "Does 105 feel like the biggest moment?",
    "score": "Short scores for Kyle__00 - The journey, draft 3.musicxml",
    "added": "2026-12-26 02:59"
+  },
+  {
+   "n": 97,
+   "wav": "27-howto-music/choice-louder-guitar-1-up-5.wav",
+   "title": "1. Guitar up 5",
+   "about": "About as loud as everything else together. It comes in at 7 seconds. Only the guitar is raised.",
+   "group": "Draft 4, measures 3 to 12: the guitar louder",
+   "question": "Which level is right?",
+   "score": null,
+   "added": "2026-12-26 03:02"
+  },
+  {
+   "n": 98,
+   "wav": "27-howto-music/choice-louder-guitar-2-up-9.wav",
+   "title": "2. Guitar up 9",
+   "about": "Clearly in front of everything else.",
+   "group": "Draft 4, measures 3 to 12: the guitar louder",
+   "question": "Which level is right?",
+   "score": null,
+   "added": "2026-12-26 03:02"
   }
  ],
  "read": 57,
- "next": 96
+ "next": 98
 }

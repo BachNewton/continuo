@@ -982,3 +982,10 @@ at 79 lacks the run into its tune.
 105 to 108, bring the violins out from 109, the climb down 2 dB. (2) 19 of the 27 bars from 70 to 96 have no tune; it would cut 71 to
 74, which he asked for, so that is his to judge by ear. (3) The ending answers the harmony but no main tune comes back; two more bars
 with the first tune's opening on the soft piano. (4) 113 to 116 sag; hold the horn's last note into 117.
+
+## Kyle's notes on draft 3, and the plan for draft 4
+
+| where | what he said | plan |
+|---|---|---|
+| 2 | "We can drop the right hand on measure 2" | strings and his left hand's triplets only, so the tune's first note at 3 is the first the right hand plays. Coming home then has no hint before 117 |
+| 5 | "Measure 5, guitar, still too quiet", the third time | `louder_guitar.py`: up 5 or 9 dB, nothing else changed; his to pick. It was 3 to 6 dB under all the rest together |
