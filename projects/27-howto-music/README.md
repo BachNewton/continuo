@@ -916,3 +916,30 @@ More from hearing draft 1 again: the strings' build at 49 to 52 is "absolutely b
 beautiful", and neither came back (now both do); the triplets at 59 build and are dropped without intention (now three bars of them, then
 a bar of almost nothing); the left hand at 101 is "a tad too quiet" (now 2 dB up, growing to 4). He asked for each draft's sheet music
 to say what was changed and why: `CHANGED` in `journey_2.py` prints NEW and CHANGED over the measures.
+
+## Kyle's notes on draft 2, and the plan for draft 3
+
+| where | what he heard | plan |
+|---|---|---|
+| all | "the transitions are too abrupt" | a handover at each: something old rings on, something new starts a bar or two early, levels move gradually |
+| 3 | not sure the heartbeat should start here: "build up to it or bring it in later" | fade in from about 9, full at The future (19) |
+| 5 | guitar still too quiet: low notes "have to be boosted more than the high notes" | low notes lifted most, some string sound; the same check on every other low part |
+| 5 | "the piano is so quiet and soft I can't even hear the melody" | his tune replayed firmer and on top; left hand and violins back; guitar set against the tune |
+| 5 to 10 | the guitar copies the left hand exactly; it should do the same thing "but it doesn't have to hit all the notes", or play chords | `opening_guitar.py`: his to pick |
+| 11 | the synth strings do not creep in, "the change is abrupt" | fade even in dB, from about 8 to 23 (it was even in amount, so nearly all of it came in the first bar); the triplets thin out, the guitar's chord rings on, the strings change notes at different times; check the other synth fades |
+| 11 | "Piano's too quiet" | the opening's fix goes on through Opening up |
+| 23 | the synth "comes out of nowhere": quieter, or an octave down | the warm synth plays 23 to 25 an octave lower (from E4 it leapt to C6) and comes in gradually from 21 |
+| 28 | he likes the pulse fading in here, but it "just comes in sharp at the end" | it went from silence to full in one bar, and was only heard in the last beat of it: start just audible at 27 (about 30 dB down) and rise 5 dB or so a bar to full at about 33, under the horn |
+| 37 | the guitar's way in is not heard at all: "bring it in with some chords building up in dynamics up to the level of where it starts" | strummed Am11 chords instead of single low notes: one in 37, two in 38, then quarter notes at its end, each stronger, the last just under the tune's first note at 39 |
+| 31 to 38 | horn and solo viola together: "devastatingly beautiful, flawed in just the right human way. Maybe we want to hear it just once more. Or maybe once it's just enough" | leave these bars exactly as they are; a short echo, those two alone, at 115 to 118 on the way out of the big dream, easy to take out |
+| 50 | the hint of Coming home: "it can't work if it's just one measure out of the blue" | it grows out of the guitar's last phrase and into the strings' build at 51, or it goes; the hints at 2 and 95 to 98 checked for the same |
+| 62 | "that drop does not work at all" | `climb_join.py`: the triplets run on into the climb and the heartbeat never stops; his to pick |
+| 69 | the harp's "funky rhythm": the pickup triplets into The future are played across the climb's even eighths, though a rest follows and not The future | take them out of 69, and put them at 78, where The future does return and had no way in |
+| 71 | "double the heartbeat rhythm with pizzicato cello"; the tune "has gone on too long ... we might just want a bit of the texture", or a horn: "I'm a little lost in this part" | `cello_heart.py`: texture only, or with a distant horn; his to pick |
+| 77 | the piano's upper octave changes register and "has a weird ringing sound" | the A2 recording's 330 Hz is cut and its top softened, here and at 93 |
+| all guitars | "bump the bass and drop the treble" | `guitar_eq.py`: how far is his to pick; no added string sound |
+
+A review by a separate Claude, its main measurements checked against the levels: the finale (107) is quieter than the climb and the
+guitar's dream, and the violins stop as it arrives (bring them in high at 111, no turning up); the harp covers his tune at 66 to 69;
+the viola's held E at 115 is lost under the guitar; the kick and low piano are as loud as the sequencer at 87; The future's return
+at 79 lacks the run into its tune.

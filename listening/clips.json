@@ -719,8 +719,108 @@
    "question": "Where does it lose you?",
    "score": "Short scores for Kyle__00 - The journey, draft 2.musicxml",
    "added": "2026-12-26 01:47"
+  },
+  {
+   "n": 73,
+   "wav": "27-howto-music/choice-opening-guitar-tuned-1-arpeggio.wav",
+   "title": "1. Thinned arpeggio",
+   "about": "Follows the left hand, five notes a bar instead of twelve.",
+   "group": "Draft 3, measures 3 to 12: the opening's guitar",
+   "question": "Which guitar do you want here?",
+   "score": null,
+   "added": "2026-12-26 02:04"
+  },
+  {
+   "n": 74,
+   "wav": "27-howto-music/choice-opening-guitar-tuned-2-chords.wav",
+   "title": "2. One chord a bar",
+   "about": "Gently strummed on beat one and left to ring.",
+   "group": "Draft 3, measures 3 to 12: the opening's guitar",
+   "question": "Which guitar do you want here?",
+   "score": null,
+   "added": "2026-12-26 02:04"
+  },
+  {
+   "n": 75,
+   "wav": "27-howto-music/choice-opening-guitar-tuned-3-bass-then-chord.wav",
+   "title": "3. Bass, then chord",
+   "about": "The low note on beat one, the rest of the chord on beat three.",
+   "group": "Draft 3, measures 3 to 12: the opening's guitar",
+   "question": "Which guitar do you want here?",
+   "score": null,
+   "added": "2026-12-26 02:04"
+  },
+  {
+   "n": 76,
+   "wav": "27-howto-music/choice-guitar-eq-1-as-it-is.wav",
+   "title": "1. As it is",
+   "about": "Draft 2, for comparison.",
+   "group": "Draft 3, the guitar's EQ (measures 39 to 46)",
+   "question": "How warm should the guitar be?",
+   "score": null,
+   "added": "2026-12-26 02:10"
+  },
+  {
+   "n": 77,
+   "wav": "27-howto-music/choice-guitar-eq-2-warmer.wav",
+   "title": "2. Warmer",
+   "about": "Bass up 4 dB, treble down 5.",
+   "group": "Draft 3, the guitar's EQ (measures 39 to 46)",
+   "question": "How warm should the guitar be?",
+   "score": null,
+   "added": "2026-12-26 02:10"
+  },
+  {
+   "n": 78,
+   "wav": "27-howto-music/choice-guitar-eq-3-much-warmer.wav",
+   "title": "3. Much warmer",
+   "about": "Bass up 7 dB, treble down 10.",
+   "group": "Draft 3, the guitar's EQ (measures 39 to 46)",
+   "question": "How warm should the guitar be?",
+   "score": null,
+   "added": "2026-12-26 02:10"
+  },
+  {
+   "n": 79,
+   "wav": "27-howto-music/choice-climb-join-1-straight-through.wav",
+   "title": "1. Straight through",
+   "about": "The triplets and heartbeat run on into the climb and keep growing.",
+   "group": "Draft 3, measures 59 to 69: no drop",
+   "question": "Does the build carry into the climb now?",
+   "score": null,
+   "added": "2026-12-26 02:16"
+  },
+  {
+   "n": 80,
+   "wav": "27-howto-music/choice-climb-join-2-a-small-breath.wav",
+   "title": "2. A small breath",
+   "about": "The same, but 62 eases back a little, then grows again.",
+   "group": "Draft 3, measures 59 to 69: no drop",
+   "question": "Does the build carry into the climb now?",
+   "score": null,
+   "added": "2026-12-26 02:16"
+  },
+  {
+   "n": 81,
+   "wav": "27-howto-music/choice-dry-dream-1-texture-only.wav",
+   "title": "1. Texture only",
+   "about": "Dry piano, plucked cellos on the heartbeat. No melody. The ringing piano note at 77 is evened out.",
+   "group": "Draft 3, measures 70 to 78: no piano tune",
+   "question": "Texture only, or the distant horn?",
+   "score": null,
+   "added": "2026-12-26 02:16"
+  },
+  {
+   "n": 82,
+   "wav": "27-howto-music/choice-dry-dream-2-distant-horn.wav",
+   "title": "2. With a distant horn",
+   "about": "The same, plus one falling phrase of the tune from far away at 73, and fainter at 74.",
+   "group": "Draft 3, measures 70 to 78: no piano tune",
+   "question": "Texture only, or the distant horn?",
+   "score": null,
+   "added": "2026-12-26 02:16"
   }
  ],
  "read": 43,
- "next": 72
+ "next": 82
 }
