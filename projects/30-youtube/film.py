@@ -3,6 +3,7 @@
 A scene module has  scene(piece, start, end) -> draw(canvas, second).
 """
 import importlib
+import re
 import subprocess
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -37,7 +38,7 @@ def still(module, t, start, end, out, name=pieces.DRAFT, size=(1920, 1080)):
     Image.frombytes("RGB", size, _frame(t)).save(out)
 
 
-def film(module, start, end, out, name=pieces.DRAFT, size=(1920, 1080), fps=60, workers=7):
+def film(module, start, end, out, name=pieces.DRAFT, size=(1920, 1080), fps=60, workers=6):
     """The piece from second start to second end, with a short fade at each side of the cut."""
     p = pieces.load(name)
     n = round((end - start) * fps)
@@ -69,4 +70,4 @@ if __name__ == "__main__":
         for s in rest[1:]:
             still(module, a + float(s), a, a + 32, OUT / f"{module}-{slug}-{s}.png", name)
     else:
-        film(module, a, a + float(rest[0]), OUT / f"proof-{module}.mp4", name)
+        film(module, a, a + float(rest[0]), OUT / f"proof-{module}-{re.sub('[^a-z0-9]+', '-', section.lower()).strip('-')}.mp4", name)

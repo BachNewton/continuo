@@ -12,11 +12,22 @@ from functools import lru_cache
 import numpy as np
 
 from ink import BRICK, CREAM, DEEP, GOLD, ITALIC, NIGHT, ORANGE, SERIF, SKY, TEAL, VOICES, mix
-from piece import carriers, loops, themes, tune
+from piece import carriers, loops, moving, spelled, themes, title_at, titles, tune
 
 X, Y, RIM = 1060, 540, 455
-NAMES = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "G♯", "A", "B♭", "B"]
 FIGURES = [ORANGE, TEAL, GOLD]
+WANDER = "#a4bdec"  # accompaniment that isn't a figure
+
+
+def opening(notes, sides=7, most=16):
+    """The start of a tune, up to so many different sides: a shape to know it by, not a tangle."""
+    seen = set()
+    for i, (a, b) in enumerate(zip(notes[:most], notes[1:most])):
+        if a.midi != b.midi:
+            seen.add(frozenset((a.midi, b.midi)))
+        if len(seen) > sides:
+            return notes[:i + 1]
+    return notes[:most]
 
 
 def ease(u):
@@ -48,11 +59,16 @@ def scene(piece, start, end):
     voice = colors_of(played)
     comet = tune(piece, played)
     lead = {id(n) for n in comet}
+    under = moving(piece, comet)
     followed = [s for s in played if s.parent is not None and sum(id(n) in lead for n in s.notes) > len(s.notes) / 2]
     who = [[voice[p] for p in carriers(played, n)] or [CREAM] for n in comet]
     kicks = [n.on for n in piece.notes if n.staff in piece.drums]
     held = [n for n in piece.notes if n.length >= 4 and n.staff not in piece.drums]
-    chords, sections = piece.chords, piece.sections
+    slides = []  # (held note, the one in the same part that it comes from, if that is a step or two away)
+    for n in held:
+        old = [m for m in held if m.staff == n.staff and abs(m.beat + m.length - n.beat) < .1 and 0 < abs(m.midi - n.midi) <= 4]
+        slides.append((n, min(old, key=lambda m: abs(m.midi - n.midi), default=None)))
+    chords, story = piece.chords, titles(piece)
     spiral = [place(m) for m in np.arange(low, high, .1)]
     sky = [None]
 
@@ -124,7 +140,7 @@ def scene(piece, start, end):
         if not heard:
             return
         now = [i for i in heard if t < played[i].notes[-1].off + 4]
-        theme = played[max(now or heard, key=lambda i: (len(played[i].notes) if i in now else 0, i))].theme
+        theme = played[max(now or heard, key=lambda i: (i in now, id(played[i].notes[-1]) in lead, len(played[i].notes) if i in now else 0, i))].theme
         kin = [i for i in heard if played[i].theme == theme]
         deepest = max(played[i].depth for i in kin)
         rows = {}
@@ -144,12 +160,13 @@ def scene(piece, start, end):
             if s.parent in spot:
                 px, py = spot[s.parent]
                 mid = (py + r + y - r) / 2
-                way = np.array([[px, py + r], [px, mid], [x, mid], [x, y - r]])
+                top = py + r + (32 if 1 < len(rows[played[s.parent].depth]) < 4 else 0)
+                way = np.array([[px, top], [px, max(top, mid)], [x, max(top, mid)], [x, y - r]])
                 c.line(way, 2, CREAM, .5 * fresh)
             playing = s.notes[0].on <= t < s.notes[-1].off
             c.disc(x, y, r, mix(DEEP, SKY, .3 if playing else .12), fresh)
             c.ring(x, y, r, 1.5, voice[s.part], (.9 if playing else .4) * fresh)
-            done = [n for n in s.notes[:16] if n.on <= t]
+            done = [n for n in opening(s.notes) if n.on <= t]
             c.line([place(n.midi, x, y, size) for n in done], 2.5, voice[s.part], 1 if playing else .75)
             for n in done[-1:]:
                 c.disc(*place(n.midi, x, y, size), 5 if playing else 3, voice[s.part])
@@ -169,7 +186,7 @@ def scene(piece, start, end):
             c.disc(x, y, 6, CREAM)
         for pc in range(12):
             on = pc in lit
-            c.text(X + (RIM + 32) * math.cos(spoke(pc)), Y + (RIM + 32) * math.sin(spoke(pc)), NAMES[pc],
+            c.text(X + (RIM + 32) * math.cos(spoke(pc)), Y + (RIM + 32) * math.sin(spoke(pc)), spelled(pc, chord[2]),
                    26 if on else 20, CREAM, .95 if on else .28, SERIF, .5)
 
         # The kick: a sun, with a wave going out from each stroke
@@ -183,20 +200,45 @@ def scene(piece, start, end):
         for r, col in ((62, BRICK), (49, ORANGE), (35, GOLD), (20, CREAM)):
             c.disc(X, Y, r + 9 * beat * r / 62, col)
 
-        # Held notes: planets that stay
-        for n in held:
+        # Held notes: each part slides from its last note to this one, and together they spell the chord
+        spots = []
+        for n, before in slides:
             if n.on - .1 < t < n.off + .8:
                 a = min(1, (t - n.on + .1) / .4) * min(1, max(0, (n.off + .8 - t) / .8))
                 x, y = place(n.midi)
+                if before is not None:
+                    a = min(1, max(0, (n.off + .8 - t) / .8))
+                    u = ease(min(1, max(0, (t - n.on + .1) / .7)))
+                    path = [place(before.midi + (n.midi - before.midi) * v) for v in np.linspace(0, u, 12)]
+                    x, y = path[-1]
+                    c.line(path, 5, GOLD, .8 * a * max(0, 1 - (t - n.on) / 3))
+                if t < n.off:
+                    spots.append((n.midi, x, y, a))
                 c.ring(x, y, 17 + 1.5 * math.sin(t * 2 + n.midi), 1.5, GOLD, .7 * a)
                 c.disc(x, y, 9, GOLD, a)
+        spots.sort()
+        if len(spots) > 1:
+            c.line([p[1:3] for p in spots], 2, GOLD, [.5 * p[3] for p in spots])
 
         # What each tune looked like when somebody last had it: the shape to be retraced
         for s in played:
             if s in followed and s.notes[0].on - 1.5 < t < s.notes[-1].off + 1:
                 was = played[s.parent]
                 a = min(1, (t - s.notes[0].on + 1.5) / 1.5) * min(1, s.notes[-1].off + 1 - t)
-                c.line([place(n.midi) for n in was.notes[:16]], 5, voice[was.part], .35 * a)
+                i = sum(n.on <= t for n in s.notes)  # the next few notes, as they went last time
+                way = [place(n.midi) for n in was.notes[max(0, i - 2):i + 6]]
+                c.line(way, 5, voice[was.part], .4 * a * np.linspace(1, .3, len(way)))
+
+        # Accompaniment that wanders: each chord's shape, drawn note by note and let go
+        for run in under:
+            if run[0].on <= t < run[-1].off + 2:
+                back = [n for n in run if t - 3 < n.on <= t]
+                if back:
+                    ages = np.array([t - n.on for n in back])
+                    path = [place(n.midi) for n in back]
+                    c.line(path, 2.6, WANDER, .9 * np.clip(1 - ages / 3, 0, 1))
+                    for n, age in zip(back, ages):
+                        c.disc(*place(n.midi), 4 + 8 * math.exp(-age * 5), WANDER, 1 - age / 3)
 
         at = {p: hand(c, line, t, ink[p], p) for p, line in hands.items()}
         at = {p: xy for p, xy in at.items() if xy}
@@ -217,7 +259,7 @@ def scene(piece, start, end):
             color = owners[0]
             back = np.arange(max(comet[0].on, t - 3.2), t, .008)
             pts = [along(s) for s in back] + [along(t)]
-            f = 1 - (t - np.append(back, t)) / 3.2
+            f = np.clip(1 - (t - np.append(back, t)) / 3.2, 0, 1)
             x, y = pts[-1]
             c.line(pts, 1 + 11 * f ** 2, color, .8 * f ** 1.5)
             hit = math.exp(-(t - comet[i].on) * 5)
@@ -229,9 +271,8 @@ def scene(piece, start, end):
         family(c, t)
 
         # Words
-        if sections and sections[0][0] <= t:
-            s = max(s for s in sections if s[0] <= t)
-            c.text(1840, 90, s[2], 34, CREAM, .85 * min(1, max(.0, (t - s[0]) / .6)), ITALIC, 1.)
+        words, a = title_at(story, t)
+        c.text(1840, 90, words, 36, CREAM, a, ITALIC, 1.)
         c.text(1840, 980, chord[2], 52, CREAM, .95, SERIF, 1.)
         if len(at) > 1:
             a, b = sorted(at, reverse=True)[:2]

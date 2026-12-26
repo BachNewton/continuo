@@ -1,0 +1,9 @@
+# What a viewer reads. Left: how a section's name in the score begins. Right: the words on the picture.
+# A section that isn't here shows nothing. Rewrite the right side freely.
+The past                     | Somebody has a tune.
+The future                   | They give it away.
+The dream gathers            | Somebody small dreams about it.
+The first tune, far from home | It turns up a long way from home.
+The first tune, remembered   | Years later, they still know it.
+The dream, everything        | Everyone who ever had it.
+Coming home                  | Home.

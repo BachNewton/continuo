@@ -5,6 +5,7 @@ here knows about any one piece: loops() finds figures that go round, and themes(
 come back in another instrument, another key or at another speed.
 """
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -97,10 +98,11 @@ def _read(score):
                 notes += [[part.partName, staff, q.midi, q.name.replace("-", "b"), float(n.offset), float(n.quarterLength)]
                           for q in n.pitches]
         words += [(float(e.offset), e) for e in flat.getElementsByClass(m.expressions.TextExpression)]
-    # Section names are in italics; chord names are plain
-    sections = [[b, e.content] for b, e in words if e.style.fontStyle == "italic"]
-    chords = [[b, e.content, _tones(e.content)] for b, e in words if e.style.fontStyle != "italic"]
-    chords = [c for c in chords if c[2]]
+    # Section names are in italics, and so are notes to the composer ("NEW: ..."), which aren't for the picture
+    chords = {b: [b, _pretty(e.content), _tones(e.content)] for b, e in words if _tones(e.content)}
+    sections = [[b, e.content] for b, e in words if e.style.fontStyle == "italic" and not _tones(e.content)]
+    sections = [[b, text] for b, text in sections if not re.match(r"[A-Z]{3,}:", text)]
+    chords = list(chords.values())
     keys = list(s.recurse().getElementsByClass(m.key.KeySignature))
     return {"home": (keys[-1].sharps * 7) % 12 if keys else 0, "notes": sorted(notes, key=lambda n: (n[4], n[2])), "chords": sorted(chords, key=lambda c: c[0]),
             "sections": sorted(sections, key=lambda c: c[0])}
@@ -114,8 +116,16 @@ KINDS = {"": (0, 4, 7), "+": (0, 4, 8), "m": (0, 3, 7), "7": (0, 4, 7, 10), "m7"
          "11": (0, 4, 7, 10, 2, 5), "7♯9": (0, 4, 7, 10, 3), "maj7♯11": (0, 4, 7, 11, 6), "mmaj7": (0, 3, 7, 11)}
 
 
+def _pretty(symbol):
+    return re.sub(r"(?<=[A-G])b", "♭", symbol).replace("#", "♯")
+
+
 def _tones(symbol):
     """Pitch classes of a chord name such as "D7♭9" or "Em/G"; None if it isn't one."""
+    if not re.fullmatch(r"[A-G][♯♭#b]?(maj|m|dim|aug|sus|add|[0-9♯♭#b+])*(/[A-G][♯♭#b]?)?", symbol):
+        return None
+    symbol = _pretty(symbol)
+
     def root(text):
         n = 2 if text[1:2] in "♯♭" and len(text) > 1 else 1
         return ({"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}[text[0]]
@@ -124,6 +134,7 @@ def _tones(symbol):
     if top[:1] not in list("ABCDEFG"):
         return None
     r, kind = root(top)
+    kind = kind.replace("b", "♭")
     if kind not in KINDS:
         print(f"unknown chord {symbol!r}: left out")
         return None
@@ -243,6 +254,86 @@ def tune(piece, played):
                 if n.beat not in out or n.midi > out[n.beat].midi:
                     out[n.beat] = n
     return [out[b] for b in sorted(out)]
+
+
+def moving(piece, lead):
+    """The accompaniment that moves without going round: runs of short notes, one line for each staff
+    that has them, without the figures and the tune. Doublings are left out."""
+    skip = {id(n) for v in loops(piece).values() for n, _ in v} | {id(n) for n in lead}
+    taken, out = {(n.beat, n.midi % 12) for n in piece.notes if id(n) in skip}, []
+    for staff in sorted({n.staff for n in piece.notes} - piece.drums, reverse=True):
+        line = {}
+        for n in piece.notes:
+            if n.staff == staff and n.length <= 1 and id(n) not in skip and (n.beat, n.midi % 12) not in taken:
+                line.setdefault(n.beat, n)
+        run = []
+        for n in [line[b] for b in sorted(line)] + [None]:
+            if run and (n is None or n.beat - run[-1].beat > 1.01):
+                if len(run) >= 3:
+                    out.append(run)
+                    taken |= {(m.beat, m.midi % 12) for m in run}
+                run = []
+            run.append(n)
+    return out
+
+
+def titles(piece):
+    """[(second, words)] for the viewer, from titles/<piece>.txt. The score's own section names are
+    notes for the composer and never go on the picture."""
+    slug = re.sub(r"^[\d\s-]+|, draft.*$", "", piece.name).lower().replace(" ", "-")
+    path = Path(__file__).parent / "titles" / f"{slug}.txt"
+    if not path.exists():
+        return []
+    out = []
+    for row in path.read_text(encoding="utf8").splitlines():
+        if "|" in row and not row.startswith("#"):
+            where, words = (x.strip() for x in row.split("|", 1))
+            found = [t for t, _, name in piece.sections if name.startswith(where)]
+            if found:
+                out.append((found[0], words))
+            else:
+                print(f"titles: no section begins {where!r}")
+    return sorted(out)
+
+
+def title_at(all_titles, t, hold=6.5):
+    """(words, how strongly to show them) at second t: in over a second, and out again."""
+    at = max((x for x in all_titles if x[0] <= t), default=None)
+    if at is None:
+        return "", 0
+    age = t - at[0]
+    return at[1], max(0, min(1, age, hold - age))
+
+
+def spelled(pc, chord):
+    """A pitch class's name, with flats when the chord's own name has them."""
+    flats = re.search(r"[A-G]♭", chord) or re.match(r"(F|[CGDF]m(?!aj))(?!♯)", chord)
+    return (["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"] if flats else
+            ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "G♯", "A", "B♭", "B"])[pc % 12]
+
+
+def loudness(piece, rate=50):
+    """{part: how loud it really is, rate times a second, 1 = its own loud}, from the solo recordings
+    beside the WAV. Empty if there are none."""
+    import soundfile as sf
+    folder = piece.wav.with_suffix(".parts")
+    kept = ROOT / "renders/30-youtube" / f".{piece.name}.npz"
+    solos = sorted(folder.glob("*.flac"))
+    if not solos:
+        return {}
+    if not kept.exists() or kept.stat().st_mtime < max(f.stat().st_mtime for f in solos):
+        out = {}
+        for f in solos:
+            x, sr = sf.read(f, dtype="float32", always_2d=True)
+            hop = sr // rate
+            n = len(x) // hop
+            e = np.sqrt((x[:n * hop] ** 2).mean(1).reshape(n, hop).mean(1))
+            loud = e[e > e.max() * .01]
+            out[f.stem] = np.minimum(e / (np.percentile(loud, 95) if len(loud) else 1), 1.5).astype(np.float32)
+        np.savez(kept, **out)
+    with np.load(kept) as z:
+        soft = np.hanning(rate // 4)  # a tenth of a second or so: swells and decays, not the tone's own flutter
+        return {k: np.convolve(z[k], soft / soft.sum(), "same") for k in z.files}
 
 
 def carriers(played, note):

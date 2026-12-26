@@ -76,10 +76,23 @@ heritage and heirlooms. But try not to do too much art. Focus on math and colors
 
 | concept | the theorist gets | the newcomer gets | effort |
 |---|---|---|---|
-| **1. The orrery** (proof made, recommended) | Pitch as a spiral, one turn an octave: chords are shapes, transposing turns them, half-step voice leading nudges one corner. Five against three as two polygons that meet every 15 notes | Shapes that draw themselves in time with the sound, a centre that beats, and a family tree of who had the tune | Working; needs a look at every section |
+| **The roll** (what Kyle asked for first) | Every note, its length and how loud it was | The picture everybody already knows, with sparks | Working on every section |
+| **1. The orrery** (proof made) | Pitch as a spiral, one turn an octave: chords are shapes, transposing turns them, half-step voice leading nudges one corner. Five against three as two polygons that meet every 15 notes | Shapes that draw themselves in time with the sound, a centre that beats, and a family tree of who had the tune | Working on every section |
 | **2. The weave** (proof made) | Exact pitch and rhythm, with the counterpoint and cross-rhythm visible as wavelengths | You see what is coming and hear it arrive | Working; bands need care where parts rest |
 | **3. The family tree, full screen** | The whole form as descent: each return of a theme, with its key, speed and changes | One tune growing into a family over the piece | Medium: `themes()` already finds it |
 | **4. The living score** | Engraved notation, lit as it plays | Little, unless they read music | Medium: Verovio is here |
+
+**The roll** (`roll.py`): a piano roll. Each instrument has its colour, a note lights up as it crosses the line and throws
+sparks, and the line pulses with the kick. **A bar's thickness is how loud the note really was**, measured from the
+instrument's solo recording against that instrument's own loud, over 14 dB. So a quiet instrument at full strength looks as
+thick as a loud one. Notes one instrument plays together share a thickness, because the recording can't separate them.
+
+**`lanes.py`, set aside for later:** a roll with the chord's notes as bending lanes in place of a keyboard, colour by
+distance from home on the circle of fifths, and the whole piece in small below, with arcs joining each return of a tune
+to the time before (after Martin Wattenberg's "The Shape of Song").
+
+**Words on the picture:** the score's section names are notes for the composer and are never shown. The orrery, weave and
+lanes take a viewer's words from `titles/<piece>.txt`; the ones there are Claude's draft, for Kyle to rewrite. The roll has no words.
 
 **Why the orrery:** the only one where theory *is* the picture rather than a label on it, and legacy comes from the
 notes. When a tune returns, the shape its last owner drew is waiting in their colour and the new one retraces it, while the
@@ -96,10 +109,16 @@ tree at the left gains a branch. Concept 3 could be the ending: pull back and se
 ```
 .venv\Scripts\python projects\30-youtube\film.py orrery "Short scores for Kyle/00 - The journey, draft 1" "The dream, everything" 31
 ```
-`film.py SCENE SCORE SECTION SECONDS` writes `renders/30-youtube/proof-SCENE.mp4`; `still 5 12` in place of the seconds writes pictures.
-`ink.py` draws, `orrery.py` and `weave.py` are the scenes. Both proofs are from 5:10 of draft 1.
+`film.py SCENE SCORE SECTION SECONDS` writes `renders/30-youtube/proof-SCENE-SECTION.mp4`; `still 5 12` in place of the seconds writes pictures.
+`ink.py` draws, `roll.py`, `orrery.py`, `weave.py` and `lanes.py` are the scenes.
 
-**What Kyle heard and saw:** *(proofs pending)*
+**What Kyle heard and saw:**
+- After the first two proofs: "See if you can figure out something inspired by a piano roll... I think we can do better. Also,
+  see if this still works in sections that aren't just the dreams."
+- On section names: they "are composer notes, but I think I would want to tell a different story. If someone is watching the video."
+- Then: "just let's do a simple piano roll so we have that. We could do more fancy stuff later", with "particle effects and
+  other fun colors", and "what if the thickness of the bar was relative to its velocity, its loudness?"
+- *(the roll itself: reaction pending)*
 
 ## Before anything goes public
 

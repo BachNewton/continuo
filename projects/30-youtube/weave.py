@@ -11,7 +11,7 @@ import numpy as np
 
 from ink import BRICK, CREAM, DEEP, GOLD, ITALIC, NIGHT, ORANGE, SERIF, SKY, mix
 from orrery import FIGURES, colors_of
-from piece import carriers, loops, themes, tune
+from piece import carriers, loops, themes, title_at, titles, tune
 
 NOW, STEP = 640, 150  # where the present stands, and how wide a beat is
 GROUND = 985
@@ -25,7 +25,7 @@ def scene(piece, start, end):
 
     hands = {p: [(n.beat, n.midi, k) for n, k in v] for p, v in loops(piece).items()}
     ink = {p: FIGURES[i % 3] for i, p in enumerate(sorted(hands, reverse=True))}
-    played = themes(piece)
+    played, story = themes(piece), titles(piece)
     voice = colors_of(played)
     line_ = tune(piece, played)
     who = [carriers(played, n) for n in line_]
@@ -153,7 +153,6 @@ def scene(piece, start, end):
             c.disc(x + 8, 152, 8, voice[part])
             c.text(x + 28, 152, part, 26, voice[part], .95, ITALIC)
             x += 60 + 13 * len(part)
-        if piece.sections and piece.sections[0][0] <= t:
-            s = max(s for s in piece.sections if s[0] <= t)
-            c.text(90, 90, s[2], 40, CREAM, min(1, max(0, (t - s[0]) / .6)), ITALIC)
+        words, a = title_at(story, t)
+        c.text(90, 90, words, 40, CREAM, a, ITALIC)
     return draw
