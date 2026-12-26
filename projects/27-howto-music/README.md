@@ -938,6 +938,8 @@ to say what was changed and why: `CHANGED` in `journey_2.py` prints NEW and CHAN
 | 71 | "double the heartbeat rhythm with pizzicato cello"; the tune "has gone on too long ... we might just want a bit of the texture", or a horn: "I'm a little lost in this part" | `cello_heart.py`: texture only, or with a distant horn; his to pick |
 | 77 | the piano's upper octave changes register and "has a weird ringing sound" | the A2 recording's 330 Hz is cut and its top softened, here and at 93 |
 | 84 to 85 | "the horn carries the melody so beautifully" | don't touch: same recording, level and accompaniment, also when the joins at 79 and 87 are smoothed |
+| 87 | "drop the pedal down, pedal up thing"; instead "pull out that syncopated rhythm buried in the polyrhythm, and we give it to something like maybe the warm synth". He no longer means to write a tune here himself | `buried_tune.py`: two ways of finding it, the sequencer dry, heartbeat and low piano 3 dB down; his to pick |
+| 88 | no piano here again, but "something back the 16th note rhythm"; "hearing the pulse again here would be nice" | the pulse has the heartbeat's rhythm and the piano is out, 87 to 94 (`buried_tune.py backing`; a muted guitar beside it to compare) |
 | 119 on | of the horn at 84: "definitely don't touch, but it might be add somewhere else. I'm not sure" | maybe: a short horn phrase answering the harp in Coming home. Count the horn's moments first (31, perhaps 73, 79, perhaps 115): too many and none is special |
 | all guitars | "bump the bass and drop the treble" | `guitar_eq.py`: how far is his to pick; no added string sound |
 

@@ -839,8 +839,48 @@
    "question": "Does the horn earn one more moment, and where?",
    "score": null,
    "added": "2026-12-26 02:18"
+  },
+  {
+   "n": 85,
+   "wav": "27-howto-music/choice-buried-tune-1-where-they-meet.wav",
+   "title": "1. Where the two voices meet",
+   "about": "Seven warm synth notes every two bars, only where the two patterns line up. No pedal.",
+   "group": "Draft 3, measures 86 to 94: the hidden rhythm",
+   "question": "Is either of these the rhythm you were hearing?",
+   "score": null,
+   "added": "2026-12-26 02:19"
+  },
+  {
+   "n": 86,
+   "wav": "27-howto-music/choice-buried-tune-2-the-leaps.wav",
+   "title": "2. Every big leap",
+   "about": "The warm synth doubles each jump of the low voice, bottom to top. Busier. No pedal.",
+   "group": "Draft 3, measures 86 to 94: the hidden rhythm",
+   "question": "Is either of these the rhythm you were hearing?",
+   "score": null,
+   "added": "2026-12-26 02:19"
+  },
+  {
+   "n": 87,
+   "wav": "27-howto-music/choice-heart-backing-1-pulse-synth.wav",
+   "title": "1. The pulse returns",
+   "about": "No piano. The pulse from the first dream plays the heartbeat's rhythm, with the hidden rhythm on the warm synth.",
+   "group": "Draft 3, measures 86 to 94: no piano",
+   "question": "Can you still hear the hidden rhythm under the pulse?",
+   "score": null,
+   "added": "2026-12-26 02:20"
+  },
+  {
+   "n": 88,
+   "wav": "27-howto-music/choice-heart-backing-2-muted-guitar.wav",
+   "title": "2. Muted low guitar",
+   "about": "For comparison: the same, with short low guitar notes in place of the pulse.",
+   "group": "Draft 3, measures 86 to 94: no piano",
+   "question": "Can you still hear the hidden rhythm under the pulse?",
+   "score": null,
+   "added": "2026-12-26 02:20"
   }
  ],
  "read": 43,
- "next": 84
+ "next": 88
 }
