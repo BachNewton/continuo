@@ -1,9 +1,10 @@
-r"""The whole piece, draft 4: Kyle's notes on draft 3 (README, "Kyle's notes on draft 3").
+r"""The whole piece, draft 5: draft 4, which Kyle is happy with, polished by three outside reviews (README, "The reviews of draft 5").
 
-    .venv\Scripts\python projects\27-howto-music\journey_4.py [plan | score | record NAMES | clip FIRST LAST NAME]
+    .venv\Scripts\python projects\27-howto-music\journey_5.py [plan | score | record NAMES | clip FIRST LAST NAME] [hold]
 
 `record` plays only those layers and keeps them, so several can be played side by side.
 `clip` mixes the piece and saves only those measures, for him to judge a change by.
+`hold` lets the horn's last note last into Coming home, which is his to decide: the note is his.
 """
 import sys
 from dataclasses import replace
@@ -32,9 +33,9 @@ import spans
 import taking_turns as tt
 import viola_dream as vd
 import warble
-from continuo import SR, hybrid, muse
+from continuo import SR, hybrid, markings, muse
 from continuo.audio_io import write_wav
-from continuo.mix import eq_stereo, lufs, match_lufs
+from continuo.mix import eq_stereo, limiter, lufs, match_lufs
 from continuo.sampler import midi
 from continuo.score import INSTRUMENTS, RENDERS, by_staff, save_solos
 from continuo.space import delay
@@ -44,7 +45,10 @@ from spans import heard
 from tremolo_pizz import BEAT
 from way_home import spoken
 
-SHOWN = "Short scores for Kyle/00 - Review notes"
+SHOWN = "Short scores for Kyle/00 - The journey, draft 5"
+HOLD = "hold" in sys.argv
+if HOLD:
+    sys.argv.remove("hold")
 OTHER = -9  # a stretch with no bars of anyone's: what plays there is written below
 j.FORM = [("Before", "", OTHER, OTHER + 1, "before"), ("The past", "his", 1, 8, ""), ("Opening up", "his", 9, 16, ""), ("The future", "his", 17, 24, ""),
           ("The rhythm alone", "his", 25, 26, "bare"), ("The dream gathers", "his", 25, 26, "one"), ("", "his", 27, 34, "one"),
@@ -180,7 +184,7 @@ def compose():
     L["horn"] = ch.phrased(during(sung, SUNG, TWO))
     big = [n for n in during(sung, ALL, ALL + 8) if n.dur != F(1, 4)]
     # its last fall, three Ds, is the horn's: a solo viola "can't really handle that"
-    down = [replace(n, vel=v) for m, at, k, dur, v in ((ALL + 8, 0, "e4", 8, 54), (ALL + 10, 0, "d5", 2, 56), (ALL + 10, 2, "d4", 2, 54), (ALL + 11, 0, "d3", 4, 54)) for n in [note(m, at, k, dur)]]
+    down = [replace(n, vel=v) for m, at, k, dur, v in ((ALL + 8, 0, "e4", 8, 54), (ALL + 10, 0, "d5", 2, 56), (ALL + 10, 2, "d4", 2, 54), (ALL + 11, 0, "d3", 6 if HOLD else 4, 54)) for n in [note(m, at, k, dur)]]
     L["horn big"] = ch.phrased(big) + [replace(n, secs=None) for n in down]
     L["viola"] = ch.phrased(during(sung, SUNG, TWO))
     # the violins and violas grow under all of it ("I love when the strings come in ... Let's see if we can keep bringing them in earlier"), half bowed and half synth, inner voices moving; the violas stay off their low strings
@@ -193,6 +197,9 @@ def compose():
         L[f"early{i}"] = [c.on(n, n.onset - (ALL - SEQ) * 4) for n in L[f"section{i}"] if n.onset < beat0(ALL + 8)]
         # they come to rest on G, each a step away, and ring under the sequencer's last two bars until the held strings are there
         L[f"early{i}"].append(replace(note(MEET, 0, ("g5", "d5", "d4", "b3")[i], 8, 54, "vn" if i < 2 else "va"), secs=None))
+    # their last chord (A, C, E) is inside the next one, D9sus, so it is held over the change and fades there
+    for i in range(4):
+        L[f"section{i}"] = [replace(n, dur=n.dur + 4) if n.onset + n.dur == beat0(ALL + 8) else n for n in L[f"section{i}"]]
     # and its rhythm, on each chord's low note: "Let's go with cellos"
     swell = lambda q: round(6 * np.sin(np.pi * float(q % 8) / 8)) - 3  # over two bars, 2 dB, as the horn's phrase does
     low = {27: "g2", 29: "f#2", 31: "e2", 33: "a2"}
@@ -399,11 +406,11 @@ def mixed():
         g = db(PIANO - before.c.level((mid + .4 * (was[0] - mid)) * db(f.RIGHT) + was[1], PAST, OPEN - 1))
         x["rh memory"] = loaded("rh memory").narrowed(.4) * (db(f.RIGHT) * g * db(10))  # "right hand can be raised more"
         x["lh"] = loaded("lh") * g * gain((2, -6), (2.95, -3), (3, 0), (OPEN, 0), (OPEN + 1, 2), (FUTURE - 1, 2), (FUTURE, 0), (MEMORY - .1, 0), (MEMORY, 2), (ALL - .1, 2), (ALL, 0), (HOME + 4.9, 0), (HOME + 5, 2), (END - .1, 4), (END, 0))
-    put("rh", "rh", PIANO, PAST, OPEN - 1, [(2, -3), (2.95, -3), (3, 0), (FUTURE - 1, 0), (FUTURE + 1, -1), (CLIMB - .5, -1), (CLIMB + 1, 2), (REST - .5, 2), (REST, 0)])
+    put("rh", "rh", PIANO, PAST, OPEN - 1, [(2, -3), (2.95, -3), (3, 0), (FUTURE - 1, 0), (FUTURE + 1, -1), (CLIMB - 3, -1), (CLIMB - 2, 1), (CLIMB + 1, 2), (REST - .5, 2), (REST, 0)])
     for k, under in (("fives", -3), ("threes", -4)):
         put(k, k, PIANO + under - 1, SUNG, TWO - 1, [(TWO - 2, 0), (TWO, -9)])  # makes way for the guitar
     put("answer", "answer", PIANO - 1, PASSAGE, FAR - 1)
-    put("harp", "harp", PIANO - 3, FUTURE, FUTURE + 3)
+    put("harp", "harp", PIANO - 3, FUTURE, FUTURE + 3, [(HOME + 3, 0), (HOME + 5, 3)])  # it has the tune alone there, over a left hand that was asked to be louder
     put("roll", "roll", PIANO - 3, CLIMB + 4, CLIMB + 7, [(CLIMB + 3, 0), (REST, 0), (REST + .9, -10)])
     put("takes over", "takes over", PIANO - 5, FUTURE + 4, FUTURE + 6, [(FUTURE + 2, -20), (FUTURE + 4, -4), (FUTURE + 5, 0)])
     put("lead", "lead", PIANO - 1, CLIMB + 4, CLIMB + 6, [(CLIMB + 4, 0), (CLIMB + 5.5, 2), (REST, -1), (REST + .8, -40)])
@@ -420,7 +427,7 @@ def mixed():
         put(st, lambda st=st: section(st), PIANO + under[st], PAST, OPEN - 1,
             [(1, -34), (1.3, -20), (2, -9), (3, 1), (4, 0), (CLIMB - 3, 0), (CLIMB - .05, 4), (CLIMB, -2), (CLIMB + 1, -1.5), (CLIMB + 3.7, 3), (CLIMB + 6, 2), (REST, 0), (REST + .85, -45), (REST + 1, -80),
             (AGAIN - 1.01, -80), (AGAIN - 1, -30), (AGAIN, -6), (AGAIN + 1, 0), (SEQ - .5, 0), (SEQ + .5, -10), (SEQ + 1.4, -36), (SEQ + 1.5, -80),
-            (MEMORY - 2.01, -80), (MEMORY - 2, -14), (MEMORY - 1, -6), (MEMORY, -3), (MEMORY + 1, 0), (MEMORY + 6, 0), (ALL - .05, 5), (ALL + .3, 0), (ALL + 4, 0), (ALL + 5, 2), (ALL + 8, 1), (HOME, 0)],
+            (MEMORY - 2.01, -80), (MEMORY - 2, -10), (MEMORY - 1, -4), (MEMORY, -3), (MEMORY + 1, 0), (MEMORY + 6, 0), (ALL - .05, 5), (ALL + .3, 0), (ALL + 4, 0), (ALL + 5, 2), (ALL + 8, 1), (HOME, 0), (END + 1, 0), (END + 2, -14)],  # they thin out under the harp's last note
             *([[(4.5, 0), (5, -3), (OPEN - 1, -3), (OPEN + 1, -2), (FUTURE, 0)]] if st == "vn" else []))  # his tune was hardly heard under them
 
     # guitars
@@ -453,7 +460,7 @@ def mixed():
     # who sings
     put("horn", "horn", -29.9, SUNG + 1, TWO - 1)
     put("horn again", "horn again", PIANO + 1, AGAIN, SEQ - 2)
-    put("horn big", "horn big", -27.1, ALL, ALL + 6, [(ALL + 7.9, 0), (ALL + 8.2, 4), (ALL + 9.8, 4), (ALL + 10, -1), (ALL + 10.9, -1), (ALL + 11.1, 1), (ALL + 11.7, -2), (HOME + .4, -40)])
+    put("horn big", "horn big", -27.1, ALL, ALL + 6, [(ALL + 7.9, 0), (ALL + 8.2, 4), (ALL + 9.8, 4), (ALL + 10, -1), (ALL + 10.9, -1), (ALL + 11.1, 1), (ALL + 11.7, -2), *([(HOME, -3), (HOME + .5, -16), (HOME + .7, -40)] if HOLD else [(HOME + .4, -40)])])
     def four(which, at):
         out = []
         for i in range(4):
@@ -461,7 +468,7 @@ def mixed():
                 out.append(y * db(-30 - level(y, at + 4, at + 7)))
         return sum(out[1:], out[0])
     put("early strings", lambda: four("early", SEQ), -34, SEQ + 5, SEQ + 7, [(SEQ, -7), (SEQ + 2, -2), (SEQ + 4, 0), (MEET, 0), (MEMORY, -16)])
-    put("section", lambda: four("section", ALL), -32.6, ALL + 5, ALL + 7, [(ALL, -10), (ALL + 2, -6), (ALL + 4, -2), (ALL + 6, 0), (ALL + 7.9, 1), (ALL + 8.4, -8), (ALL + 9.2, -40)])
+    put("section", lambda: four("section", ALL), -32.6, ALL + 5, ALL + 7, [(ALL, -10), (ALL + 2, -6), (ALL + 4, -2), (ALL + 6, 0), (ALL + 7.9, 1), (ALL + 9, -12), (ALL + 9.3, -40)])
     put("viola behind", lambda: loaded("viola").eq(("highshelf", 2500, .7, -7), ("peak", 1100, 1.0, -2)).eq(("highshelf", 1600, .7, -6)), -35.5, SUNG + 1, TWO - 1)
 
     # the kick's rhythm on synths, in the first two dreams
@@ -516,7 +523,9 @@ def mixed():
     x = spans.together({k: (lambda k=k, y=y: spans.room(y, .1, .5) if k in small else y + wet[k] * much.get(k, .26)) for k, y in x.items()})
     x["warble"] = x["warble"] + wet["distant"] * .5
     x["kick"] = kick
-    return x
+    # the big dream is the top of the piece, not the climb: everything together, so no balance changes
+    whole = gain((CLIMB + 1, 0), (CLIMB + 3, -1), (REST - 1, -1), (REST, 0), (ALL + 2, 0), (ALL + 6, 1), (ALL + 8, 1), (ALL + 9, 0))
+    return {k: y * whole for k, y in x.items()}
 
 
 WHOSE = {"piano": ("rh", "rh memory", "lh", "answer", "fives", "threes", "dry piano5", "dry piano3", "dry bass"), "hn": ("horn", "horn again", "horn big"), "solo viola": ("viola behind",),
@@ -527,10 +536,10 @@ WHOSE = {"piano": ("rh", "rh memory", "lh", "answer", "fives", "threes", "dry pi
 
 # measure: what he asked for, and what was done; printed over the music so that he can listen for it
 CHANGED = {
-    2: "CHANGED: no right hand", 5: "CHANGED: guitar 5 dB louder", 11: "CHANGED: only his triplets", 21: "CHANGED: warm synth back in its octave, fading in",
-    27: "CHANGED: pulse in sooner, full by 31", 71: "CHANGED: all louder until 79", 75: "CHANGED: no piano, no marimba. Louder cellos. NEW: pulse on the heartbeat",
-    79: "CHANGED: warmer guitar", 87: "CHANGED: no hidden rhythm. Synth and pulse quieter, hardly growing. NEW: the big dream's strings",
-    95: "CHANGED: the synth goes on and fades as the strings come in", 105: "CHANGED: guitar has ringing chords. NEW: plucked cellos on the heartbeat. Strings from here, growing"}
+    59: "CHANGED: piano tune rises sooner", 64: "CHANGED: everything 1 dB down, so that 109 is the top", 89: "CHANGED: violas hold one note, no rub",
+    95: "CHANGED: the strings settle on G and ring; more strings as the synth fades", 105: "CHANGED: cellos hold D, not F#. Plucked cellos swell with the horn. All grows to 111",
+    113: "CHANGED: violins and violas melt away", 120: "CHANGED: harp louder, it has the tune", 126: "CHANGED: strings fade under the harp"}
+
 
 
 
@@ -538,7 +547,7 @@ def score():
     old = dict(INSTRUMENTS)
     INSTRUMENTS.clear()
     INSTRUMENTS.update({k: v for k, v in old.items() if k == "hn"} | j.WRITTEN | {k: v for k, v in old.items() if k not in ("hn", *j.WRITTEN)})
-    p = Loop("The long way round: the journey, review notes", bpm=64, key_sharps=1)
+    p = Loop("The long way round: the journey, draft 5", bpm=64, key_sharps=1)
     p.voices = True
 
     def put(staff, ns, art="sus"):
@@ -594,7 +603,15 @@ def score():
     p.key(F(beat0(FAR)), -3)
     p.key(F(beat0(CLIMB - 1)), 1)
     p.played = {"piano": ["Muse Soft Piano"], "gtr": ["Muse nylon"], **{st: ["Muse Strings", "synth"] for st in STRINGS}}
-    return p.save_score(SHOWN)
+    xml = p.save_score(SHOWN)
+    labels = {k: "Piano" if k == "piano" else INSTRUMENTS[k].label for k in WHOSE}
+    levels = RENDERS / ".muse" / "full" / "journey5-levels.npz"
+    if levels.exists():  # dynamics and hairpins, from how loud each part was the last time it was mixed
+        z, half = np.load(levels), ch.BAR / 2
+        whole = {k: 10 * np.log10(sum(10 ** (z[n] / 10) for n in ns if n in z.files) + 1e-12) for k, ns in WHOSE.items()}
+        at = lambda h: int((h * half + Loop.LEAD) * 10)  # one level every 0.1 s
+        markings.mark(xml, {labels[k]: [np.percentile(x[at(h):at(h + 1)], 80) for h in range(BARS * 2)] for k, x in whole.items()})
+    return xml
 
 
 if __name__ == "__main__" and "clip" in sys.argv:
@@ -605,16 +622,16 @@ if __name__ == "__main__" and "clip" in sys.argv:
         print(f"{k:16}", *(f"{level(x[k], m, m):6.1f}" if k != "ALL" else f"{m:6}" for m in range(int(first), int(last) + 1)))
     y = sum((s.cut(a, b) for s in x.values()), np.zeros((b - a, 2)))
     y = match_lufs(y * np.minimum(1, np.minimum(np.arange(b - a) / 960, np.arange(b - a)[::-1] / SR))[:, None], -20)
-    write_wav(RENDERS / "27-howto-music" / f"choice-{name}.wav", y * min(1, 10 ** (-1 / 20) / abs(y).max()), norm=False)
+    write_wav(RENDERS / "27-howto-music" / f"choice-{name}.wav", limiter(y), norm=False)
     sys.exit()
 if __name__ == "__main__" and "plan" not in sys.argv:
-    print(score().name, flush=True)
     if "score" in sys.argv:
+        print(score().name)
         sys.exit()
     x = mixed()
     fade = spans.Curve(lambda a, b: (np.minimum(1, np.arange(c.size - a, c.size - b, -1) / (3 * SR)).clip(0) * np.minimum(1, np.arange(a, b) / 96))[:, None])
     y = match_lufs(spans.total(x.values(), c.size) * fade.at(0, c.size), -20)
-    y = y * min(1, 10 ** (-1 / 20) / abs(y).max())
+    y = limiter(y)  # only the heartbeat's strongest hits reach it, for about a tenth of a second each
     write_wav(RENDERS / f"{SHOWN}.wav", y, norm=False)
     print(f"{c.size / SR:.1f} s, {lufs(y):.1f} LUFS, peak {20 * np.log10(abs(y).max()):.1f}; unassigned: {set(x) - {k for ks in WHOSE.values() for k in ks}}", flush=True)
 
@@ -625,5 +642,6 @@ if __name__ == "__main__" and "plan" not in sys.argv:
         out[s.start // spans.BLOCK:][:n] = z[:n]
         return out
     jobs = {k: (lambda s=s: loudness(s)) for k, s in x.items()} | {"ALL": lambda: loudness(spans.Sound(0, y))}
-    np.savez(RENDERS / ".muse" / "full" / "review-notes-levels.npz", **spans.together(jobs))  # every 0.1 s
+    np.savez(RENDERS / ".muse" / "full" / "journey5-levels.npz", **spans.together(jobs))  # every 0.1 s
+    print(score().name, flush=True)  # names the instruments, so before the solos
     save_solos(SHOWN, spans.together({st: (lambda ks=ks: spans.total([x[k] * fade for k in ks], c.size)) for st, ks in WHOSE.items()}))

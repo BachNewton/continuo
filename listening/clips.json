@@ -1079,8 +1079,98 @@
    "question": "What still needs changing, measure by measure?",
    "score": "Short scores for Kyle__00 - The journey, draft 4.musicxml",
    "added": "2026-12-26 03:46"
+  },
+  {
+   "n": 109,
+   "wav": "Short scores for Kyle/00 - The journey, draft 5.wav",
+   "title": "The journey, draft 5",
+   "about": "Draft 4 with small polish from three reviews. The sheet music now has dynamics and hairpins, and marks what changed.",
+   "group": "The journey, draft 5",
+   "question": "Better than draft 4, or did anything get worse?",
+   "score": "Short scores for Kyle__00 - The journey, draft 5.musicxml",
+   "added": "2026-12-26 04:03"
+  },
+  {
+   "n": 110,
+   "wav": "27-howto-music/choice-morning-105-the-big-dream-draft-4.wav",
+   "title": "1. Draft 4",
+   "about": "Draft 4 as you know it. Starts at 103; 105 is at 0:07.",
+   "group": "Draft 4 or 5: measure 105",
+   "question": "Which one?",
+   "score": null,
+   "added": "2026-12-26 04:03"
+  },
+  {
+   "n": 111,
+   "wav": "27-howto-music/choice-morning-105-the-big-dream-draft-5.wav",
+   "title": "2. Draft 5",
+   "about": "The cellos' wrong note is fixed, it grows more to 111, and the high strings melt away at 113.",
+   "group": "Draft 4 or 5: measure 105",
+   "question": "Which one?",
+   "score": null,
+   "added": "2026-12-26 04:03"
+  },
+  {
+   "n": 112,
+   "wav": "27-howto-music/choice-morning-95-the-synth-fades-draft-4.wav",
+   "title": "1. Draft 4",
+   "about": "Starts at 93; 95 is at 0:07.",
+   "group": "Draft 4 or 5: measure 95",
+   "question": "Which one?",
+   "score": null,
+   "added": "2026-12-26 04:03"
+  },
+  {
+   "n": 113,
+   "wav": "27-howto-music/choice-morning-95-the-synth-fades-draft-5.wav",
+   "title": "2. Draft 5",
+   "about": "The strings settle and ring while the synth fades, so there is less of a hole.",
+   "group": "Draft 4 or 5: measure 95",
+   "question": "Which one?",
+   "score": null,
+   "added": "2026-12-26 04:03"
+  },
+  {
+   "n": 114,
+   "wav": "27-howto-music/choice-morning-120-the-end-draft-4.wav",
+   "title": "1. Draft 4",
+   "about": "Starts at 117; the harp has the tune from 121, at 0:15.",
+   "group": "Draft 4 or 5: measure 120",
+   "question": "Which one?",
+   "score": null,
+   "added": "2026-12-26 04:03"
+  },
+  {
+   "n": 115,
+   "wav": "27-howto-music/choice-morning-120-the-end-draft-5.wav",
+   "title": "2. Draft 5",
+   "about": "The harp is louder, and the strings fade under its last note.",
+   "group": "Draft 4 or 5: measure 120",
+   "question": "Which one?",
+   "score": null,
+   "added": "2026-12-26 04:03"
+  },
+  {
+   "n": 116,
+   "wav": "27-howto-music/choice-morning-horn-as-it-is.wav",
+   "title": "1. As you wrote it",
+   "about": "It ends at the bar line. 117 is at 0:15.",
+   "group": "Draft 5, measure 116: your horn note",
+   "question": "Should its last note hold into Coming home?",
+   "score": null,
+   "added": "2026-12-26 04:03"
+  },
+  {
+   "n": 117,
+   "wav": "27-howto-music/choice-morning-horn-held.wav",
+   "title": "2. Held",
+   "about": "The same note, two beats longer, fading under the piano.",
+   "group": "Draft 5, measure 116: your horn note",
+   "question": "Should its last note hold into Coming home?",
+   "score": null,
+   "added": "2026-12-26 04:03"
   }
  ],
  "read": 63,
- "next": 108
+ "next": 117
 }

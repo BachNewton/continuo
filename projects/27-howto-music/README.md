@@ -1006,3 +1006,24 @@ with the first tune's opening on the soft piano. (4) 113 to 116 sag; hold the ho
 | 87 | clips 103 to 105: "It still crescendos too loud. Are you sure the pedal isn't held down? Strings are best but they don't do anything great here. We shouldn't come up with anything new. Should be something that we've liked before." | no pedal: each note is silent in 0.3 s and the level is flat; the swell was the fade-in. Synth and pulse 4 dB down and rising 4 dB, not 9; the big dream's own strings, on the same chords |
 | 105 | clips 106 and 107: "Let's go with cellos but needs to be louder" | plucked cellos, 4 dB up |
 | all | draft 4: "For my part, I'm happy with draft 4." | three outside reviews (form, notes, mix) for polish only; draft 4 is the one to go back to |
+
+## The reviews of draft 4
+
+Kyle, of draft 4: "For my part, I'm happy with draft 4." They asked for three outside reviews by other Claudes "to look at it a new way and see if
+there's anything we've missed", polish only: form and flow, notes and playing, mix and sound. Draft 5 (`journey_5.py`) is what came of them:
+
+| Measure | What | Why |
+|---|---|---|
+| all | 2.4 dB louder, by a limiter on the heartbeat's strongest hits | about 15 hits held the whole piece down |
+| 59 to 62 | the piano's tune rises sooner | the triplets were 4 dB over it |
+| 62 to 69, 107 to 111 | the climb 1 dB down, the big dream up to 1 dB up, all parts together | the climb was louder than the dream that tops it |
+| 90, 108 | the lower violas hold E | C sharp was held against D |
+| 95, 96 | the big dream's strings settle on G and ring; the held strings come in higher | the strings stopped dead and the total dipped |
+| 105 to 108 | the cellos hold D | a mistake: moving the memory into G also raised the end of a note tied over into the dream, so they held F sharp |
+| 105 to 112 | the plucked cellos swell 2 dB with the horn | two loudnesses, like a loop |
+| 113 | the violins and violas hold their last chord and fade | they stopped at the bar line |
+| 120 to 126 | the harp 3 dB up; the strings fade under its last note | it has the tune alone |
+| the score | dynamics and hairpins, measured from the mix (`continuo/markings.py`) | Kyle: "having some kind of dynamics with crescendos or diminuendos ... would help me" |
+
+Left for Kyle: the horn's last note held into 117 (`journey_5.py hold`; the note is theirs), and two bars at the end with the first tune on soft piano,
+which two reviews suggested.
