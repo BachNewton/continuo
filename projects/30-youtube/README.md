@@ -126,6 +126,8 @@ tree at the left gains a branch. Concept 3 could be the ending: pull back and se
   be seen", and "it should come top to bottom", with the pitches across.
 - On lines drawn between notes that slide into each other: "I don't like the sliding. We can drop that."
 - On the falling version: "Yes, this looks good."
+- On arpeggios: they "are really hard to follow because they jump so much". Shown four ways to draw them (fading tails, a block
+  behind each time round, dimmed, pitches closer together): "None of these are better. It was fine as it was."
 
 ## Before anything goes public
 
