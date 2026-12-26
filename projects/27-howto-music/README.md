@@ -937,6 +937,7 @@ to say what was changed and why: `CHANGED` in `journey_2.py` prints NEW and CHAN
 | 69 | the harp's "funky rhythm": the pickup triplets into The future are played across the climb's even eighths, though a rest follows and not The future | take them out of 69, and put them at 78, where The future does return and had no way in |
 | 71 | "double the heartbeat rhythm with pizzicato cello"; the tune "has gone on too long ... we might just want a bit of the texture", or a horn: "I'm a little lost in this part" | `cello_heart.py`: texture only, or with a distant horn; his to pick |
 | 77 | the piano's upper octave changes register and "has a weird ringing sound" | the A2 recording's 330 Hz is cut and its top softened, here and at 93 |
+| 84 to 85 | "the horn carries the melody so beautifully" | don't touch: same recording, level and accompaniment, also when the joins at 79 and 87 are smoothed |
 | all guitars | "bump the bass and drop the treble" | `guitar_eq.py`: how far is his to pick; no added string sound |
 
 A review by a separate Claude, its main measurements checked against the levels: the finale (107) is quieter than the climb and the

@@ -92,6 +92,13 @@ every dynamic, so playing it gently doesn't help.
   harp figure ("a good uplifting sound"), and harmony that starts wistful and lightens.
 - Doesn't like the glockenspiel there.
 
+## The horn as a singer (project 27)
+
+- **A horn carrying a slow tune over very little** gets his strongest reactions in the piece: "the horn carries the melody so
+  beautifully", over nylon guitar, soft strings and the heartbeat.
+- **Horn with a soft solo viola behind it**: "devastatingly beautiful, flawed in just the right human way". The flaws are part of
+  it, so they are not to be polished out, and it is wanted rarely: once, perhaps once more.
+
 ## Strings (project 29)
 
 **Go-to:** Muse Strings (`muse.use(piece)`, `continuo/muse.py`), "much better" than every
