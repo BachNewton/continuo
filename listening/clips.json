@@ -819,8 +819,28 @@
    "question": "Texture only, or the distant horn?",
    "score": null,
    "added": "2026-12-26 02:16"
+  },
+  {
+   "n": 83,
+   "wav": "27-howto-music/choice-last-horn-1-with-the-viola.wav",
+   "title": "1. Horn and viola once more",
+   "about": "From 111. At 15 seconds the big dream falls away and the two of them are left with its last held notes.",
+   "group": "Draft 3, the ending: one more horn?",
+   "question": "Does the horn earn one more moment, and where?",
+   "score": null,
+   "added": "2026-12-26 02:18"
+  },
+  {
+   "n": 84,
+   "wav": "27-howto-music/choice-last-horn-2-last-word.wav",
+   "title": "2. The horn has the last word",
+   "about": "From 111. At 1:02, after the harp finishes, the horn quietly answers with Coming home's first notes.",
+   "group": "Draft 3, the ending: one more horn?",
+   "question": "Does the horn earn one more moment, and where?",
+   "score": null,
+   "added": "2026-12-26 02:18"
   }
  ],
  "read": 43,
- "next": 82
+ "next": 84
 }
