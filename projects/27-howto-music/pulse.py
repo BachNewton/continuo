@@ -26,22 +26,27 @@ NOTES = {25: "b4 f#4", 27: "g4 d4", 29: "a4 d4", 31: "b4 e4", 33: "a4 e4", 35: "
 UNDER = -2  # dB against the tune, their loudest moments
 
 
-def pulse(p, size):
+def ring(notes, size):
+    """`notes`: (seconds, name, force)."""
     out = np.zeros((size + 2 * SR, 2))
     t = np.arange(int(1.1 * SR)) / SR
     env = np.minimum(1, t / 0.006) * np.exp(-t / 0.2) * np.clip((1.1 - t) / 0.1, 0, 1)
+    for at, k, force in notes:
+        hz = 440 * 2 ** ((midi(k) - 69) / 12)
+        for side, cents in enumerate((-4, 4)):  # a little apart, left and right
+            w = 2 * np.pi * hz * 2 ** (cents / 1200) * t
+            a = round(at * SR)
+            out[a:a + len(t), side] += (np.sin(w) + 0.35 * np.sin(2 * w) + 0.15 * np.sin(3 * w)) * env * force
+    return out[:size]
+
+
+def pulse(p, size):
+    notes = []
     for at, force, second in p.hits:
         bar = int(at // 4) + 1
-        if not 25 <= bar <= 36:
-            continue
-        for i, k in enumerate(NOTES[max(b for b in NOTES if b <= bar)].split()):
-            hz = 440 * 2 ** ((midi(k) - 69) / 12)
-            for side, cents in enumerate((-4, 4)):  # a little apart, left and right
-                w = 2 * np.pi * hz * 2 ** (cents / 1200) * t
-                one = (np.sin(w) + 0.35 * np.sin(2 * w) + 0.15 * np.sin(3 * w)) * env
-                a = round(p.when(at) * SR)
-                out[a:a + len(t), side] += one * force * (0.7 if i else 1)
-    return out[:size]
+        if 25 <= bar <= 36:
+            notes += [(p.when(at), k, force * (0.7 if i else 1)) for i, k in enumerate(NOTES[max(b for b in NOTES if b <= bar)].split())]
+    return ring(notes, size)
 
 
 if __name__ == "__main__":

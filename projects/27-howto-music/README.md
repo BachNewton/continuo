@@ -956,3 +956,29 @@ A review by a separate Claude, its main measurements checked against the levels:
 guitar's dream, and the violins stop as it arrives (bring them in high at 111, no turning up); the harp covers his tune at 66 to 69;
 the viola's held E at 115 is lost under the guitar; the kick and low piano are as loud as the sequencer at 87; The future's return
 at 79 lacks the run into its tune.
+
+**His picks from the clips, and what he heard in them.**
+
+| clips | what he said | in draft 3 |
+|---|---|---|
+| 73 to 75, opening guitar | "I like 2 best" | one chord a bar |
+| 76 to 78, guitar EQ | "2. Warmer that's the one I want" | all guitars but the driving one, which has its own |
+| 79, 80, no drop at 62 | "1" | straight through |
+| 81, 82, no piano tune at 71 | "We can go with one but the piano needs to be brought down and the cello brought up" | texture only, piano down 4 dB, plucked cellos up |
+| 83, 84, one more horn | "1 is better but the guitar is struggling with the rhythm here" | the horn has the last notes at 113. The guitar's main strums were within 10 ms of the beat, so it was the voicing, as he said of clip 95. The clip's guitar has gone with the bars it struggled in |
+| 85, 86, hidden rhythm | "Close but not quite there, let's try the pulse instrument instead" | where the patterns meet, on the pulse synth, from 91 |
+| 87, 88, no piano at 87 | "I like the pulse and we can just drop the warm pad entirely" | the pulse on the heartbeat, no warm synth |
+| 89, into the gentle piano | "feels like a cheap trick. The sequencer needs to find a way to end so the other thing can fade in" | two new bars (95, 96): fives and threes thin out until only the notes where they meet are left, and land together on the piano's first chord |
+| 90, into the big dream | "Too much happening all the instruments can't stay in sync" | only piano, held strings and heartbeat |
+| 91, 92, who has the big dream | "Horn alone is best" | horn alone |
+| 93, 94, strings in the big dream | "Hard to say, once it's only horn and guitar is better I'll have a strong opinion" | horn and guitar for four bars, then the strings join |
+| 95, the horn's fall | "bring out horn a bit more"; "Viola low strings aren't good in the synth so drop it the horn can carry"; the guitar's rhythm that doesn't start on the downbeat; then "I'm not even sure if it's the rhythm, it's the voicing of the notes. It doesn't sound natural for guitar" | no solo viola in the big dream, horn up. Real chord shapes with open strings, the quick strokes on the top strings only; plain chords in 109 and 110 |
+
+**Draft 3** (`journey_3.py`, 126 bars, 7:52): the strings' second build is gone and the sequencer has an ending, so everything from
+"The first tune, remembered" on has moved: that is 97, the big dream 105, Coming home 117, the end 125.
+
+**A review of draft 3's form** by a separate Claude, from the notes and levels; Kyle has yet to say what he wants of it. (1) The climb
+(62) is about 2 dB louder than the big dream (105), whose violins swell up to it and then stop; hold a quiet high violin note through
+105 to 108, bring the violins out from 109, the climb down 2 dB. (2) 19 of the 27 bars from 70 to 96 have no tune; it would cut 71 to
+74, which he asked for, so that is his to judge by ear. (3) The ending answers the harmony but no main tune comes back; two more bars
+with the first tune's opening on the soft piano. (4) 113 to 116 sag; hold the horn's last note into 117.

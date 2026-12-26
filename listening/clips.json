@@ -949,8 +949,18 @@
    "question": "Does the fall sound natural on the horn?",
    "score": null,
    "added": "2026-12-26 02:30"
+  },
+  {
+   "n": 96,
+   "wav": "Short scores for Kyle/00 - The journey, draft 3.wav",
+   "title": "The journey, draft 3",
+   "about": "7:52. The sheet music says NEW or CHANGED where something is different. New: every join hands over, the sequencer has its own ending at 5:52, and the big dream at 6:30 has the horn alone over a guitar with real chord shapes, then strings.",
+   "group": "The journey, draft 3",
+   "question": "Does 105 feel like the biggest moment?",
+   "score": "Short scores for Kyle__00 - The journey, draft 3.musicxml",
+   "added": "2026-12-26 02:59"
   }
  ],
- "read": 46,
- "next": 95
+ "read": 57,
+ "next": 96
 }
