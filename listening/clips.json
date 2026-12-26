@@ -939,8 +939,18 @@
    "question": "How much should the strings move?",
    "score": null,
    "added": "2026-12-26 02:28"
+  },
+  {
+   "n": 95,
+   "wav": "27-howto-music/choice-dream-fall.wav",
+   "title": "The horn falls, the viola holds",
+   "about": "From 107; the fall is at 37 seconds. The horn takes all three Ds and the viola only holds one quiet note behind it. The piano arpeggio is still in this one.",
+   "group": "Draft 3: the fall at the end of the big dream",
+   "question": "Does the fall sound natural on the horn?",
+   "score": null,
+   "added": "2026-12-26 02:30"
   }
  ],
- "read": 43,
- "next": 94
+ "read": 46,
+ "next": 95
 }

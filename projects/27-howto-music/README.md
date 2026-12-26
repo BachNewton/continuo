@@ -925,7 +925,7 @@ to say what was changed and why: `CHANGED` in `journey_2.py` prints NEW and CHAN
 | 3 | not sure the heartbeat should start here: "build up to it or bring it in later" | fade in from about 9, full at The future (19) |
 | 5 | guitar still too quiet: low notes "have to be boosted more than the high notes" | low notes lifted most, some string sound; the same check on every other low part |
 | 5 | "the piano is so quiet and soft I can't even hear the melody" | his tune replayed firmer and on top; left hand and violins back; guitar set against the tune |
-| 5 to 10 | the guitar copies the left hand exactly; it should do the same thing "but it doesn't have to hit all the notes", or play chords | `opening_guitar.py`: his to pick |
+| 5 to 10 | the guitar copies the left hand exactly; it should do the same thing "but it doesn't have to hit all the notes", or play chords | `opening_guitar.py`: he picked 2, one chord a bar |
 | 11 | the synth strings do not creep in, "the change is abrupt" | fade even in dB, from about 8 to 23 (it was even in amount, so nearly all of it came in the first bar); the triplets thin out, the guitar's chord rings on, the strings change notes at different times; check the other synth fades |
 | 11 | "Piano's too quiet" | the opening's fix goes on through Opening up |
 | 23 | the synth "comes out of nowhere": quieter, or an octave down | the warm synth plays 23 to 25 an octave lower (from E4 it leapt to C6) and comes in gradually from 21 |
@@ -948,6 +948,7 @@ to say what was changed and why: `CHANGED` in `journey_2.py` prints NEW and CHAN
 | 107 | "drop the arpeggio and give more to the violins and viola section ... halfway between the strings and the synth ... have a little bit of motion" | `dream_horn.py strings`: no piano, two violin and two viola lines, half bowed and half synth; how much they move is his to pick |
 | 111 | the horn "I could barely hear it" (it had a low line under the viola) | that line is gone; the horn has the tune from 107 and the strings are set under it |
 | 115, 116 | the guitar's three quick notes at the end of the bar: "way too loud, way too plucky" | much softer, a flicker under the held note, or gone, as in the clips, where the guitar has faded by then |
+| 117 | the solo viola's fall through three Ds "can't really handle that. It just doesn't sound very natural" | `dream_horn.py fall`: the horn has all three, the viola holds one quiet D behind it |
 | 119 on | of the horn at 84: "definitely don't touch, but it might be add somewhere else. I'm not sure" | maybe: a short horn phrase answering the harp in Coming home. Count the horn's moments first (31, perhaps 73, 79, perhaps 115): too many and none is special |
 | all guitars | "bump the bass and drop the treble" | `guitar_eq.py`: how far is his to pick; no added string sound |
 

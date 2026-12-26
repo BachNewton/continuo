@@ -5,7 +5,7 @@ notes, as in last_horn.py.
     1-horn-and-viola    the viola behind the horn, as in the first dream
     2-horn-alone
 
-    .venv\\Scripts\\python projects\\27-howto-music\\dream_horn.py [strings]
+    .venv\\Scripts\\python projects\\27-howto-music\\dream_horn.py [strings | fall]
 """
 import sys
 from dataclasses import replace
@@ -93,6 +93,18 @@ def main():
             both = c.like(both, horn, A, 113, -4) * grow
             print("horn over the strings, 107 to 114:", [round(c.level(horn, m, m) - c.level(both, m, m), 1) for m in range(A, 115)], "dB")
             c.save("dream-strings-" + name, base | {"horn": horn, "viola": viola, "section": both})
+        return
+    if "fall" in sys.argv:
+        # of the viola's three Ds at 117, an octave lower each time: "can't really handle that. It just doesn't sound very natural"
+        down = lh.line(c, q.L["horn"][0], [(115, 0, "e4", 8, 54), (117, 0, "d5", 2, 56), (117, 2, "d4", 2, 54), (118, 0, "d3", 4, 54)])
+        still = lh.line(c, q.L["horn"][0], [(115, 0, "e4", 8, 50), (117, 0, "d4", 8, 46)])
+        fall = c.gain((114.9, 0), (115.2, 4), (116.8, 4), (117, -1), (117.9, -1), (118.1, 1), (118.7, -2), (119.1, -40))
+        horn = ch.wet(ch.bowed(c, tune + down, "horn"), .35)
+        horn = c.like(horn, s["Solo viola"], A, 113, 1.5) * fall
+        viola = ch.gentle(ch.bowed(c, tune + still, "solo"))
+        viola = c.like(viola, horn, A, 113, -6) * c.gain((114.9, 0), (115.2, 1), (116.8, 1), (117.1, 8), (118, 10), (118.7, 7), (119.1, -40))
+        print("horn over viola, 115 to 118:", [round(c.level(horn, m, m) - c.level(viola, m, m), 1) for m in range(115, 119)], "dB; horn itself", [round(c.level(horn, m, m), 1) for m in range(113, 119)])
+        c.save("dream-fall", base | {"horn": horn, "viola": viola})
         return
     c.save("dream-horn-1-horn-and-viola", base | {"horn": horn, "viola": viola})
     c.save("dream-horn-2-horn-alone", base | {"horn": horn * 10 ** (1 / 20)})
