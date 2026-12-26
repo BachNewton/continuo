@@ -979,8 +979,98 @@
    "question": "Which level is right?",
    "score": null,
    "added": "2026-12-26 03:02"
+  },
+  {
+   "n": 99,
+   "wav": "27-howto-music/choice-draft4-1-to-32.wav",
+   "title": "The opening, with your notes in",
+   "about": "Measure 2 without the right hand, the guitar up 5 from 5, no triplets at 11, the warm synth back up from 21, the pulse in sooner from 27.",
+   "group": "Draft 4, measures 1 to 32",
+   "question": "What still needs changing?",
+   "score": null,
+   "added": "2026-12-26 03:30"
+  },
+  {
+   "n": 100,
+   "wav": "27-howto-music/choice-melody-75-1-pulse-only.wav",
+   "title": "1. No melody",
+   "about": "Starts at 69; 75 is at 0:22. No piano or marimba, louder cellos, and the pulse.",
+   "group": "Draft 4, measure 75: a melody or not",
+   "question": "Which one, if any?",
+   "score": null,
+   "added": "2026-12-26 03:30"
+  },
+  {
+   "n": 101,
+   "wav": "27-howto-music/choice-melody-75-2-horn-far-away.wav",
+   "title": "2. Distant horn",
+   "about": "The dream's tune, far away.",
+   "group": "Draft 4, measure 75: a melody or not",
+   "question": "Which one, if any?",
+   "score": null,
+   "added": "2026-12-26 03:30"
+  },
+  {
+   "n": 102,
+   "wav": "27-howto-music/choice-melody-75-3-warm-synth.wav",
+   "title": "3. Warm synth",
+   "about": "The same tune on the warm synth.",
+   "group": "Draft 4, measure 75: a melody or not",
+   "question": "Which one, if any?",
+   "score": null,
+   "added": "2026-12-26 03:30"
+  },
+  {
+   "n": 103,
+   "wav": "27-howto-music/choice-sequencer-87-1-no-horn.wav",
+   "title": "1. As it is",
+   "about": "Starts at 85; 87 is at 0:07. No hidden rhythm, a quieter pulse, and the new fade at 95, at 0:37.",
+   "group": "Draft 4, measure 87: the sequencer",
+   "question": "Leave it alone, or add something?",
+   "score": null,
+   "added": "2026-12-26 03:30"
+  },
+  {
+   "n": 104,
+   "wav": "27-howto-music/choice-sequencer-87-2-a-little-horn.wav",
+   "title": "2. A little horn",
+   "about": "Three long notes, far behind, from 89.",
+   "group": "Draft 4, measure 87: the sequencer",
+   "question": "Leave it alone, or add something?",
+   "score": null,
+   "added": "2026-12-26 03:30"
+  },
+  {
+   "n": 105,
+   "wav": "27-howto-music/choice-sequencer-87-3-strings.wav",
+   "title": "3. Strings",
+   "about": "The shape of the violin line from 51, on these chords, from 89.",
+   "group": "Draft 4, measure 87: the sequencer",
+   "question": "Leave it alone, or add something?",
+   "score": null,
+   "added": "2026-12-26 03:30"
+  },
+  {
+   "n": 106,
+   "wav": "27-howto-music/choice-rhythm-105-1-plucked-cellos.wav",
+   "title": "1. Plucked cellos",
+   "about": "Starts at 103; 105 is at 0:07. The guitar has ringing chords, and the strings come in from 105.",
+   "group": "Draft 4, the big dream: who has the rhythm",
+   "question": "Which one carries it?",
+   "score": null,
+   "added": "2026-12-26 03:30"
+  },
+  {
+   "n": 107,
+   "wav": "27-howto-music/choice-rhythm-105-2-pulse-synth.wav",
+   "title": "2. Pulse synth",
+   "about": "The same, with the pulse synth on the rhythm.",
+   "group": "Draft 4, the big dream: who has the rhythm",
+   "question": "Which one carries it?",
+   "score": null,
+   "added": "2026-12-26 03:30"
   }
  ],
- "read": 57,
- "next": 98
+ "read": 59,
+ "next": 107
 }

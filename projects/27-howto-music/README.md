@@ -989,3 +989,15 @@ with the first tune's opening on the soft piano. (4) 113 to 116 sag; hold the ho
 |---|---|---|
 | 2 | "We can drop the right hand on measure 2" | strings and his left hand's triplets only, so the tune's first note at 3 is the first the right hand plays. Coming home then has no hint before 117 |
 | 5 | "Measure 5, guitar, still too quiet", the third time | `louder_guitar.py`: up 5 or 9 dB, nothing else changed; his to pick. It was 3 to 6 dB under all the rest together |
+| 11 | "The left-hand piano is doing something funky" | my added triplets, seven of them scattered over 11 and 12 against his quarters: out. His left hand as he wrote it; the ringing guitar chord and the strings changing one after another carry the join |
+| 21 | the warm synth an octave lower: "I can't hear it at all. So let's bump the octave up again and maybe fade into it or drop the volume a little bit" | back in its own octave, 2 dB softer than in draft 2, fading in from 21 |
+| 27 to 31 | "The pulse fades in too late ... it needed to fade in sooner, not later" | heard from 27, full at 31 where the horn comes in |
+| 71 | "The instruments are the correct volume relative to each other, but overall it needs to be louder" | everything 4 dB up; 75 to 78 with it, or it would drop there |
+| 75 | "I don't think the piano works here. Marimba has to be quieter. Cello has to be louder. Maybe the pulse can go here"; then of the marimba: "Is that the only place where we have the marimba at all? We might just want to drop it" | no piano, no marimba anywhere, cellos up 4 dB, the pulse on the heartbeat's rhythm |
+| 75 | "It's been some time since we've heard a melody at that point. So maybe we want to bring something in" | `melody_75.py`: the dream's own tune on a far horn or the warm synth, or no tune; his to pick |
+| 79 | the guitar is "not as warm as it was in the beginning" | played the same way as the opening's, its low notes lifted too, and the tone of the two compared |
+| 87 to 94 | "The pulse synth does not have to play the hidden rhythm. You can drop that"; its growing is fine "but it gets too loud"; "Maybe a little horn? Not sure. A lot's going on here"; "Maybe that part could have some strings, some of the favorite string parts that I liked" | hidden rhythm out, the pulse 4 dB lower at its loudest; `horn_87.py`: as it is, with a far horn, or with the shape of the violins' line at 51 |
+| 95 | "I don't like how the synth ends there. Maybe we just fade it out to nothing, like it keeps going while we're fading the strings in" | both patterns, the pulse and the heartbeat go on through 95 and 96 and fade evenly in dB; strings from 95 |
+| 104, 105 | "The guitar can carry the chords, but something else has to double the rhythm. Not sure what" | two ringing chords a bar; `rhythm_105.py`: the plucked cellos or the pulse synth on the rhythm |
+| 109 | "I love when the strings come in at measure 109. Let's see if we can keep bringing them in earlier" | from 105, very soft, growing to where they were at 109 |
+| 3 to 12 | clips 97 and 98, the guitar up 5 or 9 dB: "Let's go with 1. Up 5." | up 5 dB |

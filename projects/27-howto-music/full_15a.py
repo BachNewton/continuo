@@ -33,7 +33,7 @@ import long_visit  # noqa: F401  the score's name for the heartbeat
 import real_kick
 import taking_turns as tt
 from continuo import SR, hybrid, muse
-from continuo.audio_io import write_wav
+from continuo.audio_io import save_whole, write_wav
 from continuo.mix import lufs, match_lufs, pad_to
 from continuo.sampler import midi
 from continuo.score import INSTRUMENTS, RENDERS, by_staff, save_solos
@@ -126,13 +126,17 @@ def compose(singing=False):
     return s, p
 
 
+def kept_in(name, notes, more):
+    what = repr((name, more, [(n.onset, n.name, n.vel, n.dur, n.art, n.at, n.secs) for n in notes]))
+    return RENDERS / ".muse" / "full" / f"{name}-{hashlib.sha1(what.encode()).hexdigest()}.npy"
+
+
 def kept(name, notes, more, make):
     """`make()`, or what it gave the last time these notes were played: only what changed is played again."""
-    what = repr((name, more, [(n.onset, n.name, n.vel, n.dur, n.art, n.at, n.secs) for n in notes]))
-    file = RENDERS / ".muse" / "full" / f"{name}-{hashlib.sha1(what.encode()).hexdigest()}.npy"
+    file = kept_in(name, notes, more)
     if not file.exists():
         file.parent.mkdir(parents=True, exist_ok=True)
-        np.save(file, make().astype(np.float32))
+        save_whole(file, make().astype(np.float32))
     return np.load(file).astype(float)
 
 

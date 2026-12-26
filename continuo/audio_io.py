@@ -1,4 +1,6 @@
 """Writing renders so that A/B comparisons are fair."""
+import os
+import threading
 from pathlib import Path
 
 import numpy as np
@@ -44,3 +46,16 @@ def read_wav(path):
     if x.ndim == 2:
         x = x.mean(axis=1)
     return x, sr
+
+
+def save_whole(file, x):
+    """np.save, but the file only appears once it is complete, so that several programs can share the recordings."""
+    part = file.with_name(f"{file.stem}.{os.getpid()}-{threading.get_ident()}.part")
+    with open(part, "wb") as f:
+        np.save(f, x)
+    try:
+        os.replace(part, file)
+    except PermissionError:  # another program has just made the same one, and is reading it
+        part.unlink()
+        if not file.exists():
+            raise

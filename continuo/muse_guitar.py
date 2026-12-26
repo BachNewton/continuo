@@ -23,6 +23,7 @@ import soundfile as sf
 from scipy import signal
 
 from . import SR, muse
+from .audio_io import save_whole
 from .sampler import midi
 
 SOUNDS = Path.home() / "Muse Hub/Instruments/Muse Guitars Vol 1"
@@ -56,7 +57,7 @@ def play(notes, bpm, meter="4/4", sound=PLUCKED):
         x, sr = sf.read(wav, always_2d=True)
     x = signal.resample_poly(x, SR, sr, axis=0).astype(np.float32)
     muse.CACHE.mkdir(parents=True, exist_ok=True)
-    np.save(done, x)
+    save_whole(done, x)
     return x[late:]
 
 

@@ -42,6 +42,7 @@ from scipy import signal
 from scipy.ndimage import gaussian_filter1d, uniform_filter1d
 
 from . import SR, hybrid
+from .audio_io import save_whole
 from .mix import db_to_gain, lufs, pad_to
 from .score import INSTRUMENTS, RENDERS, by_staff, written
 from .shorthand import DYNAMICS
@@ -175,7 +176,7 @@ def play(notes, bpm, meter="4/4", staff="vc", keep=None, cache=True):
     x = np.pad(x, ((k, 0), (0, 0))) if shift > 0 else x[k:]
     if cache:
         CACHE.mkdir(parents=True, exist_ok=True)
-        np.save(done, x)
+        save_whole(done, x)
     return x
 
 
@@ -278,7 +279,16 @@ def piano(notes, bpm, touch=None):
             length = max(1, min(round(k.t1 * grid) - a, b - a))
             out.append(replace(twin[id(k)], onset=F(a, 16), dur=F(length, 16), hold=F(length, 16), at=k.t0,
                                secs=None, staff="piano", art="sus", **({"vel": MARKS[touch]} if touch else {})))
-        x = play(out, grid / 16 * 60, "4/4", "piano", cache=False)
+        # half a minute at a time, each kept: a change is played again only where it is, and several stretches at once
+        stretches = {}
+        for n, a in zip(out, steps):
+            stretches.setdefault(a // (30 * grid), []).append(n)
+        bases = {i: 30 * grid * i for i in stretches}
+        sounds = players.map(lambda i: play([replace(n, onset=n.onset - F(bases[i], 16), at=n.at - 30 * i) for n in stretches[i]], grid / 16 * 60, "4/4", "piano"), stretches)
+        sounds = {bases[i] * SR // grid: y for i, y in zip(stretches, sounds)}
+        x = np.zeros((max(a + len(y) for a, y in sounds.items()), 2), np.float32)
+        for a, y in sounds.items():
+            x[a:a + len(y)] += y
         power = uniform_filter1d((x.astype(float) ** 2).sum(axis=1), SR // 20, mode="constant")
         loud = [10 * np.log10(power[int(k.t0 * SR):int((k.t0 + 0.35) * SR)].max() + 1e-12) for k in line]
         return x, loud
@@ -286,7 +296,7 @@ def piano(notes, bpm, touch=None):
     done = CACHE / f"{hashlib.sha1(repr(('piano', *([touch] if touch else []), [(k.key, k.t0, k.t1, k.vel) for k in keyed])).encode()).hexdigest()}.npy"
     if done.exists():
         return np.load(done)
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(len(lines)) as pool, ThreadPoolExecutor(8) as players:
         takes = list(pool.map(perform, lines))
     every = [k for line in lines for k in line]
     off = np.concatenate([loud for _, loud in takes]) - 40 * np.log10(np.array([k.vel for k in every]) / 127)
@@ -304,7 +314,7 @@ def piano(notes, bpm, touch=None):
         curve = np.interp(np.arange(len(x)), slow, np.interp(slow / SR, times, values))
         out[:len(x)] += x * db_to_gain(curve)[:, None]
     CACHE.mkdir(parents=True, exist_ok=True)
-    np.save(done, out.astype(np.float32))
+    save_whole(done, out.astype(np.float32))
     return out
 
 
