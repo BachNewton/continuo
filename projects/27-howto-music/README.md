@@ -945,6 +945,9 @@ to say what was changed and why: `CHANGED` in `journey_2.py` prints NEW and CHAN
 | 103 to 106 | the join "comes out of nowhere", and the bars "just don't work. They either need to be reworked or dropped" | dropped: `into_dream.py` goes from 102's D7 to the dream at 107, with the build under the piano's last two bars. The strings' build he loves stays at 51 |
 | 107 | the tune to the horn "instead of the viola, or I'd be willing to consider doubling them again" | `dream_horn.py`: both ways, his to pick; the last held notes at 115 go to whoever has the tune |
 | 107 | the guitar "really needs to be more plucky ... it is carrying the rhythm. Be careful not to overdo it, but you gotta hear it" | sharper attack, shorter ring, 1.5 dB up; no added treble (`dream_horn.plucky`) |
+| 107 | "drop the arpeggio and give more to the violins and viola section ... halfway between the strings and the synth ... have a little bit of motion" | `dream_horn.py strings`: no piano, two violin and two viola lines, half bowed and half synth; how much they move is his to pick |
+| 111 | the horn "I could barely hear it" (it had a low line under the viola) | that line is gone; the horn has the tune from 107 and the strings are set under it |
+| 115, 116 | the guitar's three quick notes at the end of the bar: "way too loud, way too plucky" | much softer, a flicker under the held note, or gone, as in the clips, where the guitar has faded by then |
 | 119 on | of the horn at 84: "definitely don't touch, but it might be add somewhere else. I'm not sure" | maybe: a short horn phrase answering the harp in Coming home. Count the horn's moments first (31, perhaps 73, 79, perhaps 115): too many and none is special |
 | all guitars | "bump the bass and drop the treble" | `guitar_eq.py`: how far is his to pick; no added string sound |
 

@@ -919,8 +919,28 @@
    "question": "Horn with the viola, or the horn alone?",
    "score": null,
    "added": "2026-12-26 02:26"
+  },
+  {
+   "n": 93,
+   "wav": "27-howto-music/choice-dream-strings-1-a-little-motion.wav",
+   "title": "1. A little motion",
+   "about": "From 107. Long violin notes above the horn, with inner voices changing once or twice a bar. Half bowed, half synth.",
+   "group": "Draft 3: the big dream with strings, no arpeggio",
+   "question": "How much should the strings move?",
+   "score": null,
+   "added": "2026-12-26 02:28"
+  },
+  {
+   "n": 94,
+   "wav": "27-howto-music/choice-dream-strings-2-rocking.wav",
+   "title": "2. Rocking",
+   "about": "The same, but the lower violas rock gently on every beat.",
+   "group": "Draft 3: the big dream with strings, no arpeggio",
+   "question": "How much should the strings move?",
+   "score": null,
+   "added": "2026-12-26 02:28"
   }
  ],
  "read": 43,
- "next": 92
+ "next": 94
 }
