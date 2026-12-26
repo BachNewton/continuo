@@ -182,6 +182,12 @@ def compose():
         spots = sorted(bars)
         L[f"section{i}"] = [replace(note(m - dream_horn.A + ALL, j * F(4 * (after - m), len(bars[m].split())), k, F(4 * (after - m), len(bars[m].split())), 54, st), secs=None)
                             for m, after in zip(spots, [*spots[1:], dream_horn.A + 8]) for j, k in enumerate(bars[m].split())]
+    # "strings are best ... Should be something that we've liked before": the big dream's own strings, on the same chords at 87
+    for i in range(4):
+        L[f"early{i}"] = [c.on(n, n.onset - (ALL - SEQ) * 4) for n in L[f"section{i}"] if n.onset < beat0(ALL + 8)]
+    # and its rhythm, on each chord's low note: "Let's go with cellos"
+    low = {27: "g2", 29: "f#2", 31: "e2", 33: "a2"}
+    L["rhythm"] = [c.on(note(1, 0, low[max(b for b in low if b <= 27 + int(q // 4) + 1 - ALL)], F(1, 4)), q, vel=44 if dub else 54) for q, _, dub in hits if beat0(ALL) <= q < beat0(ALL + 8)]
     # the guitar has the chords, "but something else has to double the rhythm"
     L["drive"] = []
     for m in range(ALL, ALL + 8):
@@ -298,6 +304,9 @@ PLAYERS = {
     "horn again": lambda: ch.bowed(c, L["horn again"], "horn"),
     **{f"dry {k}{side}": (lambda k=k, side=side: dry_hand(side, k)) for k in ("piano", "plucks", "sequencer") for side in "53" if k + side in L["dry"]},
     "dry bass": lambda: on_dry_beat(f.keys(dry.short(L["dry bass"], .5), 64, "Piano"), L["dry bass"]),
+    **{f"early{i}-bow": (lambda i=i: ch.bowed(c, L[f"early{i}"], "vn" if i < 2 else "va")) for i in range(4)},
+    **{f"early{i}-synth": (lambda i=i: on_dry_beat(hybrid.voice(flat(L[f"early{i}"]), 64, .5, width=.6), L[f"early{i}"])) for i in range(4)},
+    "rhythm": lambda: on_dry_beat(dry.plucks(L["rhythm"]), L["rhythm"]),
     "pizz": lambda: on_dry_beat(dry.plucks(L["pizz"]), L["pizz"]),
     **{f"section{i}-bow": (lambda i=i: ch.bowed(c, L[f"section{i}"], "vn" if i < 2 else "va")) for i in range(4)},
     **{f"section{i}-synth": (lambda i=i: on_dry_beat(hybrid.voice(flat(L[f"section{i}"]), 64, .5, width=.6), L[f"section{i}"])) for i in range(4)},
@@ -319,6 +328,7 @@ def notes_of(name):
 
 
 def played(name):
+    dry.SIZE = c.size
     x = f.kept("journey3-" + name, notes_of(name), c.size, lambda: (lambda x: x if x.shape[1] == 4 else c.fit(x))(np.asarray(PLAYERS[name](), float)))
     return np.asarray(x, float)
 
@@ -401,7 +411,7 @@ def mixed():
         put(st, lambda st=st: section(st), PIANO + under[st], PAST, OPEN - 1,
             [(1, -34), (1.3, -20), (2, -9), (3, 1), (4, 0), (CLIMB - 3, 0), (CLIMB - .05, 4), (CLIMB, -2), (CLIMB + 1, -1.5), (CLIMB + 3.7, 3), (CLIMB + 6, 2), (REST, 0), (REST + .85, -45), (REST + 1, -80),
             (AGAIN - 1.01, -80), (AGAIN - 1, -30), (AGAIN, -6), (AGAIN + 1, 0), (SEQ - .5, 0), (SEQ + .5, -10), (SEQ + 1.4, -36), (SEQ + 1.5, -80),
-            (MEMORY - 2.01, -80), (MEMORY - 2, -20), (MEMORY - 1, -7), (MEMORY, -3), (MEMORY + 1, 0), (MEMORY + 6, 0), (ALL - .05, 5), (ALL + .3, 0), (ALL + 4, 0), (ALL + 5, 2), (ALL + 8, 1), (HOME, 0)],
+            (MEMORY - 2.01, -80), (MEMORY - 2, -14), (MEMORY - 1, -6), (MEMORY, -3), (MEMORY + 1, 0), (MEMORY + 6, 0), (ALL - .05, 5), (ALL + .3, 0), (ALL + 4, 0), (ALL + 5, 2), (ALL + 8, 1), (HOME, 0)],
             *([[(4.5, 0), (5, -3), (OPEN - 1, -3), (OPEN + 1, -2), (FUTURE, 0)]] if st == "vn" else []))  # his tune was hardly heard under them
 
     # guitars
@@ -435,13 +445,14 @@ def mixed():
     put("horn", "horn", -29.9, SUNG + 1, TWO - 1)
     put("horn again", "horn again", PIANO + 1, AGAIN, SEQ - 2)
     put("horn big", "horn big", -27.1, ALL, ALL + 6, [(ALL + 7.9, 0), (ALL + 8.2, 4), (ALL + 9.8, 4), (ALL + 10, -1), (ALL + 10.9, -1), (ALL + 11.1, 1), (ALL + 11.7, -2), (HOME + .4, -40)])
-    def four():
+    def four(which, at):
         out = []
         for i in range(4):
-            for y in (loaded(f"section{i}-bow"), loaded(f"section{i}-synth")):
-                out.append(y * db(-30 - level(y, ALL + 4, ALL + 7)))
+            for y in (loaded(f"{which}{i}-bow"), loaded(f"{which}{i}-synth")):
+                out.append(y * db(-30 - level(y, at + 4, at + 7)))
         return sum(out[1:], out[0])
-    put("section", four, -32.6, ALL + 5, ALL + 7, [(ALL, -10), (ALL + 2, -6), (ALL + 4, -2), (ALL + 6, 0), (ALL + 7.9, 1), (ALL + 8.4, -8), (ALL + 9.2, -40)])
+    put("early strings", lambda: four("early", SEQ), -34, SEQ + 5, SEQ + 7, [(SEQ, -7), (SEQ + 2, -2), (SEQ + 4, 0)])
+    put("section", lambda: four("section", ALL), -32.6, ALL + 5, ALL + 7, [(ALL, -10), (ALL + 2, -6), (ALL + 4, -2), (ALL + 6, 0), (ALL + 7.9, 1), (ALL + 8.4, -8), (ALL + 9.2, -40)])
     put("viola behind", lambda: loaded("viola").eq(("highshelf", 2500, .7, -7), ("peak", 1100, 1.0, -2)).eq(("highshelf", 1600, .7, -6)), -35.5, SUNG + 1, TWO - 1)
 
     # the kick's rhythm on synths, in the first two dreams
@@ -465,17 +476,18 @@ def mixed():
         when = staticmethod(lambda at: Loop.LEAD + float(at - (his(TWO + 4) - 1) * 4 + beat0(TWO + 4)) * BEAT)
     put("pulse", lambda: heard(pulse.pulse(Hits, c.size)), -29.5, TWO + 5, TWO + 7, [(TWO + 4, -12), (TWO + 6, 0), (PASSAGE - 3, 0), (PASSAGE, -20)])
     rings = lambda ns: lambda: heard(pulse.ring([(Loop.LEAD + float(n.onset) * BEAT, n.name, n.vel / 50) for n in ns], c.size))
-    put("dry pulse", rings(L["pulse"]), -31, SEQ + 1, SEQ + 3, [(SEQ, -12), (SEQ + 2, -4), (MEET - .5, -4), (MEET + 1, -15), (MEMORY, -34)])
+    put("dry pulse", rings(L["pulse"]), -31, SEQ + 1, SEQ + 3, [(SEQ, -11), (SEQ + 3, -8), (MEET - .5, -8), (MEET + 1, -17), (MEMORY, -34)])
     put("dry pulse before", rings(L["pulse before"]), -34, PLUCKS, AGAIN - 1, [(PLUCKS, -6), (PLUCKS + 1, 0), (AGAIN - .5, 0), (AGAIN, -8)])
 
     # the dry dream
     for k, five, three in (("piano", -36.6, -38.6), ("plucks", -32, None), ("sequencer", -31, -33)):
         a, b = {"piano": (DRY, PLUCKS - 1), "plucks": (PLUCKS, AGAIN - 1), "sequencer": (SEQ, MEMORY - 1)}[k]
         # the piano is under the plucked cellos; "the instruments are the correct volume relative to each other, but overall it needs to be louder"
-        curve = {"piano": [(DRY, 0)], "plucks": [(PLUCKS, 0)], "sequencer": [(SEQ, -9), (SEQ + 2, 0), (MEET - .5, 0), (MEET + 1, -11), (MEMORY, -30)]}[k]
+        curve = {"piano": [(DRY, 0)], "plucks": [(PLUCKS, 0)], "sequencer": [(SEQ, -8), (SEQ + 3, -4), (MEET - .5, -4), (MEET + 1, -13), (MEMORY, -30)]}[k]
         put(f"dry {k}5", lambda k=k: loaded(f"dry {k}5") * [1, .75], five, a, b, curve)
         if three:
             put(f"dry {k}3", lambda k=k: loaded(f"dry {k}3") * [.75, 1], three, a, b, curve)
+    put("dry rhythm", "rhythm", -25, ALL, ALL + 7, [(ALL, -3), (ALL + 1, 0)])  # 4 dB up from the clip: "cellos but needs to be louder"
     put("dry bass", "dry bass", -38, DRY, PLUCKS - 1)
     put("dry pizz", "pizz", -27, DRY, PLUCKS - 1)
 
@@ -491,7 +503,7 @@ def mixed():
     kick, distant = x.pop("kick"), x.pop("distant")
     small = {k for k in x if k.startswith("dry")}
     wet = spans.plates({k: y for k, y in x.items() if k not in small} | {"distant": distant}, c.size, decay_s=2.6, predelay_ms=30, hp_hz=200)
-    much = {"viola behind": .6, "driving guitar": .1, "horn big": .35, "section": .35}
+    much = {"viola behind": .6, "driving guitar": .1, "horn big": .35, "section": .35, "early strings": .35}
     x = spans.together({k: (lambda k=k, y=y: spans.room(y, .1, .5) if k in small else y + wet[k] * much.get(k, .26)) for k, y in x.items()})
     x["warble"] = x["warble"] + wet["distant"] * .5
     x["kick"] = kick
@@ -501,16 +513,16 @@ def mixed():
 WHOSE = {"piano": ("rh", "rh memory", "lh", "answer", "fives", "threes", "dry piano5", "dry piano3", "dry bass"), "hn": ("horn", "horn again", "horn big"), "solo viola": ("viola behind",),
          "gtr": ("low guitar", "strums", "guitar", "guitar low", "guitar again", "driving guitar"), "harp": ("harp", "roll"),
          "synth high": ("takes over", "lead", "synth high", "dry sequencer3"), "synth low": ("synth low", "dry sequencer5"), "beat": ("warble", "pulse", "dry pulse", "dry pulse before"),
-         "kick": ("kick",), "vc": ("vc", "dry plucks5", "dry pizz"), "vn": ("vn", "section"), "va": ("va",), "cb": ("cb",)}
+         "kick": ("kick",), "vc": ("vc", "dry plucks5", "dry pizz", "dry rhythm"), "vn": ("vn", "section", "early strings"), "va": ("va",), "cb": ("cb",)}
 
 
 # measure: what he asked for, and what was done; printed over the music so that he can listen for it
 CHANGED = {
-    5: "CHANGED: piano tune firmer, on top. Guitar plays one chord a bar", 9: "CHANGED: heartbeat starts here, very quietly, full by 19", 11: "CHANGED: triplets thin out, guitar rings on. Synth strings come in evenly until 23",
-    21: "CHANGED: warm synth an octave lower, from nothing", 27: "CHANGED: pulse fades in over six bars", 37: "NEW: guitar strums build into 39", 39: "CHANGED: warmer guitar", 45: "CHANGED: synth and pulse leave gradually",
-    50: "CHANGED: no hint here", 62: "CHANGED: no drop. The triplets go on", 66: "CHANGED: harp quieter, under the tune", 71: "NEW: plucked cellos on the heartbeat. No piano tune", 78: "NEW: harp run leads in, strings already there",
-    87: "CHANGED: no pedal, no piano. Pulse synth on the heartbeat", 91: "NEW: pulse synth plays the hidden rhythm", 95: "NEW: the two patterns thin out until they meet", 97: "CHANGED: only piano and strings. Right hand louder",
-    103: "CHANGED: the string build is gone. Straight home", 105: "CHANGED: horn alone has the tune. Pluckier guitar, on the beat. No arpeggio", 109: "NEW: violins and violas join, gently moving", 113: "CHANGED: all falls away. The horn has the last notes"}
+    2: "CHANGED: no right hand", 5: "CHANGED: guitar 5 dB louder", 11: "CHANGED: only his triplets", 21: "CHANGED: warm synth back in its octave, fading in",
+    27: "CHANGED: pulse in sooner, full by 31", 71: "CHANGED: all louder until 79", 75: "CHANGED: no piano, no marimba. Louder cellos. NEW: pulse on the heartbeat",
+    79: "CHANGED: warmer guitar", 87: "CHANGED: no hidden rhythm. Synth and pulse quieter, hardly growing. NEW: the big dream's strings",
+    95: "CHANGED: the synth goes on and fades as the strings come in", 105: "CHANGED: guitar has ringing chords. NEW: plucked cellos on the heartbeat. Strings from here, growing"}
+
 
 
 def score():
@@ -525,10 +537,10 @@ def score():
     dr = L["dry"]
     put("rh", L["rh"] + L["answer"] + L["threes"] + dr["piano3"])
     put("lh", L["lh"] + L["fives"] + dr["piano5"] + L["dry bass"])
-    put("vc", L["pizz"], "pizz")
+    put("vc", L["pizz"] + L["rhythm"], "pizz")
     put("beat", L["pulse before"] + L["pulse"])
     for i in range(4):
-        put("vn" if i < 2 else "va", L[f"section{i}"])
+        put("vn" if i < 2 else "va", L[f"section{i}"] + L[f"early{i}"])
     put("harp", L["harp"] + L["roll"])
     put("synth high", L["takes over"] + L["lead"] + L["synth3"] + dr["sequencer3"])
     put("synth low", L["synth5"] + dr["sequencer5"])

@@ -1069,8 +1069,18 @@
    "question": "Which one carries it?",
    "score": null,
    "added": "2026-12-26 03:30"
+  },
+  {
+   "n": 108,
+   "wav": "Short scores for Kyle/00 - The journey, draft 4.wav",
+   "title": "The journey, draft 4",
+   "about": "The whole piece, 7:52. The sheet music marks what is new or changed.",
+   "group": "The journey, draft 4",
+   "question": "What still needs changing, measure by measure?",
+   "score": "Short scores for Kyle__00 - The journey, draft 4.musicxml",
+   "added": "2026-12-26 03:46"
   }
  ],
- "read": 59,
- "next": 107
+ "read": 63,
+ "next": 108
 }

@@ -1001,3 +1001,7 @@ with the first tune's opening on the soft piano. (4) 113 to 116 sag; hold the ho
 | 104, 105 | "The guitar can carry the chords, but something else has to double the rhythm. Not sure what" | two ringing chords a bar; `rhythm_105.py`: the plucked cellos or the pulse synth on the rhythm |
 | 109 | "I love when the strings come in at measure 109. Let's see if we can keep bringing them in earlier" | from 105, very soft, growing to where they were at 109 |
 | 3 to 12 | clips 97 and 98, the guitar up 5 or 9 dB: "Let's go with 1. Up 5." | up 5 dB |
+| 1 to 32 | clip 99: "This works" | kept |
+| 75 | clips 100 to 102: "Let's go with 1", no melody | kept |
+| 87 | clips 103 to 105: "It still crescendos too loud. Are you sure the pedal isn't held down? Strings are best but they don't do anything great here. We shouldn't come up with anything new. Should be something that we've liked before." | no pedal: each note is silent in 0.3 s and the level is flat; the swell was the fade-in. Synth and pulse 4 dB down and rising 4 dB, not 9; the big dream's own strings, on the same chords |
+| 105 | clips 106 and 107: "Let's go with cellos but needs to be louder" | plucked cellos, 4 dB up |
