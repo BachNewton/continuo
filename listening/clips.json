@@ -889,8 +889,38 @@
    "question": "Does 95 arrive naturally now?",
    "score": null,
    "added": "2026-12-26 02:23"
+  },
+  {
+   "n": 90,
+   "wav": "27-howto-music/choice-into-dream.wav",
+   "title": "From the gentle piano straight into the big dream",
+   "about": "From 98. The change is at 19 seconds. Strings, heartbeat and quiet fast piano grow under the last two bars, with two guitar strums leading in. The big dream here is still draft 2's, viola and all.",
+   "group": "Draft 3: 103 to 106 dropped",
+   "question": "Does it arrive in the big dream naturally?",
+   "score": null,
+   "added": "2026-12-26 02:26"
+  },
+  {
+   "n": 91,
+   "wav": "27-howto-music/choice-dream-horn-1-horn-and-viola.wav",
+   "title": "1. Horn, viola behind",
+   "about": "From 107, with a pluckier guitar. At 30 seconds everything falls away and the two of them hold the last notes.",
+   "group": "Draft 3: the big dream, on the horn",
+   "question": "Horn with the viola, or the horn alone?",
+   "score": null,
+   "added": "2026-12-26 02:26"
+  },
+  {
+   "n": 92,
+   "wav": "27-howto-music/choice-dream-horn-2-horn-alone.wav",
+   "title": "2. Horn alone",
+   "about": "The same, without the viola.",
+   "group": "Draft 3: the big dream, on the horn",
+   "question": "Horn with the viola, or the horn alone?",
+   "score": null,
+   "added": "2026-12-26 02:26"
   }
  ],
  "read": 43,
- "next": 89
+ "next": 92
 }

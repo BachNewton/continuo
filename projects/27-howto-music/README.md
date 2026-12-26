@@ -942,6 +942,9 @@ to say what was changed and why: `CHANGED` in `journey_2.py` prints NEW and CHAN
 | 88 | no piano here again, but "something back the 16th note rhythm"; "hearing the pulse again here would be nice" | the pulse has the heartbeat's rhythm and the piano is out, 87 to 94 (`buried_tune.py backing`; a muted guitar beside it to compare) |
 | 95 | the join is "so bad, it's as if something broke" | `join_95.py`: sequencer, pulse and heartbeat fade out over the new chord, strings from 93 |
 | 95 to 102 | the harp's hints are so high that they ask to be continued; "maybe we just ... have the piano and the strings", the "first quietness we've gotten in a while" | no harp here, right hand up 10 dB and left up 2; measure 2 is the only early hint of Coming home left |
+| 103 to 106 | the join "comes out of nowhere", and the bars "just don't work. They either need to be reworked or dropped" | dropped: `into_dream.py` goes from 102's D7 to the dream at 107, with the build under the piano's last two bars. The strings' build he loves stays at 51 |
+| 107 | the tune to the horn "instead of the viola, or I'd be willing to consider doubling them again" | `dream_horn.py`: both ways, his to pick; the last held notes at 115 go to whoever has the tune |
+| 107 | the guitar "really needs to be more plucky ... it is carrying the rhythm. Be careful not to overdo it, but you gotta hear it" | sharper attack, shorter ring, 1.5 dB up; no added treble (`dream_horn.plucky`) |
 | 119 on | of the horn at 84: "definitely don't touch, but it might be add somewhere else. I'm not sure" | maybe: a short horn phrase answering the harp in Coming home. Count the horn's moments first (31, perhaps 73, 79, perhaps 115): too many and none is special |
 | all guitars | "bump the bass and drop the treble" | `guitar_eq.py`: how far is his to pick; no added string sound |
 
