@@ -1005,3 +1005,4 @@ with the first tune's opening on the soft piano. (4) 113 to 116 sag; hold the ho
 | 75 | clips 100 to 102: "Let's go with 1", no melody | kept |
 | 87 | clips 103 to 105: "It still crescendos too loud. Are you sure the pedal isn't held down? Strings are best but they don't do anything great here. We shouldn't come up with anything new. Should be something that we've liked before." | no pedal: each note is silent in 0.3 s and the level is flat; the swell was the fade-in. Synth and pulse 4 dB down and rising 4 dB, not 9; the big dream's own strings, on the same chords |
 | 105 | clips 106 and 107: "Let's go with cellos but needs to be louder" | plucked cellos, 4 dB up |
+| all | draft 4: "For my part, I'm happy with draft 4." | three outside reviews (form, notes, mix) for polish only; draft 4 is the one to go back to |
