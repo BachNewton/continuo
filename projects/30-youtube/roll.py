@@ -1,5 +1,5 @@
 """The roll: a piano roll. Notes fall to the line; low pitches are at the left, high at the right,
-as on a keyboard, and each instrument has its colour. Where an instrument slides, a line joins the two notes.
+as on a keyboard, and each instrument has its colour.
 The louder a note really was, the thicker its bar and the more sparks it throws when it reaches the line.
 """
 import math
@@ -8,7 +8,6 @@ import numpy as np
 
 from ink import CREAM, mix, rgb
 from piece import loudness
-from slides import slides
 
 GROUND = "#0b0d1f"
 BRIGHT = ["#ffd23f", "#ff5d8f", "#3ddbd9", "#a06bff", "#ff8a3d", "#5be37d", "#4da3ff", "#ff6bd6",
@@ -58,12 +57,7 @@ def share(notes, widths, room):
 
 
 def scene(piece, start, end):
-    at = [i for i, n in enumerate(piece.notes) if n.staff not in piece.drums]
-    notes, spot = [piece.notes[i] for i in at], {i: k for k, i in enumerate(at)}
-    slid = []  # (from, to, seconds along the way, the same in beats)
-    for i, j, a, b in slides(piece):
-        when = np.linspace(a, b, 14)
-        slid.append((spot[i], spot[j], when, np.array([piece.beat(w) for w in when])))
+    notes = [n for n in piece.notes if n.staff not in piece.drums]
     kicks = np.array([n.on for n in piece.notes if n.staff in piece.drums] or [-99.])
     low, high = min(n.midi for n in notes), max(n.midi for n in notes)
     key = (RIGHT - LEFT) / (high - low)
@@ -128,18 +122,6 @@ def scene(piece, start, end):
             if on:  # the part that has been played lights up
                 c.line([[x, y0], [x, max(y1, min(NOW, y0 - 1))]], thick * (1 + .25 * fresh), mix(tint, CREAM, .4 + .4 * fresh))
                 c.glow(x, NOW, 26 + 60 * fresh * forces[k], tint, .3 + .6 * fresh)
-        for i, j, when, beats in slid:  # on the way from one pitch to the next, at the moments it was heard
-            y = NOW - (beats - beat) * STEP
-            if y[-1] < 1100 and y[0] > -20:
-                u = np.linspace(0, 1, len(when))
-                x = across(i) + (across(j) - across(i)) * u * u * (3 - 2 * u)
-                tint = paint[notes[j].part]
-                now = max(0, 1 - max(0, t - when[-1]) * 2) if t > when[0] else 0
-                c.line(np.column_stack([x, y]), 5 + 3 * now, mix(tint, CREAM, .6 * now), .85 if t < when[-1] else .42 + .5 * now)
-                if when[0] < t < when[-1]:
-                    here = np.interp(t, when, x)
-                    c.glow(here, NOW, 40, tint, .6)
-                    c.disc(here, NOW, 7, mix(tint, CREAM, .7))
         for k in span:
             n = notes[k]
             if n.on <= t < n.off + LIFE:

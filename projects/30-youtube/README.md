@@ -91,12 +91,6 @@ Each instrument has its colour, a note lights up as it crosses the line and thro
   half steps of width, so they are thinner than the same notes would be alone. Draft 2 has 1,237 such pairs and River Under
   Ice 1,074; none cover each other. A few loud notes a half step apart still overlap (3 and 17 pairs).
 
-- **A slide is a line joining two notes**, drawn at the moments it was heard. The score doesn't mark slides, so `slides.py`
-  finds them in the solo recordings: a slide is one unbroken path through the pitches in between. On draft 2 the two warm
-  synths slide all through the dream on guitar (143 to 180 s), and violins and violas once together, B to A at 86 s.
-  Everything struck (piano, guitar, harp, marimba) came out at none, and so did all of River Under Ice. A half step is too
-  narrow to hear this way; it, and any missed step, is filled in when most of the steps around it slide.
-
 **`lanes.py`, set aside for later:** a roll with the chord's notes as bending lanes in place of a keyboard, colour by
 distance from home on the circle of fifths, and the whole piece in small below, with arcs joining each return of a tune
 to the time before (after Martin Wattenberg's "The Shape of Song").
@@ -130,8 +124,8 @@ tree at the left gains a branch. Concept 3 could be the ending: pull back and se
   other fun colors", and "what if the thickness of the bar was relative to its velocity, its loudness?"
 - On the roll: "It's good. The problem with this visualization is if there's multiple instruments on the same pitch, they can't
   be seen", and "it should come top to bottom", with the pitches across.
-- "Are you able to detect which pitches slide? Because that would be nice to draw a line between them."
-- *(the falling version: reaction pending)*
+- On lines drawn between notes that slide into each other: "I don't like the sliding. We can drop that."
+- On the falling version: "Yes, this looks good."
 
 ## Before anything goes public
 
